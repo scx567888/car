@@ -3572,21 +3572,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b6324a153d1b2d4b97c0afb441596f2, type: 3}
   m_Name: Vanta
   m_EditorClassIdentifier: Assembly-CSharp::SprintCarDefinition
-  displayName: Vanta V8
-  character: "Mid-engine AWD \xB7 quickest launch"
+  displayName: BMW 1M Coupe
+  character: 前置直列六缸 · 后轮驱动 · 六速手动
   model: {fileID: 5881169409140658477, guid: 9e7e96ed2246aec41849e5eb985c80ea, type: 3}
-  mass: 1550
-  topSpeedKph: 300
-  wheelTorque: 7450
-  frontDrive: 0.43
+  mass: 1495
+  topSpeedKph: 500
+  aerodynamicDrag: 0.018
+  peakTorqueNm: 900
+  ratedPowerKw: 500
+  ratedPowerRpm: 5900
+  torqueStartRpm: 1500
+  torqueEndRpm: 4500
+  redlineRpm: 7000
+  finalDrive: 3.154
+  reverseRatio: 3.727
+  gearRatios:
+  - 4.110
+  - 2.315
+  - 1.542
+  - 1.179
+  - 0.79
+  - 0.485
+  transmissionEfficiency: 0.90
+  frontDrive: 0
   grip: 1.045
   steeringResponse: 1.02
   downforce: 2.8
   brakeStrength: 1.06
   suspensionFrequency: 1.03
   frontMassBalance: 0.429
-  frontWheelRadius: 0.34598178
-  rearWheelRadius: 0.34598178
+  frontWheelRadius: 0.32705
+  rearWheelRadius: 0.33405
   collisionLength: 4.3794837
   collisionWidth: 1.7905433
 --- !u!43 &36040743600199013

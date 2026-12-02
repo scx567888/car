@@ -49,8 +49,9 @@ public sealed class SprintVehicleAudio : MonoBehaviour
         float response = 1f - Mathf.Exp(-11f * Time.deltaTime);
         float load = vehicle.EngineLoad;
         float pitch = Mathf.Clamp(vehicle.EngineRpm / 3000f, .3f, 2.56f);
-        UpdateLoop(exhaust, pitch, engineGain * (.40f - load * .15f), response);
-        UpdateLoop(intake, pitch, engineGain * (.055f + load * .46f), response);
+        float gain = vehicle.Tuning && vehicle.Tuning.electricDrive ? 0f : engineGain;
+        UpdateLoop(exhaust, pitch, gain * (.40f - load * .15f), response);
+        UpdateLoop(intake, pitch, gain * (.055f + load * .46f), response);
         if (tires)
         {
             float speed = vehicle.Speed;

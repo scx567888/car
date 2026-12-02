@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 public sealed class SprintTrackMenu : MonoBehaviour
 {
     public const string MenuScene = "TrackSelect";
+    public const string GarageScene = "MyGarage";
+    public const string ProvingGroundScene = "ProvingGround";
     [SerializeField] private Texture2D orbitalPreview;
     [SerializeField] private Texture2D cloudPreview;
     [SerializeField] private Texture2D forestPreview;
@@ -43,6 +45,8 @@ public sealed class SprintTrackMenu : MonoBehaviour
         if (keys.digit2Key.wasPressedThisFrame) Open("Cloudspire");
         if (keys.digit3Key.wasPressedThisFrame) Open("MoonfallForest");
         if (keys.digit4Key.wasPressedThisFrame) Open("AbyssalPassage");
+        if (keys.gKey.wasPressedThisFrame) Open(GarageScene);
+        if (keys.tKey.wasPressedThisFrame) Open(ProvingGroundScene);
     }
 
     private void Open(string scene)
@@ -68,14 +72,16 @@ public sealed class SprintTrackMenu : MonoBehaviour
         var old = GUI.matrix;
         GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width-1040*scale)*.5f,(Screen.height-700*scale)*.5f,0),
             Quaternion.identity, new Vector3(scale,scale,1));
-        GUI.Label(new Rect(44,37,940,70),"COASTLINE SPRINT",title);
-        GUI.Label(new Rect(48,106,940,31),loading ? "LOADING TRACK" : "CHOOSE A CIRCUIT",badge);
-        Card(new Rect(48,142,226,320),orbitalPreview,"Orbital Coast","1","10.00 km beneath the rings","CoastlineSprint");
-        Card(new Rect(287,142,226,320),cloudPreview,"Cloudspire Viaduct","2","Above the mountain clouds","Cloudspire");
-        Card(new Rect(526,142,226,320),forestPreview,"Moonfall Forest","3","Through moonlit pines","MoonfallForest");
-        Card(new Rect(766,142,226,320),abyssalPreview,"Abyssal Passage","4","A glass tunnel under the sea","AbyssalPassage");
+        GUI.Label(new Rect(44,37,940,70),"海岸竞速",title);
+        GUI.Label(new Rect(48,106,940,31),loading ? "载入中" : "选择赛道",badge);
+        Card(new Rect(48,142,226,320),orbitalPreview,"星环海岸","1","星环下的十公里海岸公路","CoastlineSprint");
+        Card(new Rect(287,142,226,320),cloudPreview,"云巅高架","2","峡谷上空的十公里高架","Cloudspire");
+        Card(new Rect(526,142,226,320),forestPreview,"月落森林","3","穿过月下的松林","MoonfallForest");
+        Card(new Rect(766,142,226,320),abyssalPreview,"深海隧道","4","海底玻璃隧道","AbyssalPassage");
         GaragePanel();
-        GUI.Label(new Rect(48,650,930,32),"Click a circuit or press 1–4     ·     F1 returns here from any race",copy);
+        if (SprintFacilityGui.Button(new Rect(474,536,198,35),"我的车库 [G]",badge)) Open(GarageScene);
+        if (SprintFacilityGui.Button(new Rect(474,577,198,35),"车辆试验场 [T]",badge)) Open(ProvingGroundScene);
+        GUI.Label(new Rect(48,650,930,32),"点击赛道或按 1–4 进入比赛　·　按 F1 返回主菜单",copy);
         GUI.matrix = old;
     }
 
@@ -95,6 +101,7 @@ public sealed class SprintTrackMenu : MonoBehaviour
             Destroy(displayCar);
         }
         displayCar = Instantiate(garage[selectedCar].model, previewAnchor, false);
+        SprintCarPaint.Apply(displayCar,garage[selectedCar]);
     }
 
     private void OnDestroy()
@@ -112,10 +119,10 @@ public sealed class SprintTrackMenu : MonoBehaviour
         Fill(new Rect(48,478,944,152), new Color(.08f,.14f,.21f));
         var photo = new Rect(730,482,258,144);
         if (carPreview) GUI.DrawTexture(photo,carPreview,ScaleMode.ScaleToFit);
-        GUI.Label(new Rect(61,485,520,27),"GARAGE  /  Q · E",badge);
+        GUI.Label(new Rect(61,485,520,27),"选择车辆　Q / E",badge);
         GUI.Label(new Rect(113,511,580,35),car.displayName,heading);
-        GUI.Label(new Rect(113,550,596,28),car.character,copy);
-        GUI.Label(new Rect(113,582,598,29),$"{car.topSpeedKph:0} km/h target   ·   {car.mass:0} kg   ·   {selectedCar+1}/{garage.Length}",badge);
+        GUI.Label(new Rect(113,550,350,28),car.character,copy);
+        GUI.Label(new Rect(113,582,350,29),$"{car.topSpeedKph:0} km/h 目标极速   ·   {car.mass:0} kg   ·   {selectedCar+1}/{garage.Length}",badge);
         if (GUI.Button(new Rect(64,520,36,77),"<")) ShiftCar(-1);
         if (GUI.Button(new Rect(682,520,36,77),">")) ShiftCar(1);
     }
@@ -137,7 +144,7 @@ public sealed class SprintTrackMenu : MonoBehaviour
 
     private static GUIStyle Label(int size,Color color,bool bold)
     {
-        var style=new GUIStyle(GUI.skin.label){fontSize=size,fontStyle=bold?FontStyle.Bold:FontStyle.Normal};
+        var style=new GUIStyle(GUI.skin.label){font=SprintFacilityGui.Chinese,fontSize=size,fontStyle=bold?FontStyle.Bold:FontStyle.Normal};
         style.normal.textColor=color;
         return style;
     }
@@ -150,6 +157,3 @@ public sealed class SprintTrackMenu : MonoBehaviour
         GUI.color=old;
     }
 }
-
-
-

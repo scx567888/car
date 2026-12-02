@@ -657,11 +657,7 @@ MonoBehaviour:
   abyssalPreview: {fileID: 2800000, guid: afdd92e6c674e784db026d8c941f1442, type: 3}
   garage:
   - {fileID: 11400000, guid: 36f8d93c7adac5947838d62915389332, type: 2}
-  - {fileID: 11400000, guid: 0d171cab3f585cf42a92ac70aeb48749, type: 2}
-  - {fileID: 11400000, guid: bd74fdf5df1f35f458995cf2210d86d8, type: 2}
-  - {fileID: 11400000, guid: 09cf562bf59a15344978c79340223320, type: 2}
-  - {fileID: 11400000, guid: 045719e3e650db5409aeaad2c9128fea, type: 2}
-  - {fileID: 11400000, guid: dc16c53b1f9906e4aa640294605b794b, type: 2}
+  - {fileID: 11400000, guid: 98febbada134de4468e5f3feefe4d9e9, type: 2}
   previewCamera: {fileID: 1132808829}
   previewAnchor: {fileID: 747994048}
 --- !u!4 &1614235850

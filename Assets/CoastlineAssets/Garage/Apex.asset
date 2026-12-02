@@ -4229,7 +4229,7 @@ MonoBehaviour:
   m_Name: Apex
   m_EditorClassIdentifier: Assembly-CSharp::SprintCarDefinition
   displayName: Apex GT
-  character: "Grand tourer \xB7 highest top speed"
+  character: 长途 GT 跑车 · 最高极速
   model: {fileID: 7940057334305017956, guid: d0d2471cf580d2a478d5ba4e9ec01fc2, type: 3}
   mass: 1730
   topSpeedKph: 320

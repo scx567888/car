@@ -3217,7 +3217,7 @@ MonoBehaviour:
   m_Name: Monarch
   m_EditorClassIdentifier: Assembly-CSharp::SprintCarDefinition
   displayName: Monarch GT
-  character: "Front-engine GT \xB7 steady on long sweepers"
+  character: 前置引擎 GT · 高速弯稳定
   model: {fileID: 8525247695979035530, guid: 8776afe266732c249a9f2616e024988c, type: 3}
   mass: 1810
   topSpeedKph: 308

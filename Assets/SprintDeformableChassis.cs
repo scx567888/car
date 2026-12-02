@@ -41,7 +41,7 @@ internal sealed class SprintDeformableChassis
                 if ((point[axis] - center[axis]) * sign > .07f) continue;
 
                 // Move the struck face inward while keeping its opposite face anchored.
-                float minimum = volume.Size[axis] * (volume.Size[axis] > 1.1f ? .75f : .40f);
+                float minimum = volume.Size[axis] * (volume.Size[axis] > 1.1f ? .54f : .28f);
                 float squash = Mathf.Min(depth * weight * .80f, Mathf.Max(0f, size[axis] - minimum));
                 size[axis] -= squash;
                 center[axis] += sign * squash * .5f;

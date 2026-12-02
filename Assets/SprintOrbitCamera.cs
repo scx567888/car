@@ -19,6 +19,9 @@ public sealed class SprintOrbitCamera : MonoBehaviour
     private float followHeading, followDistance;
     private SprintVehicle vehicle;
     private float horizonRoll;
+    private int mode;
+    private float zoom = 1f, cockpitFov = 72f;
+    private float OrbitPitch => mode == 2 ? 0f : ChasePitch;
 
     private void Awake()
     {
@@ -47,28 +50,37 @@ public sealed class SprintOrbitCamera : MonoBehaviour
     public void ResetView()
     {
         yaw = visibleYaw = 0;
-        pitch = visiblePitch = ChasePitch;
+        pitch = visiblePitch = OrbitPitch;
         horizonRoll = 0f;
         lastMouse = float.NegativeInfinity;
         UpdateView(0, true);
     }
 
-    public void Follow(float speed)
+    public void Follow(bool captureOnClick = true)
     {
         if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) ReleaseCursor();
-        if (Mouse.current?.leftButton.wasPressedThisFrame == true) CaptureCursor();
+        if (captureOnClick && Mouse.current?.leftButton.wasPressedThisFrame == true) CaptureCursor();
         if (ownsCursor && Cursor.lockState != CursorLockMode.Locked) ReleaseCursor();
         if (ownsCursor && Mouse.current != null)
             Orbit(Mouse.current.delta.ReadValue(), Time.unscaledTime);
+        if (Keyboard.current?.vKey.wasPressedThisFrame == true)
+        {
+            mode = (mode+1)%3;
+            yaw = visibleYaw = 0f;
+            pitch = visiblePitch = OrbitPitch;
+        }
+        float scroll = Mouse.current?.scroll.ReadValue().y ?? 0;
+        if (mode == 2) cockpitFov = Mathf.Clamp(cockpitFov-scroll*.035f,48f,85f);
+        else zoom = Mathf.Clamp(zoom - scroll*.0011f,.55f,1.8f);
         UpdateView(Time.unscaledDeltaTime, false);
-        view.fieldOfView = Mathf.Lerp(view.fieldOfView, Mathf.Lerp(60f, 71f, Mathf.InverseLerp(24f, 81f, speed)), 1f - Mathf.Exp(-7f * Time.deltaTime));
+        view.fieldOfView = mode == 2 ? cockpitFov : 65f;
     }
 
     private void Orbit(Vector2 motion, float time)
     {
         if (motion.sqrMagnitude < .01f) return;
         yaw = Mathf.DeltaAngle(0f, yaw + motion.x * .23f);
-        pitch = Mathf.Clamp(pitch - motion.y * .17f, 6f, 65f);
+        pitch = Mathf.Clamp(pitch - motion.y * .17f, mode == 2 ? -50f : 6f, 65f);
         lastMouse = time;
     }
 
@@ -78,27 +90,35 @@ public sealed class SprintOrbitCamera : MonoBehaviour
         {
             float returning = Damp(4.6f, dt);
             yaw = Mathf.LerpAngle(yaw, 0f, returning);
-            pitch = Mathf.Lerp(pitch, ChasePitch, returning);
+            pitch = Mathf.Lerp(pitch, OrbitPitch, returning);
         }
 
         float orbit = snap ? 1f : Damp(17f, dt);
         visibleYaw = Mathf.LerpAngle(visibleYaw, yaw, orbit);
         visiblePitch = Mathf.Lerp(visiblePitch, pitch, orbit);
+        if (mode == 2)
+        {
+            var eye = vehicle ? vehicle.DriverEye : null;
+            transform.SetPositionAndRotation(eye ? eye.position : car.TransformPoint(new Vector3(-.32f,1.14f,-.18f)),
+                car.rotation * Quaternion.Euler(visiblePitch,visibleYaw,0));
+            view.nearClipPlane = .035f;
+            return;
+        }
+        view.nearClipPlane = .12f;
         Vector3 forward = car.forward;
         float heading = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
         followHeading = snap ? heading : Mathf.LerpAngle(followHeading, heading, Damp(9.5f, dt));
         Vector3 anchor = car.position + Vector3.up * 1.02f;
-        float horizontal = snap ? 1f : Damp(13f, dt);
         float vertical = snap ? 1f : Damp(7.1f, dt);
-        focus.x = Mathf.Lerp(focus.x, anchor.x, horizontal);
-        focus.z = Mathf.Lerp(focus.z, anchor.z, horizontal);
+        focus.x = anchor.x;
+        focus.z = anchor.z;
         focus.y = Mathf.Lerp(focus.y, anchor.y, vertical);
 
         Vector3 direction = Quaternion.Euler(visiblePitch, followHeading + visibleYaw, 0f) * Vector3.back;
         bool inChase = Time.unscaledTime - lastMouse > RecenterDelay;
         var load = vehicle && inChase && !snap ? vehicle.LocalAcceleration : Vector3.zero;
         var kick = vehicle && inChase && !snap ? vehicle.ImpactKick : Vector3.zero;
-        float desiredDistance = ChaseDistance + Mathf.Clamp(load.z * .018f, -.21f, .27f);
+        float desiredDistance = (mode == 1 ? 12.6f : ChaseDistance) * zoom;
         float clearance = desiredDistance;
         int hits = Physics.SphereCastNonAlloc(focus, .24f, direction, obstructions, desiredDistance,
             Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
@@ -112,7 +132,7 @@ public sealed class SprintOrbitCamera : MonoBehaviour
         if (snap) followDistance = clearance;
         else if (clearance < desiredDistance && clearance < followDistance) followDistance = clearance;
         else followDistance = Mathf.Lerp(followDistance, clearance, Damp(5f, dt));
-        var desiredRecoil = clearance >= desiredDistance - .03f ? kick : Vector3.zero;
+        var desiredRecoil = clearance >= desiredDistance - .03f ? Vector3.ProjectOnPlane(kick, direction) : Vector3.zero;
         recoil = snap ? Vector3.zero : Vector3.Lerp(recoil, desiredRecoil, Damp(18f, dt));
         transform.position = focus + direction * followDistance + recoil;
         float lookAhead = Mathf.Lerp(2.7f, 0f, Mathf.Clamp01(Mathf.Abs(visibleYaw) / 40f));
@@ -124,4 +144,3 @@ public sealed class SprintOrbitCamera : MonoBehaviour
 
     private static float Damp(float rate, float dt) => 1f - Mathf.Exp(-rate * dt);
 }
-

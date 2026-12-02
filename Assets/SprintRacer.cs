@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 public sealed class SprintRacer : MonoBehaviour
 {
     [SerializeField] private SprintCircuit circuit;
-    [SerializeField] private string courseTitle = "COASTLINE SPRINT";
-    [SerializeField] private string eventTitle = "COASTAL GRAND PRIX";
+    [SerializeField] private string courseTitle = "海岸竞速";
+    [SerializeField] private string eventTitle = "海岸大奖赛";
     [SerializeField] private Transform[] opponents = System.Array.Empty<Transform>();
     private const int LapTarget = 2;
     private const float GridDistance = -13f;
@@ -32,7 +32,7 @@ public sealed class SprintRacer : MonoBehaviour
     [SerializeField] private SprintBreakable[] breakables = System.Array.Empty<SprintBreakable>();
     private Pose[] obstacleStarts;
     private bool throttle, brake;
-    private float turn;
+    private float turn, recovery;
     [SerializeField] private TrailRenderer[] skidTrails = System.Array.Empty<TrailRenderer>();
 
     private float speed, elapsed, progress, best;
@@ -41,6 +41,7 @@ public sealed class SprintRacer : MonoBehaviour
 
     private void Awake()
     {
+        SprintFacilityGui.SetSignFont();
         if (!circuit || !car || !chaseCamera || !vehicle)
         {
             enabled = false;
@@ -53,7 +54,7 @@ public sealed class SprintRacer : MonoBehaviour
             rivals[i] = new Opponent
             {
                 Vehicle = opponents[i].GetComponent<SprintVehicle>(),
-                Cruise = 28f + i * 2.2f,
+                Cruise = 73f + i * 6f,
                 PreferredLane = i % 2 == 0 ? -2.65f : 2.65f
             };
         }
@@ -119,7 +120,7 @@ public sealed class SprintRacer : MonoBehaviour
             }
 
             float lane = ClearLane(rival);
-            rival.SteeringLane = Mathf.MoveTowards(rival.SteeringLane, lane, 2f * dt);
+            rival.SteeringLane = Mathf.MoveTowards(rival.SteeringLane, lane, 3.8f * dt);
             var body = rival.Vehicle.Body;
             float speed = rival.Vehicle.Speed;
             rival.BackoffCooldown = Mathf.Max(0f, rival.BackoffCooldown - dt);
@@ -138,16 +139,13 @@ public sealed class SprintRacer : MonoBehaviour
                 continue;
             }
             float lookDistance = 6f + speed * .53f;
-            circuit.Sample(rival.Station + lookDistance, rival.SteeringLane, out var look, out var ahead);
-            circuit.Sample(rival.Station + lookDistance + 17f, 0, out _, out var further);
-            float bend = Vector3.Angle(Vector3.ProjectOnPlane(ahead, Vector3.up),
-                Vector3.ProjectOnPlane(further, Vector3.up));
+            circuit.Sample(rival.Station + lookDistance, rival.SteeringLane, out var look, out _);
             Vector3 target = Vector3.ProjectOnPlane(look - body.position, Vector3.up);
             Vector3 heading = Vector3.ProjectOnPlane(body.rotation * Vector3.forward, Vector3.up);
             float error = Vector3.SignedAngle(heading, target, Vector3.up) * Mathf.Deg2Rad;
             float wheelAngle = Mathf.Atan2(2f * rival.Vehicle.Wheelbase * Mathf.Sin(error), Mathf.Max(3f, target.magnitude)) * Mathf.Rad2Deg;
-            float steering = Mathf.Clamp(wheelAngle / rival.Vehicle.SteeringLimitFor(speed), -1f, 1f);
-            float targetSpeed = Mathf.Lerp(rival.Cruise, 13.2f, Mathf.InverseLerp(4f, 46f, bend));
+            float steering = Mathf.Clamp(wheelAngle / rival.Vehicle.SteeringLockAtSpeed(speed), -1f, 1f);
+            float targetSpeed = PlannedSpeed(rival,speed);
             if (Mathf.Abs(error) > .70f) targetSpeed = Mathf.Min(9f, targetSpeed);
             if (rival.Distance >= RaceDistance) targetSpeed = 9f;
             rival.Vehicle.Drive(dt, speed < targetSpeed, speed > targetSpeed + 2.3f,
@@ -157,33 +155,68 @@ public sealed class SprintRacer : MonoBehaviour
 
     private float ClearLane(Opponent rival)
     {
-        const float laneSpacing = 2.45f;
-        float preferred = rival.PreferredLane;
-        float otherLane = -preferred;
-        float preferredRoom = AvailableRoom(rival, preferred);
-        float otherRoom = AvailableRoom(rival, otherLane);
-        if (preferredRoom < 17f && otherRoom > preferredRoom + 3f)
-            return otherLane;
-        if (Mathf.Abs(rival.Lane - otherLane) < laneSpacing && preferredRoom < 13f)
-            return otherLane;
-        return preferred;
+        float target = rival.SteeringLane;
+        float best = LaneScore(rival,target);
+        for (int i=-1;i<=1;i++)
+        {
+            float lane = i*Mathf.Min(3.1f,circuit.HalfWidth-1.45f);
+            float score = LaneScore(rival,lane);
+            if (score <= best+2f) continue;
+            best = score;
+            target = lane;
+        }
+        return target;
     }
 
-    private float AvailableRoom(Opponent rival, float lane)
+    private float LaneScore(Opponent rival,float lane) =>
+        AvailableRoom(rival,lane,out _) - Mathf.Abs(lane-rival.Lane)*1.7f -
+        Mathf.Abs(lane-rival.PreferredLane)*.24f;
+
+    private float PlannedSpeed(Opponent rival,float speed)
     {
-        float room = 30f;
+        float target = rival.Cruise;
+        float horizon = Mathf.Clamp(speed*speed/15f,82f,400f);
+        float step = Mathf.Clamp(horizon/15f,8f,22f);
+        for (float distance=0f;distance<=horizon;distance+=step)
+        {
+            circuit.Sample(rival.Station+distance,0f,out _,out var a);
+            circuit.Sample(rival.Station+distance+21f,0f,out _,out var b);
+            float angle = Vector3.Angle(Vector3.ProjectOnPlane(a,Vector3.up),
+                Vector3.ProjectOnPlane(b,Vector3.up))*Mathf.Deg2Rad;
+            float cornerSpeedSquared = 21f*10.8f/Mathf.Max(.015f,angle);
+            target = Mathf.Min(target,Mathf.Sqrt(cornerSpeedSquared+15f*Mathf.Max(0,distance-8)));
+        }
+        float room = AvailableRoom(rival,rival.SteeringLane,out float leaderSpeed);
+        if (room < 100f)
+            target = Mathf.Min(target,Mathf.Sqrt(leaderSpeed*leaderSpeed+13f*Mathf.Max(0,room-9f)));
+        return target;
+    }
+
+    private float AvailableRoom(Opponent rival, float lane,out float leaderSpeed)
+    {
+        float room = 120f;
+        leaderSpeed = rival.Cruise;
         float playerAhead = progress - rival.Distance;
-        if (playerAhead > -3.6f && playerAhead < room)
+        if (playerAhead > -12f && playerAhead < room)
         {
             circuit.Sample(rival.Station, 0, out var center, out var forward);
             float playerLane = Vector3.Dot(car.position - center, Vector3.Cross(Vector3.up, forward).normalized);
-            if (Mathf.Abs(playerLane - lane) < 2.1f) room = playerAhead;
+            if (Mathf.Abs(playerLane - lane) < 2.25f &&
+                (playerAhead >= -3.6f || vehicle.Speed > rival.Vehicle.Speed+1.5f))
+            {
+                room = playerAhead;
+                leaderSpeed = vehicle.Speed;
+            }
         }
         foreach (var other in rivals)
         {
             if (other == rival || Mathf.Abs(other.Lane - lane) >= 2.1f) continue;
             float gap = other.Distance - rival.Distance;
-            if (gap > -3.6f && gap < room) room = gap;
+            if (gap < room && (gap > -3.6f || gap > -12f && other.Vehicle.Speed > rival.Vehicle.Speed+1.5f))
+            {
+                room = gap;
+                leaderSpeed = other.Vehicle.Speed;
+            }
         }
         return room;
     }
@@ -205,10 +238,11 @@ public sealed class SprintRacer : MonoBehaviour
     private void Update()
     {
         var keyboard = Keyboard.current;
+        if (vehicle.Lights) vehicle.Lights.ReadDrivingControls(keyboard);
         if (keyboard == null)
         {
             throttle = brake = false;
-            turn = 0;
+            turn = recovery = 0;
             return;
         }
 
@@ -218,13 +252,18 @@ public sealed class SprintRacer : MonoBehaviour
             UnityEngine.SceneManagement.SceneManager.LoadScene(SprintTrackMenu.MenuScene);
             return;
         }
-        if (keyboard.rKey.wasPressedThisFrame) ResetRace();
+        if (keyboard.rKey.wasPressedThisFrame)
+        {
+            if (keyboard.shiftKey.isPressed) ResetRace();
+            else vehicle.RepairDamage();
+        }
         if (keyboard.backspaceKey.wasPressedThisFrame) RecoverCar();
-        throttle = keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed;
-        brake = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed;
-        bool left = keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed;
-        bool right = keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed;
+        throttle = keyboard.wKey.isPressed;
+        brake = keyboard.sKey.isPressed;
+        bool left = keyboard.aKey.isPressed;
+        bool right = keyboard.dKey.isPressed;
         turn = (right ? 1f : 0f) - (left ? 1f : 0f);
+        recovery = (keyboard.rightArrowKey.isPressed ? 1f : 0f) - (keyboard.leftArrowKey.isPressed ? 1f : 0f);
         if (throttle && !running && !finished)
         {
             running = true;
@@ -275,6 +314,7 @@ public sealed class SprintRacer : MonoBehaviour
     {
         if (!finished && circuit.HasFallen(vehicle.Body.position, playerStation)) RecoverCar();
         float dt = Time.fixedDeltaTime;
+        vehicle.RollAssist(recovery);
         speed = vehicle.Speed;
         if (!running || finished)
         {
@@ -327,8 +367,10 @@ public sealed class SprintRacer : MonoBehaviour
                 trail.emitting = false;
             }
         }
-        chaseCamera.Follow(speed);
+        chaseCamera.Follow();
     }
+
+    private SprintDrivingHud drivingHud;
 
     private void OnGUI()
     {
@@ -345,33 +387,50 @@ public sealed class SprintRacer : MonoBehaviour
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
         float width = Screen.width / scale;
         float height = Screen.height / scale;
-        Panel(new Rect(24, 24, 372, 147));
-        GUI.Label(new Rect(43, 34, 330, 30), courseTitle, title);
-        int lap = Mathf.Clamp(Mathf.FloorToInt(progress / circuit.Length) + 1, 1, LapTarget);
-        GUI.Label(new Rect(43, 65, 231, 40),
-            $"P{Position()}/{rivals.Length + 1}    LAP {lap}/{LapTarget}", value);
-        GUI.Label(new Rect(278, 71, 100, 32), $"{(vehicle.ReverseEngaged ? "R" : $"D{vehicle.Gear}")}  {speed * 3.6f:0} km/h", note);
-        GUI.Label(new Rect(43, 106, 330, 25), best > 0 ? $"TIME {elapsed:0.0}s  /  BEST {best:0.0}s" : $"TIME {elapsed:0.0}s  /  {circuit.Length / 1000f:0.00} km PER LAP", note);
+        if (drivingHud == null)
+        {
+            drivingHud = new SprintDrivingHud();
+            var route = new Vector3[193];
+            for (int i = 0; i < route.Length; i++)
+                circuit.Sample(i * circuit.Length / (route.Length - 1),0f,out route[i],out _);
+            drivingHud.SetRoute(route);
+        }
+        Panel(new Rect(24,24,266,244));
+        GUI.Label(new Rect(39,31,234,30),courseTitle,title);
+        int lap = Mathf.Clamp(Mathf.FloorToInt(progress / circuit.Length) + 1,1,LapTarget);
+        GUI.Label(new Rect(39,61,234,30),$"名次 {Position()}/{rivals.Length+1}  ·  圈数 {lap}/{LapTarget}",titleSmall);
+        GUI.Label(new Rect(39,84,234,22),$"{elapsed:0.0} 秒    ·    {circuit.Length/1000f:0.00} 公里 / 圈",note);
+        Rect map = new(35,109,244,130);
+        drivingHud.Map(map,true);
+        for (int i=0;i<rivals.Length;i++)
+            drivingHud.Marker(map,rivals[i].Vehicle.Body.position,SprintDrivingHud.Opponent,(i+1).ToString());
+        drivingHud.Marker(map,vehicle.Body.position,SprintDrivingHud.Player);
+        float completion = Mathf.Clamp01(progress/RaceDistance);
+        SprintFacilityGui.Fill(new Rect(35,248,244,5),new Color(.24f,.36f,.46f));
+        SprintFacilityGui.Fill(new Rect(35,248,244*completion,5),SprintDrivingHud.Player);
+        drivingHud.DrawTelemetry(width-298,24,vehicle);
 
-        Panel(new Rect(43, 150, 326, 5));
-        var barTint = GUI.color;
-        GUI.color = vehicle.EngineRpm > 6700f ? new Color(1f,.37f,.23f) : new Color(.20f, .63f, .95f);
-        GUI.DrawTexture(new Rect(43, 150, 326 * Mathf.Clamp01(vehicle.EngineRpm / 7600f), 5), Texture2D.whiteTexture);
-        GUI.color = barTint;
-        GUI.Label(new Rect(43, 125, 231, 24), vehicle.Tuning.displayName, titleSmall);
-        GUI.Label(new Rect(278, 124, 100, 24), $"{vehicle.EngineRpm:0} rpm", note);
-
-        Panel(new Rect(24, height - 58, 925, 34));
+        Panel(new Rect(24, height - 88, 925, 64));
+        if (vehicle.Lights)
+        {
+            var lights = vehicle.Lights;
+            string mode = lights.Headlamps == SprintVehicleLighting.BeamMode.High ? "远光" :
+                lights.Headlamps == SprintVehicleLighting.BeamMode.Low ? "近光" : "关闭";
+            string left = lights.LeftFlashing ? "◀" : "·";
+            string right = lights.RightFlashing ? "▶" : "·";
+            GUI.Label(new Rect(39,height - 84,886,26),
+                $"{left}   {right}     {mode}　/　Z / X 转向灯　H 双闪　L 近光　K 远光",titleSmall);
+        }
         GUI.Label(new Rect(39, height - 54, 886, 26),
-            "W  Gas     A/D  Steer     S  Brake / Hold for Reverse     Mouse  Look     Backspace  Recover     R  Restart    F1  Tracks", note);
+            "W 油门　S 刹车 / 停稳长按倒挡　A/D 转向　←/→ 翻正　V 镜头　滚轮缩放　退格复位　R 修车　Shift+R 重赛　F1 菜单", note);
 
         if (!running || finished)
         {
             var card = new Rect((width - 380) / 2f, height * .31f, 380, 99);
             Panel(card);
-            string headingText = !running ? eventTitle : finishPosition == 1 ? "RACE WINNER" : $"FINISHED  P{finishPosition}";
+            string headingText = !running ? eventTitle : finishPosition == 1 ? "比赛冠军" : $"完赛名次　{finishPosition}";
             GUI.Label(new Rect(card.x + 18, card.y + 12, 346, 36), headingText, value);
-            string hint = !running ? $"{LapTarget} laps against {rivals.Length} rivals    /    W to start" : $"Time  {elapsed:0.00}s    ·    R to race again";
+            string hint = !running ? $"{LapTarget} 圈　对手 {rivals.Length} 辆　/　按 W 发车" : $"用时　{elapsed:0.00} 秒　·　按 Shift+R 重赛";
             GUI.Label(new Rect(card.x + 18, card.y + 58, 346, 24), hint, note);
         }
         GUI.matrix = matrix;
@@ -379,7 +438,7 @@ public sealed class SprintRacer : MonoBehaviour
 
     private static GUIStyle Style(int size, FontStyle weight, Color tint)
     {
-        var style = new GUIStyle(GUI.skin.label) { fontSize = size, fontStyle = weight };
+        var style = new GUIStyle(GUI.skin.label) { font = SprintFacilityGui.Chinese, fontSize = size, fontStyle = weight };
         style.normal.textColor = tint;
         return style;
     }
@@ -393,6 +452,3 @@ public sealed class SprintRacer : MonoBehaviour
     }
 
 }
-
-
-

@@ -17,7 +17,7 @@ RenderSettings:
   m_Fog: 1
   m_FogColor: {r: 0.085, g: 0.28, b: 0.36, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.0125
+  m_FogDensity: 0.0055
   m_LinearFogStart: 111
   m_LinearFogEnd: 324
   m_AmbientSkyColor: {r: 0.43, g: 0.69, b: 0.76, a: 1}
@@ -337,7 +337,7 @@ MonoBehaviour:
   - {fileID: 941015080}
   asphalt: {fileID: 13400000, guid: f4385aeace808f544b6967d4cef51bbb, type: 2}
   garage: []
-  opponentDefinition: {fileID: 11400000, guid: 09cf562bf59a15344978c79340223320, type: 2}
+  opponentDefinition: {fileID: 11400000, guid: 98febbada134de4468e5f3feefe4d9e9, type: 2}
 --- !u!65 &2281664
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8158,7 +8158,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 170886092}
-  m_Text: A B Y S S A L   P A S S A G E
+  m_Text: 深海隧道
   m_OffsetZ: 0
   m_CharacterSize: 0.09944
   m_LineSpacing: 1
@@ -65489,11 +65489,7 @@ MonoBehaviour:
   asphalt: {fileID: 13400000, guid: f4385aeace808f544b6967d4cef51bbb, type: 2}
   garage:
   - {fileID: 11400000, guid: 36f8d93c7adac5947838d62915389332, type: 2}
-  - {fileID: 11400000, guid: 0d171cab3f585cf42a92ac70aeb48749, type: 2}
-  - {fileID: 11400000, guid: bd74fdf5df1f35f458995cf2210d86d8, type: 2}
-  - {fileID: 11400000, guid: 09cf562bf59a15344978c79340223320, type: 2}
-  - {fileID: 11400000, guid: 045719e3e650db5409aeaad2c9128fea, type: 2}
-  - {fileID: 11400000, guid: dc16c53b1f9906e4aa640294605b794b, type: 2}
+  - {fileID: 11400000, guid: 98febbada134de4468e5f3feefe4d9e9, type: 2}
   opponentDefinition: {fileID: 0}
 --- !u!65 &1319215409
 BoxCollider:
@@ -88523,7 +88519,7 @@ MonoBehaviour:
   - {fileID: 883676679}
   asphalt: {fileID: 13400000, guid: f4385aeace808f544b6967d4cef51bbb, type: 2}
   garage: []
-  opponentDefinition: {fileID: 11400000, guid: dc16c53b1f9906e4aa640294605b794b, type: 2}
+  opponentDefinition: {fileID: 11400000, guid: 36f8d93c7adac5947838d62915389332, type: 2}
 --- !u!65 &1757623122
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -96117,7 +96113,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.1
-  far clip plane: 350
+  far clip plane: 5500
   field of view: 60
   orthographic: 0
   orthographic size: 5
@@ -105373,8 +105369,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SprintRacer
   circuit: {fileID: 1114946753}
-  courseTitle: ABYSSAL PASSAGE
-  eventTitle: ABYSSAL GRAND PRIX
+  courseTitle: 深海隧道
+  eventTitle: 深海大奖赛
   opponents:
   - {fileID: 2281660}
   - {fileID: 1757623118}

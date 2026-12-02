@@ -199,10 +199,10 @@ PhysicsMaterial:
   m_PrefabAsset: {fileID: 0}
   m_Name: Rounded vehicle collision shell
   serializedVersion: 2
-  m_DynamicFriction: 0.04
-  m_StaticFriction: 0.06
+  m_DynamicFriction: 0.34
+  m_StaticFriction: 0.47
   m_Bounciness: 0.015
-  m_FrictionCombine: 2
+  m_FrictionCombine: 0
   m_BounceCombine: 2
 --- !u!134 &5930893779457046646
 PhysicsMaterial:

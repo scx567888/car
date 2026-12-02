@@ -5653,7 +5653,7 @@ MonoBehaviour:
   m_Name: Vector
   m_EditorClassIdentifier: Assembly-CSharp::SprintCarDefinition
   displayName: Vector RS
-  character: "Sports sedan \xB7 AWD traction and strong brakes"
+  character: 运动轿车 · 四驱牵引与强力制动
   model: {fileID: 7913892641289782908, guid: 39d9fb271fa4a2c4ab53033b21acbc61, type: 3}
   mass: 1665
   topSpeedKph: 284

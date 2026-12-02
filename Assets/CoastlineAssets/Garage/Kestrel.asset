@@ -3039,7 +3039,7 @@ MonoBehaviour:
   m_Name: Kestrel
   m_EditorClassIdentifier: Assembly-CSharp::SprintCarDefinition
   displayName: Kestrel R
-  character: "Club coupe \xB7 light and quick through bends"
+  character: 轻量双门跑车 · 擅长连续弯道
   model: {fileID: 3977656779335833793, guid: 32d007ac25a50224598e82dc1d0003b2, type: 3}
   mass: 1415
   topSpeedKph: 290

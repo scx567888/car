@@ -4,11 +4,15 @@ Shader "Coastline/Automotive Finish"
     {
         _BaseColor ("Color", Color) = (.20,.04,.04,1)
         _BaseMap ("Base map", 2D) = "white" {}
+        _PaintAtlas ("Recolorable baked paint atlas", Float) = 0
+        _CustomPaint ("Custom paint selected", Float) = 0
         _Metallic ("Metallic", Range(0,1)) = .25
         _Smoothness ("Smoothness", Range(0,1)) = .72
+        _Pearl ("Pearlescent interference", Range(0,1)) = 0
         _Coat ("Clear coat", Range(0,1)) = .9
         _Finish ("Finish type", Float) = 0
         _LampOutput ("Lamp brightness", Float) = 0
+        _LampTint ("Optional emitter tint", Color) = (0, 0, 0, 0)
         _Cull ("Cull", Float) = 2
     }
     SubShader
@@ -41,7 +45,8 @@ Shader "Coastline/Automotive Finish"
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
                 half4 _BaseColor;
-                half _Metallic, _Smoothness, _Coat, _Finish, _LampOutput, _Cull;
+                half _Metallic, _Smoothness, _Coat, _Pearl, _Finish, _LampOutput, _Cull, _PaintAtlas, _CustomPaint;
+                half4 _LampTint;
             CBUFFER_END
             struct Attributes
             {
@@ -93,7 +98,14 @@ Shader "Coastline/Automotive Finish"
             {
                 half3 n = normalize(input.normal);
                 half3 view = GetWorldSpaceNormalizeViewDir(input.world);
-                half3 rgb = _BaseColor.rgb*SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,input.uv).rgb;
+                half3 texel = SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,input.uv).rgb;
+                half3 rgb = _BaseColor.rgb * texel;
+                if (_PaintAtlas > .5 && _CustomPaint > .5)
+                {
+                    half paintMask = smoothstep(.008, .045, texel.r - max(texel.g, texel.b));
+                    half shading = saturate(texel.r / .21);
+                    rgb = lerp(texel, _BaseColor.rgb * shading, paintMask);
+                }
                 half fine = Grained(input.local,630);
                 half broad = Grained(input.local,117);
                 half3 emission = 0;
@@ -104,7 +116,8 @@ Shader "Coastline/Automotive Finish"
                 if (_Finish < .5)
                 {
                     half grit = .936 + fine * .145;
-                    rgb *= grit;
+                    half grazing = pow(1-saturate(dot(n,view)),2);
+                    rgb = rgb * grit + _Pearl * grazing * half3(.045,.065,.12);
                     smoothness = saturate(smoothness + (fine-.5)*.047);
                     half band = cos(input.local.y * 415 + sin(input.local.z*39 + input.local.x*53)*2.9)*.5+.5;
                     half abrasions = smoothstep(.21,.84,input.damage.x) * (.44 + pow(band,6)*.34 + broad*.22);
@@ -131,7 +144,8 @@ Shader "Coastline/Automotive Finish"
                     float2 cells=input.uv*float2(35,5);
                     half prism=pow(saturate((1-abs(frac(cells.x)-.5)*2)*(1-abs(frac(cells.y)-.5)*2)),.57);
                     half edging=1-.33*pow(1-saturate(dot(n,view)),2);
-                    emission=rgb*(.36+.62*prism)*_LampOutput*(1-input.damage.y*.74);
+                    half3 emitter=lerp(rgb,_LampTint.rgb,_LampTint.a);
+                    emission=emitter*(.36+.62*prism)*_LampOutput*(1-input.damage.y*.74);
                     rgb *= edging*(.72+prism*.31);
                 }
                 else

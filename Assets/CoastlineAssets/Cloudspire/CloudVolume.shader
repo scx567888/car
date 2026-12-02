@@ -5,6 +5,9 @@ Shader "Coastline/Cloud Volume"
         _Tint ("Cloud color", Color) = (.66,.73,.80,1)
         _Density ("Density", Range(.1,4)) = 1
         _Seed ("Variation", Float) = 1
+        _OpacityLimit ("Maximum opacity", Range(.1,1)) = .94
+        _RoadMist ("Road visibility", Range(0,1)) = 0
+        _Flow ("Noise flow", Vector) = (.075,.014,.048,0)
     }
     SubShader
     {
@@ -23,7 +26,8 @@ Shader "Coastline/Cloud Volume"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Tint;
-                float _Density, _Seed;
+                float4 _Flow;
+                float _Density, _Seed, _OpacityLimit, _RoadMist;
             CBUFFER_END
 
             struct Varyings { float4 positionCS:SV_POSITION; float3 positionWS:TEXCOORD0; };
@@ -51,11 +55,13 @@ Shader "Coastline/Cloud Volume"
                 return lerp(lerp(v.x,v.y,f.x),lerp(v.z,v.w,f.x),f.y);
             }
 
-            float Field(float3 p)
+            float Field(float3 p, float3 flow)
             {
-                float edge=saturate((1-length(p*2))*3.2);
-                float3 q=p*float3(6.3,4.1,6.3)+_Seed;
-                float billows=Noise(q)*.63+Noise(q*2.1+11)*.25+Noise(q*4.4)*.12;
+                float3 q=p*float3(6.3,4.1,6.3)+_Seed+flow;
+                float core=Noise(q);
+                float radius=1-length(p*2);
+                float edge=saturate(radius*5)*smoothstep(0,.34,radius+(core-.5)*.44);
+                float billows=core*.66+Noise(q*2.1+11)*.25+Noise(q*4.4-flow*.4)*.09;
                 return edge*smoothstep(.31,.72,billows+edge*.11);
             }
 
@@ -86,24 +92,27 @@ Shader "Coastline/Cloud Volume"
                 }
                 if(farT<=nearT) discard;
 
-                const int steps=28;
+                const int steps=16;
                 float march=(farT-nearT)/steps;
                 float t=nearT+march*.5;
+                float3 flow=_Time.y*_Flow.xyz;
                 float4 sum=0;
                 [loop] for(int k=0;k<steps;k++,t+=march)
                 {
                     float3 p=origin+t*ray;
-                    float d=Field(p);
+                    float d=Field(p,flow);
                     if(d<.005) continue;
-                    float alpha=1-exp(-d*march*_Density*.085);
-                    float shadow=Field(p+float3(-.085,.14,.03));
+                    // Thin the near part of a road crossing while keeping its outer billows visible.
+                    float density=lerp(1,lerp(.18,1,smoothstep(20,132,t)),_RoadMist);
+                    float alpha=1-exp(-d*march*_Density*density*.042);
+                    float shadow=Field(p+float3(-.062,.12,.023),flow);
                     float glow=saturate(.54+(d-shadow)*1.6+p.y*.52);
                     float3 light=_Tint.rgb*lerp(float3(.32,.40,.56),float3(1.10,1.10,1.07),glow);
                     sum.rgb+=(1-sum.a)*alpha*light;
                     sum.a+=(1-sum.a)*alpha;
-                    if(sum.a>.988) break;
+                    if(sum.a>=_OpacityLimit) break;
                 }
-                return sum;
+                return sum*min(1,_OpacityLimit/max(sum.a,.0001));
             }
             ENDHLSL
         }
