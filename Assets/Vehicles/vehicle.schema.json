@@ -1,0 +1,1177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vehicle catalogue record v2",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "nameZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brandZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturerZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelYear": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1886
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "market": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "nameZh",
+        "brandZh",
+        "manufacturerZh",
+        "modelName",
+        "modelYear",
+        "market",
+        "trim",
+        "aliases"
+      ],
+      "additionalProperties": false
+    },
+    "roadSpec": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "lengthMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "widthMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "heightMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wheelbaseMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontTrackMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearTrackMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "groundClearanceMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "turningRadiusM": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "curbWeightKg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "grossWeightKg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "class": {
+              "type": "string",
+              "minLength": 1
+            },
+            "doorCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "seatCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fuelTankLitres": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "trunkLitres": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "trunkFoldedLitres": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frunkLitres": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "lengthMm",
+            "widthMm",
+            "heightMm",
+            "wheelbaseMm",
+            "frontTrackMm",
+            "rearTrackMm",
+            "groundClearanceMm",
+            "turningRadiusM",
+            "curbWeightKg",
+            "grossWeightKg",
+            "class",
+            "doorCount",
+            "seatCount",
+            "fuelTankLitres",
+            "trunkLitres",
+            "trunkFoldedLitres",
+            "frunkLitres"
+          ],
+          "additionalProperties": false
+        },
+        "massDistribution": {
+          "type": "object",
+          "properties": {
+            "frontAxleLoadRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearAxleLoadRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "condition": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "frontAxleLoadRatio",
+            "rearAxleLoadRatio",
+            "condition"
+          ],
+          "additionalProperties": false
+        },
+        "powertrain": {
+          "type": "object",
+          "properties": {
+            "energyType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "drive": {
+              "enum": [
+                "FWD",
+                "RWD",
+                "AWD",
+                "4WD"
+              ]
+            },
+            "transmission": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fixedGearCount": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "forwardGearRatios": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "minItems": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "finalDriveRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reverseRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineTorqueCurve": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rpm": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "torqueNm": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "rpm",
+                      "torqueNm"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motorTorqueCurve": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rpm": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "torqueNm": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "rpm",
+                      "torqueNm"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineMaxPowerKw": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineMaxTorqueNm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motorMaxPowerKw": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motorMaxTorqueNm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "systemMaxPowerKw": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "systemMaxTorqueNm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "energyType",
+            "drive",
+            "transmission",
+            "fixedGearCount",
+            "forwardGearRatios",
+            "finalDriveRatio",
+            "reverseRatio",
+            "engineTorqueCurve",
+            "motorTorqueCurve",
+            "engineMaxPowerKw",
+            "engineMaxTorqueNm",
+            "motorMaxPowerKw",
+            "motorMaxTorqueNm",
+            "systemMaxPowerKw",
+            "systemMaxTorqueNm"
+          ],
+          "additionalProperties": true
+        },
+        "chassis": {
+          "type": "object",
+          "properties": {
+            "frontTire": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "widthMm": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "aspectRatioPct": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "rimDiameterIn": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "nominalUnloadedRadiusMm": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "widthMm",
+                    "aspectRatioPct",
+                    "rimDiameterIn",
+                    "nominalUnloadedRadiusMm"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearTire": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "widthMm": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "aspectRatioPct": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "rimDiameterIn": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "nominalUnloadedRadiusMm": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "widthMm",
+                    "aspectRatioPct",
+                    "rimDiameterIn",
+                    "nominalUnloadedRadiusMm"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "optionalTireSizes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "widthMm": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "aspectRatioPct": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "rimDiameterIn": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "nominalUnloadedRadiusMm": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "code",
+                  "widthMm",
+                  "aspectRatioPct",
+                  "rimDiameterIn",
+                  "nominalUnloadedRadiusMm"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "frontTire",
+            "rearTire",
+            "optionalTireSizes"
+          ],
+          "additionalProperties": true
+        },
+        "performance": {
+          "type": "object",
+          "properties": {
+            "topSpeedKmh": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "zeroTo100KmhSeconds": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "topSpeedKmh",
+            "zeroTo100KmhSeconds"
+          ],
+          "additionalProperties": true
+        },
+        "battery": {
+          "type": "object",
+          "properties": {
+            "capacityKwh": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "chemistry": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "capacityKwh",
+            "chemistry"
+          ],
+          "additionalProperties": true
+        },
+        "panelOpenLimits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "string",
+                "minLength": 1
+              },
+              "maxOpenAngleDeg": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "node",
+              "maxOpenAngleDeg"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "body",
+        "massDistribution",
+        "powertrain",
+        "chassis",
+        "performance",
+        "battery",
+        "panelOpenLimits"
+      ],
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "\\.glb$"
+        },
+        "units": {
+          "type": "string",
+          "const": "m"
+        },
+        "coordinateSpace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "lengthM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "widthIncludingMirrorsM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "heightFromGroundM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "paintedShellWidthM": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wheelbaseM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "frontTrackM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "rearTrackM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sourceWheelbaseM": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lengthDifferenceFromRoadMm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "heightDifferenceFromRoadMm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "lengthM",
+            "widthIncludingMirrorsM",
+            "heightFromGroundM",
+            "paintedShellWidthM",
+            "wheelbaseM",
+            "frontTrackM",
+            "rearTrackM",
+            "sourceWheelbaseM",
+            "lengthDifferenceFromRoadMm",
+            "heightDifferenceFromRoadMm"
+          ],
+          "additionalProperties": false
+        },
+        "wheels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "node": {
+                "enum": [
+                  "Wheel_FL",
+                  "Wheel_FR",
+                  "Wheel_RL",
+                  "Wheel_RR"
+                ]
+              },
+              "mountPositionM": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "tireRadiusM": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tireGroundY": {
+                "type": "number"
+              },
+              "tireNode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rimNode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "brakeCarrierNode": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "axle": {
+                "enum": [
+                  "front",
+                  "rear"
+                ]
+              }
+            },
+            "required": [
+              "node",
+              "mountPositionM",
+              "tireRadiusM",
+              "tireGroundY",
+              "tireNode",
+              "rimNode",
+              "brakeCarrierNode",
+              "axle"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "string",
+                "minLength": 1
+              },
+              "hingePositionM": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "suggestedAxis": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "axisStatus": {
+                "enum": [
+                  "estimated",
+                  "measured"
+                ]
+              },
+              "maxOpenAngleDeg": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "node",
+              "hingePositionM",
+              "suggestedAxis",
+              "axisStatus",
+              "maxOpenAngleDeg"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "glassNodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "triangleCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "embeddedImageCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "file",
+        "units",
+        "coordinateSpace",
+        "origin",
+        "dimensions",
+        "wheels",
+        "panels",
+        "glassNodes",
+        "triangleCount",
+        "embeddedImageCount"
+      ],
+      "additionalProperties": false
+    },
+    "gamePhysics": {
+      "type": "object",
+      "properties": {
+        "prefab": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "massKg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "centerOfMassM": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inertiaTensorKgM2": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frontBrakeBias": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wheelFriction": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "suspension": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "breakaway": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "notConfigured",
+            "visualPrefab",
+            "tuned"
+          ]
+        }
+      },
+      "required": [
+        "prefab",
+        "massKg",
+        "centerOfMassM",
+        "inertiaTensorKgM2",
+        "frontBrakeBias",
+        "wheelFriction",
+        "suspension",
+        "breakaway",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "verifiedOn": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "missingValueMeaning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceDocuments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            },
+            "required": [
+              "title",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "verifiedOn",
+        "missingValueMeaning",
+        "sourceDocuments",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "identity",
+    "roadSpec",
+    "model",
+    "gamePhysics",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

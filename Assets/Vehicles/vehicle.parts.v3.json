@@ -1,0 +1,2091 @@
+{
+  "version": 3,
+  "slots": {
+    "corner": [
+      "FL",
+      "FR",
+      "RL",
+      "RR"
+    ],
+    "side": [
+      "L",
+      "R"
+    ],
+    "axle": [
+      "F",
+      "R"
+    ],
+    "row": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "seat": [
+      "R1L",
+      "R1C",
+      "R1R",
+      "R2L",
+      "R2C",
+      "R2R",
+      "R3L",
+      "R3C",
+      "R3R"
+    ],
+    "pillar": [
+      "AL",
+      "AR",
+      "BL",
+      "BR",
+      "CL",
+      "CR",
+      "DL",
+      "DR"
+    ]
+  },
+  "partRules": [
+    {
+      "id": "Vehicle",
+      "zh": "整车场景根",
+      "presence": "required",
+      "motion": "structure"
+    },
+    {
+      "id": "Bodywork",
+      "zh": "可变形外观容器",
+      "presence": "required",
+      "motion": "structure",
+      "parents": [
+        "Vehicle"
+      ]
+    },
+    {
+      "id": "BodyShell",
+      "zh": "固定车身主体与共同变形外壳",
+      "presence": "required",
+      "motion": "rigid",
+      "parents": [
+        "Bodywork"
+      ]
+    },
+    {
+      "id": "WheelVisuals",
+      "zh": "四轮滚转分支",
+      "presence": "required",
+      "motion": "structure",
+      "parents": [
+        "Vehicle"
+      ],
+      "nodeName": "Wheel visuals"
+    },
+    {
+      "id": "Wheel_{slot}",
+      "zh": "每角滚转接口",
+      "presence": "drivable",
+      "motion": "rolling",
+      "slots": "corner",
+      "parents": [
+        "WheelVisuals"
+      ]
+    },
+    {
+      "id": "BrakeVisuals",
+      "zh": "轮端姿态分支",
+      "presence": "optional",
+      "motion": "structure",
+      "parents": [
+        "Vehicle"
+      ],
+      "nodeName": "Brake visuals"
+    },
+    {
+      "id": "SourceShared",
+      "zh": "跨多个运动参考系且保留原状的源总成",
+      "presence": "optional",
+      "motion": "structure",
+      "parents": [
+        "Vehicle"
+      ]
+    },
+    {
+      "id": "Anchors",
+      "zh": "与车体固定的功能挂点",
+      "presence": "optional",
+      "motion": "structure",
+      "parents": [
+        "Vehicle"
+      ]
+    },
+    {
+      "id": "Interior",
+      "zh": "固定座舱可见件",
+      "presence": "optional",
+      "motion": "structure",
+      "parents": [
+        "Bodywork"
+      ]
+    },
+    {
+      "id": "Underbody",
+      "zh": "固定底盘与动力舱可见件",
+      "presence": "optional",
+      "motion": "structure",
+      "parents": [
+        "Bodywork"
+      ]
+    },
+    {
+      "id": "Frame",
+      "zh": "车架或底板总成",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "Roof",
+      "zh": "固定车顶外皮",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "FrontBumper",
+      "zh": "前保险杠外皮总成",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "RearBumper",
+      "zh": "后保险杠外皮总成",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "FrontBumperBeam",
+      "zh": "前保险杠横梁",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "RearBumperBeam",
+      "zh": "后保险杠横梁",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "FrontCrashAbsorber",
+      "zh": "前保险杠吸能件",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "FrontBumperBeam",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "RearCrashAbsorber",
+      "zh": "后保险杠吸能件",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "RearBumperBeam",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "FrontFender_{slot}",
+      "zh": "前翼子板",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "RearQuarter_{slot}",
+      "zh": "后侧围",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "SideSkirt_{slot}",
+      "zh": "外门槛饰条",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "WheelArchTrim_{slot}",
+      "zh": "轮眉饰条",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "BodyShell",
+        "FrontFender_{side}",
+        "RearQuarter_{side}"
+      ]
+    },
+    {
+      "id": "WheelArchLiner_{slot}",
+      "zh": "轮拱内衬",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "BodyShell",
+        "FrontFender_{side}",
+        "RearQuarter_{side}"
+      ]
+    },
+    {
+      "id": "Grille",
+      "zh": "前格栅",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "FrontBumper",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "RearDiffuser",
+      "zh": "后下扩散器或后裙板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "RearBumper",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "Spoiler",
+      "zh": "尾翼",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell",
+        "Hatch",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "RoofRail_{slot}",
+      "zh": "车顶行李架",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "Roof",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "FrontBadge",
+      "zh": "前车标",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell",
+        "Grille",
+        "Hood",
+        "FrontBumper"
+      ]
+    },
+    {
+      "id": "RearBadge",
+      "zh": "后车标",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell",
+        "RearBumper",
+        "Hatch",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "FrontPlate",
+      "zh": "前牌照与底座",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell",
+        "FrontBumper",
+        "Grille"
+      ]
+    },
+    {
+      "id": "RearPlate",
+      "zh": "后牌照与底座",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell",
+        "RearBumper",
+        "Hatch",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "Undertray",
+      "zh": "底护板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody",
+        "Frame",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "DoorOpeningTrim_{slot}",
+      "zh": "门框与内门槛",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "Door_{slot}",
+      "zh": "门总成及运动接口",
+      "presence": "whenSeparate",
+      "motion": "closure",
+      "slots": "corner",
+      "parents": [
+        "Bodywork"
+      ]
+    },
+    {
+      "id": "DoorSkin_{slot}",
+      "zh": "门外板",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Door_{slot}"
+      ]
+    },
+    {
+      "id": "DoorInnerTrim_{slot}",
+      "zh": "内门饰板",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Door_{slot}"
+      ]
+    },
+    {
+      "id": "DoorHandleOuter_{slot}",
+      "zh": "外门把手",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Door_{slot}",
+        "DoorSkin_{slot}"
+      ]
+    },
+    {
+      "id": "DoorHandleInner_{slot}",
+      "zh": "内门把手",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Door_{slot}",
+        "DoorInnerTrim_{slot}"
+      ]
+    },
+    {
+      "id": "DoorSeal_{slot}",
+      "zh": "随门密封件",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Door_{slot}"
+      ]
+    },
+    {
+      "id": "DoorHinge_{slot}",
+      "zh": "可见门铰链部件",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Door_{slot}",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "DoorCheck_{slot}",
+      "zh": "门限位器",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "corner",
+      "parents": [
+        "Door_{slot}",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "Glass_{slot}",
+      "zh": "门窗玻璃",
+      "presence": "optional",
+      "motion": "glass",
+      "slots": "corner",
+      "parents": [
+        "Door_{slot}"
+      ]
+    },
+    {
+      "id": "DoorFixedGlass_{slot}",
+      "zh": "门框固定小窗",
+      "presence": "optional",
+      "motion": "glass",
+      "slots": "corner",
+      "parents": [
+        "Door_{slot}"
+      ]
+    },
+    {
+      "id": "Hood",
+      "zh": "前盖总成",
+      "presence": "whenSeparate",
+      "motion": "closure",
+      "parents": [
+        "Bodywork"
+      ]
+    },
+    {
+      "id": "HoodSkin",
+      "zh": "前盖钣金外皮",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Hood"
+      ]
+    },
+    {
+      "id": "HoodInner",
+      "zh": "前盖内板或隔音层",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Hood"
+      ]
+    },
+    {
+      "id": "HoodHinge_{slot}",
+      "zh": "可见前盖铰链",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "Hood",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "HoodStrut_{slot}",
+      "zh": "前盖撑杆",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "side",
+      "parents": [
+        "BodyShell",
+        "Hood"
+      ]
+    },
+    {
+      "id": "HoodLatch",
+      "zh": "前盖锁体",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Hood",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "EngineBay",
+      "zh": "机舱内壁及可见总成",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "FrunkTub",
+      "zh": "前备厢衬槽",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "Hatch",
+      "zh": "尾门或后备箱盖总成",
+      "presence": "whenSeparate",
+      "motion": "closure",
+      "parents": [
+        "Bodywork"
+      ]
+    },
+    {
+      "id": "HatchSkin",
+      "zh": "后盖外板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Hatch",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "HatchInnerTrim",
+      "zh": "后盖内饰板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Hatch",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "HatchHinge_{slot}",
+      "zh": "可见后盖铰链",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "Hatch",
+        "BodyShell",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "HatchStrut_{slot}",
+      "zh": "后盖撑杆或推杆",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "side",
+      "parents": [
+        "Hatch",
+        "BodyShell",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "HatchLatch",
+      "zh": "后盖锁体",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Hatch",
+        "BodyShell",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "CargoTrim",
+      "zh": "行李厢内衬",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Interior",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "CargoFloor",
+      "zh": "行李厢底板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "CargoTrim",
+        "Interior",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "ChargePortDoor",
+      "zh": "充电口盖",
+      "presence": "optional",
+      "motion": "closure",
+      "parents": [
+        "BodyShell",
+        "FrontFender_L",
+        "FrontFender_R",
+        "RearQuarter_L",
+        "RearQuarter_R",
+        "Grille",
+        "FrontBumper",
+        "RearBumper"
+      ]
+    },
+    {
+      "id": "ChargePort",
+      "zh": "充电插口",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell",
+        "FrontFender_L",
+        "FrontFender_R",
+        "RearQuarter_L",
+        "RearQuarter_R",
+        "Grille",
+        "FrontBumper",
+        "RearBumper"
+      ]
+    },
+    {
+      "id": "FuelDoor",
+      "zh": "加油口盖",
+      "presence": "optional",
+      "motion": "closure",
+      "parents": [
+        "BodyShell",
+        "RearQuarter_L",
+        "RearQuarter_R"
+      ]
+    },
+    {
+      "id": "FuelFiller",
+      "zh": "加油口",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell",
+        "RearQuarter_L",
+        "RearQuarter_R"
+      ]
+    },
+    {
+      "id": "Glass_Windshield",
+      "zh": "前挡",
+      "presence": "optional",
+      "motion": "glass",
+      "parents": [
+        "BodyShell",
+        "Roof"
+      ]
+    },
+    {
+      "id": "Glass_Rear",
+      "zh": "后挡",
+      "presence": "optional",
+      "motion": "glass",
+      "parents": [
+        "Hatch",
+        "BodyShell",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "QuarterGlass_{slot}",
+      "zh": "固定后侧窗",
+      "presence": "optional",
+      "motion": "glass",
+      "slots": "side",
+      "parents": [
+        "RearQuarter_{side}",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "Glass_SunroofFixed",
+      "zh": "固定天窗玻璃",
+      "presence": "optional",
+      "motion": "glass",
+      "parents": [
+        "BodyShell",
+        "Roof"
+      ]
+    },
+    {
+      "id": "Glass_Sunroof",
+      "zh": "可运行的天窗玻璃",
+      "presence": "optional",
+      "motion": "glass",
+      "parents": [
+        "BodyShell",
+        "Roof"
+      ]
+    },
+    {
+      "id": "Sunshade",
+      "zh": "天窗遮阳帘",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Roof",
+        "Interior",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "FrontWipers",
+      "zh": "前雨刮合批组",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "BodyShell",
+        "Hood"
+      ]
+    },
+    {
+      "id": "FrontWiper_{slot}",
+      "zh": "每侧雨刮总成",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "BodyShell",
+        "Hood"
+      ]
+    },
+    {
+      "id": "FrontWiperArm_{slot}",
+      "zh": "前刮臂",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "FrontWiper_{side}"
+      ]
+    },
+    {
+      "id": "FrontWiperBlade_{slot}",
+      "zh": "前刮片",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "FrontWiper_{side}",
+        "FrontWiperArm_{side}"
+      ]
+    },
+    {
+      "id": "RearWiper",
+      "zh": "后雨刮总成",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Hatch",
+        "BodyShell",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "RearWiperArm",
+      "zh": "后刮臂",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "RearWiper"
+      ]
+    },
+    {
+      "id": "RearWiperBlade",
+      "zh": "后刮片",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "RearWiper",
+        "RearWiperArm"
+      ]
+    },
+    {
+      "id": "WasherNozzle_{slot}",
+      "zh": "清洗喷嘴",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "BodyShell",
+        "Hood",
+        "Hatch",
+        "FrontWiper_{side}"
+      ]
+    },
+    {
+      "id": "Mirror_{slot}",
+      "zh": "外镜总成",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "Door_F{side}",
+        "FrontFender_{side}",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "MirrorBase_{slot}",
+      "zh": "外镜座",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "Mirror_{side}"
+      ]
+    },
+    {
+      "id": "MirrorHead_{slot}",
+      "zh": "可折叠镜头",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "Mirror_{side}",
+        "MirrorBase_{side}"
+      ]
+    },
+    {
+      "id": "MirrorCap_{slot}",
+      "zh": "外镜盖",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "Mirror_{side}",
+        "MirrorHead_{side}"
+      ]
+    },
+    {
+      "id": "MirrorGlass_{slot}",
+      "zh": "外镜反射片",
+      "presence": "optional",
+      "motion": "glass",
+      "slots": "side",
+      "parents": [
+        "Mirror_{side}",
+        "MirrorHead_{side}"
+      ]
+    },
+    {
+      "id": "InteriorMirror",
+      "zh": "车内后视镜",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Interior",
+        "Roof",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "Tire_{slot}",
+      "zh": "轮胎",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Wheel_{slot}"
+      ]
+    },
+    {
+      "id": "Rim_{slot}",
+      "zh": "轮圈",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Wheel_{slot}"
+      ]
+    },
+    {
+      "id": "CenterCap_{slot}",
+      "zh": "轮毂中心盖",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Rim_{slot}",
+        "Wheel_{slot}"
+      ]
+    },
+    {
+      "id": "WheelFasteners_{slot}",
+      "zh": "车轮紧固件",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Rim_{slot}",
+        "Wheel_{slot}"
+      ]
+    },
+    {
+      "id": "ValveStem_{slot}",
+      "zh": "气门嘴",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Rim_{slot}",
+        "Wheel_{slot}"
+      ]
+    },
+    {
+      "id": "BrakeCarrier_{slot}",
+      "zh": "每角不滚转的轮端坐标系",
+      "presence": "optional",
+      "motion": "unspun",
+      "slots": "corner",
+      "parents": [
+        "BrakeVisuals"
+      ]
+    },
+    {
+      "id": "Knuckle_{slot}",
+      "zh": "转向节或轮毂轴承座",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "BrakeCarrier_{slot}"
+      ]
+    },
+    {
+      "id": "Caliper_{slot}",
+      "zh": "卡钳",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "BrakeCarrier_{slot}",
+        "Knuckle_{slot}"
+      ]
+    },
+    {
+      "id": "DustShield_{slot}",
+      "zh": "刹车防尘罩或鼓式背板",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "BrakeCarrier_{slot}",
+        "Knuckle_{slot}"
+      ]
+    },
+    {
+      "id": "BrakeHose_{slot}",
+      "zh": "制动软管",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "corner",
+      "parents": [
+        "Underbody",
+        "BrakeCarrier_{slot}"
+      ]
+    },
+    {
+      "id": "HubRotor_{slot}",
+      "zh": "随滚转的轮毂、盘和鼓载体",
+      "presence": "optional",
+      "motion": "rolling",
+      "slots": "corner",
+      "parents": [
+        "BrakeCarrier_{slot}"
+      ]
+    },
+    {
+      "id": "HubFlange_{slot}",
+      "zh": "实际轮毂法兰",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "HubRotor_{slot}",
+        "Wheel_{slot}"
+      ]
+    },
+    {
+      "id": "BrakeDisc_{slot}",
+      "zh": "刹车盘",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "HubRotor_{slot}",
+        "Wheel_{slot}"
+      ]
+    },
+    {
+      "id": "BrakeDrum_{slot}",
+      "zh": "制动鼓",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "HubRotor_{slot}",
+        "Wheel_{slot}"
+      ]
+    },
+    {
+      "id": "SuspensionDisplay",
+      "zh": "无法全车逐角分离的展示悬架",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "Suspension_{slot}",
+      "zh": "每角悬架分组",
+      "presence": "optional",
+      "motion": "structure",
+      "slots": "corner",
+      "parents": [
+        "Underbody"
+      ]
+    },
+    {
+      "id": "Spring_{slot}",
+      "zh": "弹簧",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "corner",
+      "parents": [
+        "Suspension_{slot}",
+        "Underbody"
+      ]
+    },
+    {
+      "id": "Damper_{slot}",
+      "zh": "减振器",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "corner",
+      "parents": [
+        "Suspension_{slot}",
+        "Underbody"
+      ]
+    },
+    {
+      "id": "DamperBody_{slot}",
+      "zh": "减振器筒",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Damper_{slot}"
+      ]
+    },
+    {
+      "id": "DamperRod_{slot}",
+      "zh": "减振器杆",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Damper_{slot}"
+      ]
+    },
+    {
+      "id": "LowerArm_{slot}",
+      "zh": "下控制臂",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "corner",
+      "parents": [
+        "Suspension_{slot}",
+        "Underbody"
+      ]
+    },
+    {
+      "id": "UpperArm_{slot}",
+      "zh": "上控制臂",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "corner",
+      "parents": [
+        "Suspension_{slot}",
+        "Underbody"
+      ]
+    },
+    {
+      "id": "TieRod_{slot}",
+      "zh": "转向拉杆",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "corner",
+      "parents": [
+        "Suspension_{slot}",
+        "Underbody"
+      ]
+    },
+    {
+      "id": "AntiRollLink_{slot}",
+      "zh": "稳定杆连杆",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "corner",
+      "parents": [
+        "Suspension_{slot}",
+        "Underbody"
+      ]
+    },
+    {
+      "id": "AntiRollBar_{slot}",
+      "zh": "稳定杆",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "axle",
+      "parents": [
+        "Underbody"
+      ]
+    },
+    {
+      "id": "Subframe_{slot}",
+      "zh": "副车架",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "axle",
+      "parents": [
+        "Underbody",
+        "Frame"
+      ]
+    },
+    {
+      "id": "RearAxleBeam",
+      "zh": "后硬轴或扭力梁外观",
+      "presence": "optional",
+      "motion": "link",
+      "parents": [
+        "Underbody"
+      ]
+    },
+    {
+      "id": "SteeringRack",
+      "zh": "转向机",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody",
+        "Subframe_F"
+      ]
+    },
+    {
+      "id": "HalfShaft_{slot}",
+      "zh": "驱动半轴",
+      "presence": "optional",
+      "motion": "link",
+      "slots": "corner",
+      "parents": [
+        "Underbody"
+      ]
+    },
+    {
+      "id": "PropShaft",
+      "zh": "传动轴",
+      "presence": "optional",
+      "motion": "link",
+      "parents": [
+        "Underbody"
+      ]
+    },
+    {
+      "id": "Engine",
+      "zh": "发动机外观",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody",
+        "EngineBay"
+      ]
+    },
+    {
+      "id": "DriveMotor_{slot}",
+      "zh": "驱动电机外观",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "axle",
+      "parents": [
+        "Underbody"
+      ]
+    },
+    {
+      "id": "Gearbox",
+      "zh": "变速箱或集成减速器",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody"
+      ]
+    },
+    {
+      "id": "BatteryPack",
+      "zh": "动力电池",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody",
+        "Frame"
+      ]
+    },
+    {
+      "id": "FuelTank",
+      "zh": "油箱",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Underbody",
+        "Frame"
+      ]
+    },
+    {
+      "id": "Dashboard",
+      "zh": "仪表台",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Interior"
+      ]
+    },
+    {
+      "id": "InstrumentCluster",
+      "zh": "仪表总成",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Dashboard",
+        "Interior"
+      ]
+    },
+    {
+      "id": "CenterDisplay",
+      "zh": "中控屏",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Dashboard",
+        "CenterConsole",
+        "Interior"
+      ]
+    },
+    {
+      "id": "CenterConsole",
+      "zh": "中控台或通道",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Dashboard",
+        "Interior"
+      ]
+    },
+    {
+      "id": "HVACControls",
+      "zh": "空调控制面板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Dashboard",
+        "CenterConsole",
+        "Interior"
+      ]
+    },
+    {
+      "id": "AirVents",
+      "zh": "空调出风口组",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Dashboard",
+        "Interior"
+      ]
+    },
+    {
+      "id": "GloveBox",
+      "zh": "手套箱盖",
+      "presence": "optional",
+      "motion": "closure",
+      "parents": [
+        "Dashboard",
+        "Interior"
+      ]
+    },
+    {
+      "id": "CenterArmrest",
+      "zh": "中央扶手",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "CenterConsole",
+        "Interior"
+      ]
+    },
+    {
+      "id": "Headliner",
+      "zh": "顶棚内饰",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Interior"
+      ]
+    },
+    {
+      "id": "Carpet",
+      "zh": "地毯",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Interior"
+      ]
+    },
+    {
+      "id": "CabinFloor",
+      "zh": "座舱地板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Interior",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "SteeringColumn",
+      "zh": "转向柱或静止支座",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Dashboard",
+        "Interior"
+      ]
+    },
+    {
+      "id": "SteeringWheel",
+      "zh": "方向盘",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "SteeringColumn",
+        "Dashboard",
+        "Interior"
+      ]
+    },
+    {
+      "id": "TurnSignalStalk",
+      "zh": "转向灯拨杆",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "SteeringColumn",
+        "Dashboard",
+        "Interior"
+      ]
+    },
+    {
+      "id": "WiperStalk",
+      "zh": "雨刮拨杆",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "SteeringColumn",
+        "Dashboard",
+        "Interior"
+      ]
+    },
+    {
+      "id": "ShiftPaddle_{slot}",
+      "zh": "换挡拨片",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "SteeringWheel",
+        "SteeringColumn"
+      ]
+    },
+    {
+      "id": "Shifter",
+      "zh": "挡把或电子换挡件",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "CenterConsole",
+        "Dashboard",
+        "SteeringColumn",
+        "Interior"
+      ]
+    },
+    {
+      "id": "ParkingBrakeControl",
+      "zh": "驻车制动手柄或开关",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "CenterConsole",
+        "Dashboard",
+        "Interior"
+      ]
+    },
+    {
+      "id": "PedalSet",
+      "zh": "踏板组",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "Interior",
+        "Dashboard"
+      ]
+    },
+    {
+      "id": "AcceleratorPedal",
+      "zh": "加速踏板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "PedalSet",
+        "Interior",
+        "Dashboard"
+      ]
+    },
+    {
+      "id": "BrakePedal",
+      "zh": "制动踏板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "PedalSet",
+        "Interior",
+        "Dashboard"
+      ]
+    },
+    {
+      "id": "ClutchPedal",
+      "zh": "离合踏板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "PedalSet",
+        "Interior",
+        "Dashboard"
+      ]
+    },
+    {
+      "id": "DeadPedal",
+      "zh": "休息踏板",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "PedalSet",
+        "Interior"
+      ]
+    },
+    {
+      "id": "Seat_{slot}",
+      "zh": "单座椅总成",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "seat",
+      "parents": [
+        "Interior"
+      ]
+    },
+    {
+      "id": "SeatBack_{slot}",
+      "zh": "单座椅靠背",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "seat",
+      "parents": [
+        "Seat_{slot}"
+      ]
+    },
+    {
+      "id": "SeatCushion_{slot}",
+      "zh": "单座椅坐垫",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "seat",
+      "parents": [
+        "Seat_{slot}"
+      ]
+    },
+    {
+      "id": "Headrest_{slot}",
+      "zh": "单座椅头枕",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "seat",
+      "parents": [
+        "SeatBack_{slot}",
+        "Seat_{slot}"
+      ]
+    },
+    {
+      "id": "SeatRail_{slot}",
+      "zh": "座椅滑轨",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "seat",
+      "parents": [
+        "Seat_{slot}",
+        "Interior"
+      ]
+    },
+    {
+      "id": "SeatBench_{slot}",
+      "zh": "整排座椅组合",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "row",
+      "parents": [
+        "Interior"
+      ]
+    },
+    {
+      "id": "BenchBack_{slot}",
+      "zh": "整排靠背",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "row",
+      "parents": [
+        "SeatBench_{slot}"
+      ]
+    },
+    {
+      "id": "BenchCushion_{slot}",
+      "zh": "整排坐垫",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "row",
+      "parents": [
+        "SeatBench_{slot}"
+      ]
+    },
+    {
+      "id": "BenchArmrest_{slot}",
+      "zh": "整排中央扶手",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "row",
+      "parents": [
+        "SeatBench_{slot}",
+        "BenchBack_{slot}"
+      ]
+    },
+    {
+      "id": "Seatbelt_{slot}",
+      "zh": "安全带",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "seat",
+      "parents": [
+        "Interior",
+        "Seat_{slot}"
+      ]
+    },
+    {
+      "id": "BeltBuckle_{slot}",
+      "zh": "安全带扣",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "seat",
+      "parents": [
+        "Seatbelt_{slot}",
+        "Seat_{slot}",
+        "Interior"
+      ]
+    },
+    {
+      "id": "SunVisor_{slot}",
+      "zh": "遮阳板",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "Interior",
+        "Headliner"
+      ]
+    },
+    {
+      "id": "GrabHandle_{slot}",
+      "zh": "顶棚拉手",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "Interior",
+        "Headliner"
+      ]
+    },
+    {
+      "id": "PillarTrim_{slot}",
+      "zh": "A/B/C/D 柱内饰",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "pillar",
+      "parents": [
+        "Interior"
+      ]
+    },
+    {
+      "id": "HeadLamp_{slot}",
+      "zh": "前灯具",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "BodyShell",
+        "FrontFender_{side}",
+        "FrontBumper"
+      ]
+    },
+    {
+      "id": "TailOuter_{slot}",
+      "zh": "车身侧尾灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "BodyShell",
+        "RearQuarter_{side}",
+        "RearBumper"
+      ]
+    },
+    {
+      "id": "TailInner_{slot}",
+      "zh": "尾盖侧尾灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "Hatch",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "TailBar",
+      "zh": "中间灯带",
+      "presence": "optional",
+      "motion": "lamp",
+      "parents": [
+        "Hatch",
+        "BodyShell",
+        "RearBumper",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "HighStopLamp",
+      "zh": "高位制动灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "parents": [
+        "Hatch",
+        "BodyShell",
+        "Spoiler",
+        "Roof",
+        "HatchUpper",
+        "HatchLower",
+        "Hatch_L",
+        "Hatch_R"
+      ]
+    },
+    {
+      "id": "FrontFogLamp_{slot}",
+      "zh": "独立前雾灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "FrontBumper",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "RearFogLamp_{slot}",
+      "zh": "独立后雾灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "RearBumper",
+        "BodyShell",
+        "Hatch"
+      ]
+    },
+    {
+      "id": "FrontDayLamp_{slot}",
+      "zh": "独立前日行灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "HeadLamp_{side}",
+        "FrontBumper",
+        "BodyShell",
+        "FrontFender_{side}"
+      ]
+    },
+    {
+      "id": "FrontTurnLamp_{slot}",
+      "zh": "独立前转向灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "HeadLamp_{side}",
+        "FrontBumper",
+        "BodyShell",
+        "FrontFender_{side}"
+      ]
+    },
+    {
+      "id": "SideTurnLamp_{slot}",
+      "zh": "侧转向灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "Mirror_{side}",
+        "MirrorHead_{side}",
+        "BodyShell",
+        "FrontFender_{side}",
+        "Door_F{side}"
+      ]
+    },
+    {
+      "id": "ReverseLamp_{slot}",
+      "zh": "独立倒车灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "RearBumper",
+        "Hatch",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "PlateLamp_{slot}",
+      "zh": "牌照灯具",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "Hatch",
+        "RearBumper",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "CourtesyLamp_{slot}",
+      "zh": "照地迎宾灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "slots": "side",
+      "parents": [
+        "Mirror_{side}",
+        "Door_F{side}",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "CabinLamp",
+      "zh": "座舱阅读灯或顶灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "parents": [
+        "Interior",
+        "Headliner",
+        "Dashboard"
+      ]
+    },
+    {
+      "id": "CargoLamp",
+      "zh": "行李厢照明",
+      "presence": "optional",
+      "motion": "lamp",
+      "parents": [
+        "CargoTrim",
+        "Interior",
+        "BodyShell"
+      ]
+    },
+    {
+      "id": "AmbientLamp",
+      "zh": "车内氛围灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "parents": [
+        "Interior",
+        "Dashboard",
+        "CenterConsole"
+      ]
+    },
+    {
+      "id": "RearReflector_{slot}",
+      "zh": "后部反光片",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "side",
+      "parents": [
+        "RearBumper",
+        "BodyShell",
+        "Hatch"
+      ]
+    },
+    {
+      "id": "{lampId}.LampLens",
+      "zh": "灯具外罩",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "@lamp"
+      ],
+      "nodeName": "LampLens"
+    },
+    {
+      "id": "{lampId}.LampReflector",
+      "zh": "灯杯或反射件",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "@lamp"
+      ],
+      "nodeName": "LampReflector"
+    },
+    {
+      "id": "{lampId}.LampEmitter",
+      "zh": "实际发光件",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "@lamp"
+      ],
+      "nodeName": "LampEmitter"
+    },
+    {
+      "id": "{lampId}.LampHousing",
+      "zh": "灯具壳体",
+      "presence": "optional",
+      "motion": "rigid",
+      "parents": [
+        "@lamp"
+      ],
+      "nodeName": "LampHousing"
+    },
+    {
+      "id": "Mount_{id}",
+      "zh": "经证实的通用挂点规则",
+      "presence": "optional",
+      "motion": "anchor",
+      "parents": [
+        "@any"
+      ],
+      "nodeName": "Mount_{id}"
+    },
+    {
+      "id": "HatchUpper",
+      "zh": "上尾盖或分体后门上段",
+      "presence": "optional",
+      "motion": "closure",
+      "parents": [
+        "Hatch",
+        "Bodywork"
+      ]
+    },
+    {
+      "id": "HatchLower",
+      "zh": "下尾盖或分体后门下段",
+      "presence": "optional",
+      "motion": "closure",
+      "parents": [
+        "Hatch",
+        "Bodywork"
+      ]
+    },
+    {
+      "id": "Hatch_L",
+      "zh": "左侧对开后门",
+      "presence": "optional",
+      "motion": "closure",
+      "parents": [
+        "Hatch",
+        "Bodywork"
+      ]
+    },
+    {
+      "id": "Hatch_R",
+      "zh": "右侧对开后门",
+      "presence": "optional",
+      "motion": "closure",
+      "parents": [
+        "Hatch",
+        "Bodywork"
+      ]
+    },
+    {
+      "id": "RearFogLamp_C",
+      "zh": "中央后雾灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "parents": [
+        "RearBumper",
+        "BodyShell",
+        "Hatch"
+      ]
+    },
+    {
+      "id": "ReverseLamp_C",
+      "zh": "中央倒车灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "parents": [
+        "RearBumper",
+        "BodyShell",
+        "Hatch"
+      ]
+    },
+    {
+      "id": "PlateLamp_C",
+      "zh": "中央牌照灯",
+      "presence": "optional",
+      "motion": "lamp",
+      "parents": [
+        "RearBumper",
+        "BodyShell",
+        "Hatch"
+      ]
+    }
+  ],
+  "lightingChannelIds": [
+    "LowBeam_L",
+    "LowBeam_R",
+    "HighBeam_L",
+    "HighBeam_R",
+    "DaytimeRunning_L",
+    "DaytimeRunning_R",
+    "FrontPosition_L",
+    "FrontPosition_R",
+    "FrontIndicator_L",
+    "FrontIndicator_R",
+    "SideIndicator_L",
+    "SideIndicator_R",
+    "RearPosition_L",
+    "RearPosition_R",
+    "RearIndicator_L",
+    "RearIndicator_R",
+    "Stop_L",
+    "Stop_R",
+    "Reverse_L",
+    "Reverse_R",
+    "FrontFog_L",
+    "FrontFog_R",
+    "RearFog_L",
+    "RearFog_R",
+    "PlateIllumination_L",
+    "PlateIllumination_R",
+    "Courtesy_L",
+    "Courtesy_R",
+    "TailCenterPosition",
+    "TailCenterStop",
+    "HighMountStop",
+    "RearFogCenter",
+    "ReverseCenter",
+    "PlateCenter",
+    "CabinReading",
+    "Ambient",
+    "Cargo",
+    "InstrumentBacklight"
+  ],
+  "derivedLighting": {
+    "Hazard": [
+      "FrontIndicator_L",
+      "FrontIndicator_R",
+      "SideIndicator_L",
+      "SideIndicator_R",
+      "RearIndicator_L",
+      "RearIndicator_R"
+    ]
+  },
+  "jointOperations": [
+    "Open",
+    "Fold",
+    "Adjust",
+    "Slide",
+    "Steer",
+    "Wipe",
+    "Press",
+    "Articulate"
+  ],
+  "sourceNodePattern": "^Src_[A-Za-z0-9_]+$"
+}
+
