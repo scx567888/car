@@ -162,6 +162,10 @@
         "technology": "led",
         "color": "white"
       },
+      "HighBeam_L": {
+        "technology": "led",
+        "color": "white"
+      },
       "DaytimeRunning_R": {
         "technology": "led",
         "color": "white"
@@ -171,6 +175,10 @@
         "color": "amber"
       },
       "LowBeam_R": {
+        "technology": "led",
+        "color": "white"
+      },
+      "HighBeam_R": {
         "technology": "led",
         "color": "white"
       },
@@ -253,6 +261,30 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/Underbody"
       },
+      "ChargePortDoor": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/ChargePortDoor"
+      },
+      "ChargePort": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/ChargePort"
+      },
+      "X_ChargePortHingeBracket": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/ChargePort/X_ChargePortHingeBracket"
+      },
+      "X_ChargePortHingePin": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/ChargePort/X_ChargePortHingePin"
+      },
+      "X_ChargePortHingeArm": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/ChargePortDoor/X_ChargePortHingeArm"
+      },
+      "X_ChargePortLidMount": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/ChargePortDoor/X_ChargePortLidMount"
+      },
       "Hood": {
         "state": "separate",
         "path": "Vehicle/Bodywork/Hood"
@@ -291,15 +323,23 @@
       },
       "SunVisor_R": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Interior/SunVisor_R"
+        "path": "Vehicle/Bodywork/Interior/Headliner/SunVisor_R"
       },
       "SunVisor_L": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Interior/SunVisor_L"
+        "path": "Vehicle/Bodywork/Interior/Headliner/SunVisor_L"
       },
       "InteriorMirror": {
         "state": "separate",
         "path": "Vehicle/Bodywork/Interior/InteriorMirror"
+      },
+      "X_SunVisorMount_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/Headliner/X_SunVisorMount_L"
+      },
+      "X_SunVisorMount_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/Headliner/X_SunVisorMount_R"
       },
       "Dashboard": {
         "state": "separate",
@@ -673,6 +713,14 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/LampEmitter"
       },
+      "Mount_LowBeam_L": {
+        "state": "anchor",
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/Mount_LowBeam_L"
+      },
+      "Mount_HighBeam_L": {
+        "state": "anchor",
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/Mount_HighBeam_L"
+      },
       "HeadLamp_L.LampLens": {
         "state": "separate",
         "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/LampLens"
@@ -704,6 +752,14 @@
       "HeadLamp_R.LampEmitter": {
         "state": "separate",
         "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/LampEmitter"
+      },
+      "Mount_LowBeam_R": {
+        "state": "anchor",
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/Mount_LowBeam_R"
+      },
+      "Mount_HighBeam_R": {
+        "state": "anchor",
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/Mount_HighBeam_R"
       },
       "HeadLamp_R.LampLens": {
         "state": "separate",
@@ -861,6 +917,25 @@
       }
     },
     "joints": {
+      "ChargePortDoor.Open": {
+        "kind": "revolute",
+        "target": "ChargePortDoor",
+        "frame": {
+          "pivotM": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0.19611613513818404,
+            0.9805806756909201,
+            0
+          ],
+          "space": "partClosedLocal"
+        },
+        "minDeg": 0,
+        "maxDeg": 128
+      },
       "SunVisor_R.Fold": {
         "kind": "revolute",
         "target": "SunVisor_R",
@@ -871,9 +946,9 @@
             0
           ],
           "axis": [
-            1,
-            0,
-            0
+            0.9981059119172234,
+            0.020623492301816614,
+            -0.057959124917173935
           ],
           "space": "partClosedLocal"
         },
@@ -890,9 +965,9 @@
             0
           ],
           "axis": [
-            1,
-            0,
-            0
+            0.9981059119172234,
+            -0.020623492301816614,
+            0.057959124917173935
           ],
           "space": "partClosedLocal"
         },
@@ -1054,14 +1129,14 @@
             0
           ],
           "axis": [
-            0,
-            0,
-            -1
+            0.006816144008116453,
+            0.04544096005410913,
+            -0.9989437718561647
           ],
           "space": "partClosedLocal"
         },
         "minDeg": 0,
-        "maxDeg": 29
+        "maxDeg": 28
       },
       "DoorHandleInner_FL.Press": {
         "kind": "revolute",
@@ -1080,7 +1155,7 @@
           "space": "partClosedLocal"
         },
         "minDeg": 0,
-        "maxDeg": 11
+        "maxDeg": 25
       },
       "Glass_FR.Slide": {
         "kind": "clip",
@@ -1099,14 +1174,14 @@
             0
           ],
           "axis": [
-            0,
-            0,
-            1
+            0.006816144008116453,
+            -0.04544096005410913,
+            0.9989437718561647
           ],
           "space": "partClosedLocal"
         },
         "minDeg": 0,
-        "maxDeg": 29
+        "maxDeg": 28
       },
       "DoorHandleInner_FR.Press": {
         "kind": "revolute",
@@ -1125,7 +1200,7 @@
           "space": "partClosedLocal"
         },
         "minDeg": 0,
-        "maxDeg": 11
+        "maxDeg": 25
       },
       "Glass_RL.Slide": {
         "kind": "clip",
@@ -1144,14 +1219,14 @@
             0
           ],
           "axis": [
-            0,
-            0,
-            -1
+            0.03661279215944656,
+            0.04515577699665116,
+            -0.9983087995475737
           ],
           "space": "partClosedLocal"
         },
         "minDeg": 0,
-        "maxDeg": 29
+        "maxDeg": 28
       },
       "DoorHandleInner_RL.Press": {
         "kind": "revolute",
@@ -1170,7 +1245,7 @@
           "space": "partClosedLocal"
         },
         "minDeg": 0,
-        "maxDeg": 11
+        "maxDeg": 25
       },
       "Glass_RR.Slide": {
         "kind": "clip",
@@ -1189,14 +1264,14 @@
             0
           ],
           "axis": [
-            0,
-            0,
-            1
+            0.03661279215944656,
+            -0.04515577699665116,
+            0.9983087995475737
           ],
           "space": "partClosedLocal"
         },
         "minDeg": 0,
-        "maxDeg": 29
+        "maxDeg": 28
       },
       "DoorHandleInner_RR.Press": {
         "kind": "revolute",
@@ -1215,7 +1290,7 @@
           "space": "partClosedLocal"
         },
         "minDeg": 0,
-        "maxDeg": 11
+        "maxDeg": 25
       },
       "MirrorGlass_L.Adjust": {
         "kind": "revolute",
@@ -1594,6 +1669,43 @@
             ],
             "strength": 4.3
           }
+        ],
+        "projections": [
+          {
+            "anchor": "Mount_LowBeam_L",
+            "rangeM": 38,
+            "intensityCd": 11000,
+            "outerConeDeg": 38
+          }
+        ]
+      },
+      "HighBeam_L": {
+        "fixtures": [
+          "HeadLamp_L"
+        ],
+        "targets": [
+          {
+            "kind": "emissive",
+            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/LampEmitter",
+            "primitiveIndices": [
+              0
+            ],
+            "colorLinear": [
+              0.91,
+              0.96,
+              1
+            ],
+            "strength": 7.4
+          }
+        ],
+        "priority": 1,
+        "projections": [
+          {
+            "anchor": "Mount_HighBeam_L",
+            "rangeM": 90,
+            "intensityCd": 36000,
+            "outerConeDeg": 20
+          }
         ]
       },
       "DaytimeRunning_R": {
@@ -1653,6 +1765,43 @@
               1
             ],
             "strength": 4.3
+          }
+        ],
+        "projections": [
+          {
+            "anchor": "Mount_LowBeam_R",
+            "rangeM": 38,
+            "intensityCd": 11000,
+            "outerConeDeg": 38
+          }
+        ]
+      },
+      "HighBeam_R": {
+        "fixtures": [
+          "HeadLamp_R"
+        ],
+        "targets": [
+          {
+            "kind": "emissive",
+            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/LampEmitter",
+            "primitiveIndices": [
+              0
+            ],
+            "colorLinear": [
+              0.91,
+              0.96,
+              1
+            ],
+            "strength": 7.4
+          }
+        ],
+        "priority": 1,
+        "projections": [
+          {
+            "anchor": "Mount_HighBeam_R",
+            "rangeM": 90,
+            "intensityCd": 36000,
+            "outerConeDeg": 20
           }
         ]
       },
@@ -1817,17 +1966,17 @@
             ],
             "colorLinear": [
               1,
-              0.02,
-              0.009
+              0.112,
+              0.026
             ],
-            "strength": 3.8
+            "strength": 4.6
           }
         ]
       }
     },
     "inventory": {
-      "triangleCount": 1064136,
-      "embeddedImageCount": 15,
+      "triangleCount": 1073666,
+      "embeddedImageCount": 16,
       "skinCount": 0,
       "morphMeshCount": 0,
       "animationNames": [
@@ -1908,9 +2057,33 @@
         "url": "https://www.xinpianchang.com/a13840792"
       },
       "xingyuanCN": {
-        "title": "吉利星愿中国官网配置表",
-        "url": "https://galaxy.geely.com/xingyuan/",
+        "title": "吉利星愿中国市场同期官方配置表",
+        "url": "https://www.geely.com/-/media/project/web-portal/parallel-car/xingyuan-01/geely-xingyuan-specification-table.pdf",
         "market": "中国"
+      },
+      "xingyuanHandleVideo": {
+        "title": "早期吉利星愿 410KM 探索+ 版实车开门近景，约 22–24 秒",
+        "url": "https://www.bilibili.com/video/BV1VJ1kYFEcC/?t=22"
+      },
+      "xingyuanDetails": {
+        "title": "2024 年星愿实车外观细节，含门把手、充电盖和高位灯点亮照片",
+        "url": "https://www.xchuxing.com/article/132986"
+      },
+      "xingyuanLampVideo": {
+        "title": "2025 款星愿 410km 探索+版大灯功能演示",
+        "url": "https://photo.yiche.com/photo/video_11157_2058678/?style=174637"
+      },
+      "xingyuanChargeVideo": {
+        "title": "吉利星愿 410KM 探索+ 版左后翼子板充电口，约 8–13 秒",
+        "url": "https://www.bilibili.com/video/BV1VJ1kYFEcC/?t=8"
+      },
+      "flipHandleDrawing": {
+        "title": "外翻隐藏式车门把手结构通用参考 CN210622544U",
+        "url": "https://patentimages.storage.googleapis.com/c1/84/67/451b710a66c728/CN210622544U.pdf#page=3"
+      },
+      "ex2HandleManual": {
+        "title": "吉利 EX2 车主手册 · 外拉手下沿操作",
+        "url": "https://static.autoforce.com/plugins/files/clientes/geely-brasil/produtos/ws/GEELY%20EX2_Manual_do_Propriet%C3%A1rio_2025.pdf#page=169"
       },
       "ex2Press": {
         "title": "吉利 EX2 官方车型发布说明",
@@ -2024,6 +2197,15 @@
         ],
         "method": "按原展厅材质槽与几何位置配对，样板灯光映射；亮度为游戏测试值，未验证实车各光型。"
       },
+      "/model/lighting/HighBeam_L": {
+        "status": "inferred",
+        "sources": [
+          "xingyuanCN",
+          "xingyuanLampVideo",
+          "ex2Showroom"
+        ],
+        "method": "同期官方确认 LED 总成。展厅每侧只有一个雕出的主照明模块，远近光复用该可见光学面；远光以高优先级覆盖近光亮度。原厂内部光源排布未量测。灯面与投光分开绑定，远光和近光锥角、倾角、光强为验收用近似值。"
+      },
       "/model/lighting/DaytimeRunning_R": {
         "status": "inferred",
         "sources": [
@@ -2044,6 +2226,15 @@
           "ex2Showroom"
         ],
         "method": "按原展厅材质槽与几何位置配对，样板灯光映射；亮度为游戏测试值，未验证实车各光型。"
+      },
+      "/model/lighting/HighBeam_R": {
+        "status": "inferred",
+        "sources": [
+          "xingyuanCN",
+          "xingyuanLampVideo",
+          "ex2Showroom"
+        ],
+        "method": "同期官方确认 LED 总成。展厅每侧只有一个雕出的主照明模块，远近光复用该可见光学面；远光以高优先级覆盖近光亮度。原厂内部光源排布未量测。灯面与投光分开绑定，远光和近光锥角、倾角、光强为验收用近似值。"
       },
       "/model/lighting/RearIndicator_R": {
         "status": "inferred",
@@ -2091,25 +2282,35 @@
         "method": "实车在极窄车位倒着移动期间，尾门左内灯三角白光与 E22H_houdeng 左侧 51 面独立光学岛对应。仅绑定画面看见的左侧，光强为游戏预览值。"
       },
       "/model/lighting/HighMountStop": {
-        "status": "inferred",
+        "status": "gameTuned",
         "sources": [
+          "xingyuanDetails",
           "ex2Showroom"
         ],
-        "method": "按原展厅材质槽与几何位置配对，样板灯光映射；亮度为游戏测试值，未验证实车各光型。"
+        "method": "后挡玻璃内侧采用一个浅灯体，一个可发光材质槽。以整车中线镜像源灯完好侧的截面、光区和纹理。纹理中的亮区依据实拍拟合，原厂灯具内部层数与芯片数未知。"
+      },
+      "/model/joints/ChargePortDoor.Open": {
+        "status": "gameTuned",
+        "sources": [
+          "xingyuanChargeVideo",
+          "xingyuanDetails",
+          "ex2Showroom"
+        ],
+        "method": "保留原厂展厅漆面。薄盖沿前侧倾斜销轴向车头翻开，宽扁弯臂穿过插座槽侧壁的专用开口。128° 为配合实拍投影与车身间隙的预览限位。"
       },
       "/model/joints/SunVisor_R.Fold": {
-        "status": "estimated",
+        "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
-        "method": "按可辨识的源零件、接缝和局部姿态标定的验收用动作。"
+        "method": "按原件外端铰链轴和内端卡扣定位。外侧铰座、内侧卡扣留在顶衬，板身开口补封形成关闭的化妆镜盖。"
       },
       "/model/joints/SunVisor_L.Fold": {
-        "status": "estimated",
+        "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
-        "method": "按可辨识的源零件、接缝和局部姿态标定的验收用动作。"
+        "method": "按原件外端铰链轴和内端卡扣定位。外侧铰座、内侧卡扣留在顶衬，板身开口补封形成关闭的化妆镜盖。"
       },
       "/model/joints/InteriorMirror.Adjust": {
         "status": "estimated",
@@ -2177,17 +2378,19 @@
       "/model/joints/DoorHandleOuter_FL.Open": {
         "status": "gameTuned",
         "sources": [
-          "ex2Press",
+          "xingyuanHandleVideo",
+          "ex2HandleManual",
+          "xingyuanDetails",
           "ex2Showroom"
         ],
-        "method": "半隐藏式外把手上沿作铰接侧，下沿向车外翘起。29°按样板接缝标定。"
+        "method": "手指从下沿扣起，拉手随单根弧形扁臂绕门内偏置轴向外上方移出，预览行程 28°。前门正面沿用展厅漆面顶点与 UV，修正源模型异常的法线方向。后门漆面沿用原件。臂的形状与轴位按用户实车描述和展厅装配空间拟合。"
       },
       "/model/joints/DoorHandleInner_FL.Press": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
-        "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。11°为预览值。"
+        "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。按反馈将验收行程增至 25°。"
       },
       "/model/joints/Glass_FR.Slide": {
         "status": "gameTuned",
@@ -2199,17 +2402,19 @@
       "/model/joints/DoorHandleOuter_FR.Open": {
         "status": "gameTuned",
         "sources": [
-          "ex2Press",
+          "xingyuanHandleVideo",
+          "ex2HandleManual",
+          "xingyuanDetails",
           "ex2Showroom"
         ],
-        "method": "半隐藏式外把手上沿作铰接侧，下沿向车外翘起。29°按样板接缝标定。"
+        "method": "手指从下沿扣起，拉手随单根弧形扁臂绕门内偏置轴向外上方移出，预览行程 28°。前门正面沿用展厅漆面顶点与 UV，修正源模型异常的法线方向。后门漆面沿用原件。臂的形状与轴位按用户实车描述和展厅装配空间拟合。"
       },
       "/model/joints/DoorHandleInner_FR.Press": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
-        "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。11°为预览值。"
+        "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。按反馈将验收行程增至 25°。"
       },
       "/model/joints/Glass_RL.Slide": {
         "status": "gameTuned",
@@ -2221,17 +2426,19 @@
       "/model/joints/DoorHandleOuter_RL.Open": {
         "status": "gameTuned",
         "sources": [
-          "ex2Press",
+          "xingyuanHandleVideo",
+          "ex2HandleManual",
+          "xingyuanDetails",
           "ex2Showroom"
         ],
-        "method": "半隐藏式外把手上沿作铰接侧，下沿向车外翘起。29°按样板接缝标定。"
+        "method": "手指从下沿扣起，拉手随单根弧形扁臂绕门内偏置轴向外上方移出，预览行程 28°。前门正面沿用展厅漆面顶点与 UV，修正源模型异常的法线方向。后门漆面沿用原件。臂的形状与轴位按用户实车描述和展厅装配空间拟合。"
       },
       "/model/joints/DoorHandleInner_RL.Press": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
-        "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。11°为预览值。"
+        "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。按反馈将验收行程增至 25°。"
       },
       "/model/joints/Glass_RR.Slide": {
         "status": "gameTuned",
@@ -2243,17 +2450,19 @@
       "/model/joints/DoorHandleOuter_RR.Open": {
         "status": "gameTuned",
         "sources": [
-          "ex2Press",
+          "xingyuanHandleVideo",
+          "ex2HandleManual",
+          "xingyuanDetails",
           "ex2Showroom"
         ],
-        "method": "半隐藏式外把手上沿作铰接侧，下沿向车外翘起。29°按样板接缝标定。"
+        "method": "手指从下沿扣起，拉手随单根弧形扁臂绕门内偏置轴向外上方移出，预览行程 28°。前门正面沿用展厅漆面顶点与 UV，修正源模型异常的法线方向。后门漆面沿用原件。臂的形状与轴位按用户实车描述和展厅装配空间拟合。"
       },
       "/model/joints/DoorHandleInner_RR.Press": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
-        "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。11°为预览值。"
+        "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。按反馈将验收行程增至 25°。"
       },
       "/model/joints/MirrorGlass_L.Adjust": {
         "status": "estimated",
@@ -2360,6 +2569,29 @@
         ],
         "method": "原轮圈内两个 Brushed Silver 连通岛分别 2221 和 1105 面。制动盘为独立圆环。卡钳改挂非滚转支架，不改闭合几何。"
       },
+      "/model/parts/X_ChargePortHingeArm": {
+        "status": "estimated",
+        "sources": [
+          "xingyuanDetails",
+          "xingyuanChargeVideo"
+        ],
+        "method": "按实拍的宽扁单臂、薄内衬和局部安装座建模。隐蔽轴座和臂内侧曲线按间隙拟合。"
+      },
+      "/model/parts/ChargePort": {
+        "status": "estimated",
+        "sources": [
+          "xingyuanChargeVideo"
+        ],
+        "method": "依据国内实拍重建左后翼子板内嵌插座槽，前方七触点交流口，后方九触点直流口，预览可查看去盖后的端口。"
+      },
+      "/model/parts/ChargePortDoor": {
+        "status": "estimated",
+        "sources": [
+          "xingyuanDetails",
+          "ex2Showroom"
+        ],
+        "method": "展厅外板保持原位。平整盖内板按原漆面拟合倾角，边缘用窄折边连接，警示标、扣件与铰链座随盖内平面定位。充电槽和连接臂沿用实拍布局。"
+      },
       "/model/lighting/RearFog_R/targets/0/colorLinear": {
         "status": "gameTuned",
         "sources": [],
@@ -2371,6 +2603,14 @@
         "method": "用户给定右侧功能。实际市场和年款待分别核实；源几何确认有独立光区。"
       },
       "/roadSpec/lighting/LowBeam_L/technology": {
+        "status": "manufacturer",
+        "sources": [
+          "xingyuanCN",
+          "ex2Press"
+        ],
+        "method": "对应的前大灯、日间行车灯与后尾灯配置资料。"
+      },
+      "/roadSpec/lighting/HighBeam_L/technology": {
         "status": "manufacturer",
         "sources": [
           "xingyuanCN",
@@ -2395,6 +2635,14 @@
         "method": "对应的前大灯、日间行车灯与后尾灯配置资料。"
       },
       "/roadSpec/lighting/LowBeam_R/technology": {
+        "status": "manufacturer",
+        "sources": [
+          "xingyuanCN",
+          "ex2Press"
+        ],
+        "method": "对应的前大灯、日间行车灯与后尾灯配置资料。"
+      },
+      "/roadSpec/lighting/HighBeam_R/technology": {
         "status": "manufacturer",
         "sources": [
           "xingyuanCN",
@@ -2444,6 +2692,7 @@
       "道路规格沿用菲律宾 MAX 参考配置，未从网页外观推定具体配置或车灯光源技术。",
       "网页底盘轮距、轴距和静态轮位保留，前轮胎底距参考地面约 17.9 mm。",
       "保险杠或内门板仍与源总成一体。原挂点保留。前后盖与撑杆采用原网页开合轨道重定向。",
+      "星愿遮阳板保留原板身，固定座留在顶衬，新增沿原开口封合的化妆镜盖。",
       "样板为 visual 档，车轮验收驱动来自预览姿态，未写入未经调校的可驾驶参数。"
     ]
   }
