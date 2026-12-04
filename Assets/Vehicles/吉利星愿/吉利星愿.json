@@ -437,9 +437,17 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_FL/Glass_FL"
       },
+      "DoorHandleOuterAssembly_FL": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/DoorHandleOuterAssembly_FL"
+      },
+      "DoorHandlePocket_FL": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/DoorHandleOuterAssembly_FL/DoorHandlePocket_FL"
+      },
       "DoorHandleOuter_FL": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/DoorHandleOuter_FL"
+        "path": "Vehicle/Bodywork/Door_FL/DoorHandleOuterAssembly_FL/DoorHandleOuter_FL"
       },
       "DoorHandleInner_FL": {
         "state": "separate",
@@ -489,9 +497,17 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_FR/Glass_FR"
       },
+      "DoorHandleOuterAssembly_FR": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/DoorHandleOuterAssembly_FR"
+      },
+      "DoorHandlePocket_FR": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/DoorHandleOuterAssembly_FR/DoorHandlePocket_FR"
+      },
       "DoorHandleOuter_FR": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/DoorHandleOuter_FR"
+        "path": "Vehicle/Bodywork/Door_FR/DoorHandleOuterAssembly_FR/DoorHandleOuter_FR"
       },
       "DoorHandleInner_FR": {
         "state": "separate",
@@ -541,9 +557,17 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_RL/Glass_RL"
       },
+      "DoorHandleOuterAssembly_RL": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/DoorHandleOuterAssembly_RL"
+      },
+      "DoorHandlePocket_RL": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/DoorHandleOuterAssembly_RL/DoorHandlePocket_RL"
+      },
       "DoorHandleOuter_RL": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RL/DoorHandleOuter_RL"
+        "path": "Vehicle/Bodywork/Door_RL/DoorHandleOuterAssembly_RL/DoorHandleOuter_RL"
       },
       "DoorHandleInner_RL": {
         "state": "separate",
@@ -593,9 +617,17 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_RR/Glass_RR"
       },
+      "DoorHandleOuterAssembly_RR": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/DoorHandleOuterAssembly_RR"
+      },
+      "DoorHandlePocket_RR": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/DoorHandleOuterAssembly_RR/DoorHandlePocket_RR"
+      },
       "DoorHandleOuter_RR": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RR/DoorHandleOuter_RR"
+        "path": "Vehicle/Bodywork/Door_RR/DoorHandleOuterAssembly_RR/DoorHandleOuter_RR"
       },
       "DoorHandleInner_RR": {
         "state": "separate",
@@ -2065,6 +2097,9 @@
         "title": "早期吉利星愿 410KM 探索+ 版实车开门近景，约 22–24 秒",
         "url": "https://www.bilibili.com/video/BV1VJ1kYFEcC/?t=22"
       },
+      "xingyuanDoorHandlePhotos": {
+        "title": "用户提供的星愿车门拆件照片两张，含门把手拆下后的钣金开口近景"
+      },
       "xingyuanDetails": {
         "title": "2024 年星愿实车外观细节，含门把手、充电盖和高位灯点亮照片",
         "url": "https://www.xchuxing.com/article/132986"
@@ -2375,6 +2410,14 @@
         ],
         "method": "前门玻璃按原网格在门内收纳，采用前移、外移、下行与倾转的 GLB 轨道；前窗提早向车头移动，避免后缘在中途越出门框。节点垂向移动 490 mm。"
       },
+      "/model/parts/DoorHandleOuterAssembly_FL": {
+        "status": "gameTuned",
+        "sources": [
+          "xingyuanDoorHandlePhotos",
+          "ex2Showroom"
+        ],
+        "method": "参考左前门拆件照片重建圆角开口，按左右门皮分别贴合。圆滑的通孔留在门皮，固定指槽和活动拉手随总成取下。"
+      },
       "/model/joints/DoorHandleOuter_FL.Open": {
         "status": "gameTuned",
         "sources": [
@@ -2398,6 +2441,14 @@
           "ex2Showroom"
         ],
         "method": "前门玻璃按原网格在门内收纳，采用前移、外移、下行与倾转的 GLB 轨道；前窗提早向车头移动，避免后缘在中途越出门框。节点垂向移动 490 mm。"
+      },
+      "/model/parts/DoorHandleOuterAssembly_FR": {
+        "status": "gameTuned",
+        "sources": [
+          "xingyuanDoorHandlePhotos",
+          "ex2Showroom"
+        ],
+        "method": "参考左前门拆件照片重建圆角开口，按左右门皮分别贴合。圆滑的通孔留在门皮，固定指槽和活动拉手随总成取下。"
       },
       "/model/joints/DoorHandleOuter_FR.Open": {
         "status": "gameTuned",
@@ -2423,6 +2474,14 @@
         ],
         "method": "后门玻璃按原网格在门内收纳，沿 GLB 轨道下行并向车头偏移 62 mm 避开轮拱，叠加侧向倾转；玻璃节点垂向移动 452 mm。"
       },
+      "/model/parts/DoorHandleOuterAssembly_RL": {
+        "status": "gameTuned",
+        "sources": [
+          "xingyuanDoorHandlePhotos",
+          "ex2Showroom"
+        ],
+        "method": "按本车后门原指槽轮廓重建开口，沿用前门拆件照片的分件方式。圆滑的通孔留在门皮，固定指槽和活动拉手随总成取下。"
+      },
       "/model/joints/DoorHandleOuter_RL.Open": {
         "status": "gameTuned",
         "sources": [
@@ -2446,6 +2505,14 @@
           "ex2Showroom"
         ],
         "method": "后门玻璃按原网格在门内收纳，沿 GLB 轨道下行并向车头偏移 62 mm 避开轮拱，叠加侧向倾转；玻璃节点垂向移动 452 mm。"
+      },
+      "/model/parts/DoorHandleOuterAssembly_RR": {
+        "status": "gameTuned",
+        "sources": [
+          "xingyuanDoorHandlePhotos",
+          "ex2Showroom"
+        ],
+        "method": "按本车后门原指槽轮廓重建开口，沿用前门拆件照片的分件方式。圆滑的通孔留在门皮，固定指槽和活动拉手随总成取下。"
       },
       "/model/joints/DoorHandleOuter_RR.Open": {
         "status": "gameTuned",
