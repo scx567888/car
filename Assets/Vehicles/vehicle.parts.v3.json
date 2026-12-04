@@ -414,12 +414,33 @@
       ]
     },
     {
-      "id": "DoorHandleOuter_{slot}",
-      "zh": "外门把手",
+      "id": "DoorHandleOuterAssembly_{slot}",
+      "zh": "可整体拆装的外把手总成",
+      "presence": "optional",
+      "motion": "structure",
+      "slots": "corner",
+      "parents": [
+        "Door_{slot}"
+      ]
+    },
+    {
+      "id": "DoorHandlePocket_{slot}",
+      "zh": "外把手固定指槽",
       "presence": "optional",
       "motion": "rigid",
       "slots": "corner",
       "parents": [
+        "DoorHandleOuterAssembly_{slot}"
+      ]
+    },
+    {
+      "id": "DoorHandleOuter_{slot}",
+      "zh": "外门把手活动件",
+      "presence": "optional",
+      "motion": "rigid",
+      "slots": "corner",
+      "parents": [
+        "DoorHandleOuterAssembly_{slot}",
         "Door_{slot}",
         "DoorSkin_{slot}"
       ]
