@@ -1,9 +1,0 @@
-外观几何、纹理和灯位参考来自 Tesla Motors 官方 Light Show 工具包，提交 9f949512146d881b6eb66d042b22ee3f9e115afb。原始文件为 xlights/tesla_xlights_show_folder.zip 中的 Model_S 和 Tesla Model S.xmodel。展示网格的准确年款没有标注。
-https://github.com/teslamotors/light-show/tree/9f949512146d881b6eb66d042b22ee3f9e115afb
-
-座舱为游戏制作的独立几何，布局参考 Model S 车主手册中的方向盘、仪表、前后屏幕和座椅布置。
-https://www.tesla.com/ownersmanual/models/en_us/Owners_Manual.pdf#page=6
-
-Plaid 规格参考为 1,020 hp、4,802 lb 和标准制动配置下 163 mph。游戏将峰值功率及目标极速翻倍至 2,040 hp 和 524 km/h，使用单一等效电机曲线和游戏减速比。扭矩、轴间分配和灯具光强均为游戏标定。
-https://www.tesla.com/models
-https://www.tesla.com/ownersmanual/models/en_us/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html
