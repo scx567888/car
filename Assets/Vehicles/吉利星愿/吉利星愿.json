@@ -449,6 +449,10 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_FL/DoorHandleOuterAssembly_FL/DoorHandleOuter_FL"
       },
+      "X_DoorHandleLinkage_FL": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/DoorHandleOuterAssembly_FL/DoorHandleOuter_FL/X_DoorHandleLinkage_FL"
+      },
       "DoorHandleInner_FL": {
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_FL/DoorHandleInner_FL"
@@ -508,6 +512,10 @@
       "DoorHandleOuter_FR": {
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_FR/DoorHandleOuterAssembly_FR/DoorHandleOuter_FR"
+      },
+      "X_DoorHandleLinkage_FR": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/DoorHandleOuterAssembly_FR/DoorHandleOuter_FR/X_DoorHandleLinkage_FR"
       },
       "DoorHandleInner_FR": {
         "state": "separate",
@@ -569,6 +577,10 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_RL/DoorHandleOuterAssembly_RL/DoorHandleOuter_RL"
       },
+      "X_DoorHandleLinkage_RL": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/DoorHandleOuterAssembly_RL/DoorHandleOuter_RL/X_DoorHandleLinkage_RL"
+      },
       "DoorHandleInner_RL": {
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_RL/DoorHandleInner_RL"
@@ -628,6 +640,10 @@
       "DoorHandleOuter_RR": {
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_RR/DoorHandleOuterAssembly_RR/DoorHandleOuter_RR"
+      },
+      "X_DoorHandleLinkage_RR": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/DoorHandleOuterAssembly_RR/DoorHandleOuter_RR/X_DoorHandleLinkage_RR"
       },
       "DoorHandleInner_RR": {
         "state": "separate",
@@ -1161,9 +1177,9 @@
             0
           ],
           "axis": [
-            0.006816144008116453,
-            0.04544096005410913,
-            -0.9989437718561647
+            0,
+            0.039968038348871575,
+            -0.9992009587217893
           ],
           "space": "partClosedLocal"
         },
@@ -1206,9 +1222,9 @@
             0
           ],
           "axis": [
-            0.006816144008116453,
-            -0.04544096005410913,
-            0.9989437718561647
+            0,
+            -0.039968038348871575,
+            0.9992009587217893
           ],
           "space": "partClosedLocal"
         },
@@ -1251,9 +1267,9 @@
             0
           ],
           "axis": [
-            0.03661279215944656,
-            0.04515577699665116,
-            -0.9983087995475737
+            0,
+            0.045951409100174666,
+            -0.9989436760907536
           ],
           "space": "partClosedLocal"
         },
@@ -1296,9 +1312,9 @@
             0
           ],
           "axis": [
-            0.03661279215944656,
-            -0.04515577699665116,
-            0.9983087995475737
+            0,
+            -0.045951409100174666,
+            0.9989436760907536
           ],
           "space": "partClosedLocal"
         },
@@ -2097,6 +2113,9 @@
         "title": "早期吉利星愿 410KM 探索+ 版实车开门近景，约 22–24 秒",
         "url": "https://www.bilibili.com/video/BV1VJ1kYFEcC/?t=22"
       },
+      "xingyuanHandleAssemblyPhotos": {
+        "title": "用户提供的星愿外把手总成拆件照片，含盖板、指槽和背面两只连接柱"
+      },
       "xingyuanDoorHandlePhotos": {
         "title": "用户提供的星愿车门拆件照片两张，含门把手拆下后的钣金开口近景"
       },
@@ -2421,12 +2440,13 @@
       "/model/joints/DoorHandleOuter_FL.Open": {
         "status": "gameTuned",
         "sources": [
+          "xingyuanHandleAssemblyPhotos",
           "xingyuanHandleVideo",
           "ex2HandleManual",
           "xingyuanDetails",
           "ex2Showroom"
         ],
-        "method": "手指从下沿扣起，拉手随单根弧形扁臂绕门内偏置轴向外上方移出，预览行程 28°。前门正面沿用展厅漆面顶点与 UV，修正源模型异常的法线方向。后门漆面沿用原件。臂的形状与轴位按用户实车描述和展厅装配空间拟合。"
+        "method": "拆件照片可见两只沿长边分布的 U 形连接柱和共用横轴。指槽下半保留既有曲面，上半给连接柱留出行程。左右轴按门皮和盖板闭合、翻开间隙拟合，28° 为 Unity 预览行程。"
       },
       "/model/joints/DoorHandleInner_FL.Press": {
         "status": "gameTuned",
@@ -2453,12 +2473,13 @@
       "/model/joints/DoorHandleOuter_FR.Open": {
         "status": "gameTuned",
         "sources": [
+          "xingyuanHandleAssemblyPhotos",
           "xingyuanHandleVideo",
           "ex2HandleManual",
           "xingyuanDetails",
           "ex2Showroom"
         ],
-        "method": "手指从下沿扣起，拉手随单根弧形扁臂绕门内偏置轴向外上方移出，预览行程 28°。前门正面沿用展厅漆面顶点与 UV，修正源模型异常的法线方向。后门漆面沿用原件。臂的形状与轴位按用户实车描述和展厅装配空间拟合。"
+        "method": "拆件照片可见两只沿长边分布的 U 形连接柱和共用横轴。指槽下半保留既有曲面，上半给连接柱留出行程。左右轴按门皮和盖板闭合、翻开间隙拟合，28° 为 Unity 预览行程。"
       },
       "/model/joints/DoorHandleInner_FR.Press": {
         "status": "gameTuned",
@@ -2485,12 +2506,13 @@
       "/model/joints/DoorHandleOuter_RL.Open": {
         "status": "gameTuned",
         "sources": [
+          "xingyuanHandleAssemblyPhotos",
           "xingyuanHandleVideo",
           "ex2HandleManual",
           "xingyuanDetails",
           "ex2Showroom"
         ],
-        "method": "手指从下沿扣起，拉手随单根弧形扁臂绕门内偏置轴向外上方移出，预览行程 28°。前门正面沿用展厅漆面顶点与 UV，修正源模型异常的法线方向。后门漆面沿用原件。臂的形状与轴位按用户实车描述和展厅装配空间拟合。"
+        "method": "拆件照片可见两只沿长边分布的 U 形连接柱和共用横轴。指槽下半保留既有曲面，上半给连接柱留出行程。左右轴按门皮和盖板闭合、翻开间隙拟合，28° 为 Unity 预览行程。"
       },
       "/model/joints/DoorHandleInner_RL.Press": {
         "status": "gameTuned",
@@ -2517,12 +2539,13 @@
       "/model/joints/DoorHandleOuter_RR.Open": {
         "status": "gameTuned",
         "sources": [
+          "xingyuanHandleAssemblyPhotos",
           "xingyuanHandleVideo",
           "ex2HandleManual",
           "xingyuanDetails",
           "ex2Showroom"
         ],
-        "method": "手指从下沿扣起，拉手随单根弧形扁臂绕门内偏置轴向外上方移出，预览行程 28°。前门正面沿用展厅漆面顶点与 UV，修正源模型异常的法线方向。后门漆面沿用原件。臂的形状与轴位按用户实车描述和展厅装配空间拟合。"
+        "method": "拆件照片可见两只沿长边分布的 U 形连接柱和共用横轴。指槽下半保留既有曲面，上半给连接柱留出行程。左右轴按门皮和盖板闭合、翻开间隙拟合，28° 为 Unity 预览行程。"
       },
       "/model/joints/DoorHandleInner_RR.Press": {
         "status": "gameTuned",
