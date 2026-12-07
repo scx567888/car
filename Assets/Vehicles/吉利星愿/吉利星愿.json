@@ -725,9 +725,25 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/BodyShell/FrontWiper_L"
       },
+      "FrontWiperArm_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/FrontWiper_L/FrontWiperArm_L"
+      },
+      "FrontWiperBlade_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/FrontWiper_L/FrontWiperArm_L/FrontWiperBlade_L"
+      },
       "FrontWiper_R": {
         "state": "separate",
         "path": "Vehicle/Bodywork/BodyShell/FrontWiper_R"
+      },
+      "FrontWiperArm_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/FrontWiper_R/FrontWiperArm_R"
+      },
+      "FrontWiperBlade_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/FrontWiper_R/FrontWiperArm_R/FrontWiperBlade_R"
       },
       "TailBar": {
         "state": "absent",
@@ -1417,42 +1433,18 @@
         "maxDeg": 30
       },
       "FrontWiper_L.Wipe": {
-        "kind": "revolute",
+        "kind": "clip",
         "target": "FrontWiper_L",
-        "frame": {
-          "pivotM": [
-            0,
-            0,
-            0
-          ],
-          "axis": [
-            0,
-            0.7599620028497625,
-            0.6499675024372968
-          ],
-          "space": "partClosedLocal"
-        },
-        "minDeg": 0,
-        "maxDeg": 63
+        "openClip": "FrontWiper_LWipe",
+        "reverseClose": true,
+        "durationS": 0.35
       },
       "FrontWiper_R.Wipe": {
-        "kind": "revolute",
+        "kind": "clip",
         "target": "FrontWiper_R",
-        "frame": {
-          "pivotM": [
-            0,
-            0,
-            0
-          ],
-          "axis": [
-            0,
-            0.7599620028497625,
-            0.6499675024372968
-          ],
-          "space": "partClosedLocal"
-        },
-        "minDeg": 0,
-        "maxDeg": 50
+        "openClip": "FrontWiper_RWipe",
+        "reverseClose": true,
+        "durationS": 0.35
       },
       "SeatBack_R1L.Adjust": {
         "kind": "revolute",
@@ -2587,14 +2579,14 @@
         "sources": [
           "ex2Showroom"
         ],
-        "method": "按可辨识的源零件、接缝和局部姿态标定的验收用动作。"
+        "method": "以源雨刮安装孔圆环拟合主转轴，按刮臂、刮片及其连接分组。刮臂绕主轴摆动，连接处小幅随前挡曲面调整。沿用原验收最大摆角，实车行程未量测。"
       },
       "/model/joints/FrontWiper_R.Wipe": {
         "status": "estimated",
         "sources": [
           "ex2Showroom"
         ],
-        "method": "按可辨识的源零件、接缝和局部姿态标定的验收用动作。"
+        "method": "以源雨刮安装孔圆环拟合主转轴，按刮臂、刮片及其连接分组。刮臂绕主轴摆动，连接处小幅随前挡曲面调整。沿用原验收最大摆角，实车行程未量测。"
       },
       "/model/joints/SeatBack_R1L.Adjust": {
         "status": "estimated",
