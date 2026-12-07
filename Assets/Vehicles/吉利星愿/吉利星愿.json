@@ -1016,7 +1016,7 @@
           ],
           "space": "partClosedLocal"
         },
-        "minDeg": -67,
+        "minDeg": -150,
         "maxDeg": 0
       },
       "SunVisor_L.Fold": {
@@ -1035,7 +1035,7 @@
           ],
           "space": "partClosedLocal"
         },
-        "minDeg": -67,
+        "minDeg": -150,
         "maxDeg": 0
       },
       "InteriorMirror.Adjust": {
