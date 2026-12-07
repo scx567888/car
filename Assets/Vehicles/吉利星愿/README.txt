@@ -69,3 +69,4 @@ Unity 验收
 车型 GLB 和 JSON 导入后会重新生成同名预制体。也可选中这两类资源，
 使用 Assets > Vehicles > Import Selected v3 Vehicle 手动生成。
 
+// todo 门把手指槽和原模型有区别 比如没有下半部分凸唇 下半部分弧度也不一致
