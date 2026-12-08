@@ -216,7 +216,7 @@
     }
   },
   "model": {
-    "file": "吉利星愿.glb",
+    "file": "usd/Vehicle.usda",
     "root": "Vehicle",
     "coordinateSpace": "unityMeters",
     "profile": "visual",
@@ -2086,7 +2086,7 @@
       "ex2Showroom": {
         "title": "吉利 EX2 数字展厅与留档原始几何",
         "url": "https://global.geely.com/digital/3d/en/ex2",
-        "archive": "VehicleSources/吉利星愿.zip"
+        "archive": "Assets/Vehicles/吉利星愿/raw/吉利星愿.zip"
       },
       "ex2Hazards": {
         "title": "EX2 实车双闪与尾门开启对照，约 0:45–0:53",

@@ -1,4 +1,4 @@
-"""Split the Xingyuan GLB into an editable OpenUSD asset (requires usd-core and numpy)."""
+"""Split a rigid vehicle GLB into an editable OpenUSD asset (requires usd-core and numpy)."""
 
 import argparse
 from collections import defaultdict
@@ -12,7 +12,6 @@ import numpy as np
 from pxr import Gf, Sdf, Tf, Usd, UsdGeom, UsdShade, Vt
 
 
-SOURCE = Path("Assets/Vehicles/吉利星愿/吉利星愿.glb")
 VALUE_TYPES = Sdf.ValueTypeNames
 COMPONENT_TYPES = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
 COMPONENT_COUNTS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
@@ -466,7 +465,7 @@ class Vehicle:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", nargs="?", type=Path, default=SOURCE)
+    parser.add_argument("source", type=Path, help="Source vehicle GLB")
     parser.add_argument("destination", nargs="?", type=Path)
     args = parser.parse_args()
     destination = args.destination or args.source.parent / "usd"

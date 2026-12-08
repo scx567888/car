@@ -2704,7 +2704,10 @@
       "properties": {
         "file": {
           "type": "string",
-          "pattern": "^[^/\\\\:*?\"<>|]+\\.glb$"
+          "anyOf": [
+            { "const": "usd/Vehicle.usda" },
+            { "pattern": "^[^/\\\\:*?\"<>|]+\\.glb$" }
+          ]
         },
         "root": {
           "const": "Vehicle"

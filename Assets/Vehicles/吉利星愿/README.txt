@@ -3,7 +3,7 @@
 
 来源
 吉利全球数字展厅 https://global.geely.com/digital/3d/en/ex2
-原件归档 VehicleSources/吉利星愿.zip。主模型 E22H.glb、尾门附件 E22H_Trunk_parts.glb、
+原件归档 raw/吉利星愿.zip。主模型 E22H.glb、尾门附件 E22H_Trunk_parts.glb、
 网页 config.json、scene.json 与贴图。Animations/ 中的四份官方动画覆盖前盖、尾门和可见撑杆。
 规范见 Assets/Vehicles/汽车模型与参数规范.md。
 
@@ -17,7 +17,7 @@ E22H_shachepian 的独立圆环是制动盘。原轮圈网格每角含两块 Bru
 源悬架是展示总成。
 前盖和尾门使用网页轨道重定向，Unity 将动画绑定路径调整到生成的预制体根。
 独立的门窗、把手、踏板、雨刮、镜片、镜头、拨杆、方向盘和座椅沿原有网格或面组分离。
-前雨刮按源安装孔和连接件重分，每侧含主轴、刮臂与刮片。把错挂到另一侧的刮片段及端盖归回所属总成。主轴按安装孔的圆环拟合，按前挡边界和两刮片同步间隙标定左右 84°、72° 的验收摆角。GLB 的两条轨道同时记录刮臂与刮片随挡风玻璃曲面的微调。前围盖板和原始静止外形保留。
+前雨刮按源安装孔和连接件重分，每侧含主轴、刮臂与刮片。把错挂到另一侧的刮片段及端盖归回所属总成。主轴按安装孔的圆环拟合，按前挡边界和两刮片同步间隙标定左右 84°、72° 的验收摆角。两段 USD 动作同时记录刮臂与刮片随挡风玻璃曲面的微调。前围盖板和原始静止外形保留。
 外把手通孔在各自的独立门皮上重建。新增动作角度和行程是验收标定，实车限位留未知。
 半隐藏外把手统一由固定指槽、薄盖板、以及两只共轴 U 形连接柱组成。指槽下半延用上版门模型曲面，上半简化为带避让开口的碗形件。盖板沿原闭合轮廓重新拟合，连接柱固定在盖板背面，绕上沿后方的共用轴随盖板翻开。四门总成可从门皮独立取下，留下圆滑的贯穿开口。外把手的轴位按拆件照片和模型行程拟合，Unity 预览角度为 28°，内拉手为 25°。
 实车开门近景约 22–24 秒 https://www.bilibili.com/video/BV1VJ1kYFEcC/?t=22
@@ -25,7 +25,7 @@ E22H_shachepian 的独立圆环是制动盘。原轮圈网格每角含两块 Bru
 遮阳板保留源板身。下翻时外侧铰链座、L 形连接柱与内侧卡扣均固定在顶衬。两侧板身分别绕原连接柱末端的横向销轴转动，外柱与板身在下翻途中保持接合。化妆镜盖沿原开口补建，随板身转动。
 方向盘轴心按原皮革轮圈圆弧拟合，较上一版降低约 10 mm。
 油门踏板枢轴放在原网格上端的安装支头，较上一版上移 111 mm，预览踏板行程为 13°。
-四窗使用 GLB 中的 Glass_*Lower 刚体动画，JSON 的 Glass_*.Slide 引用并反放上升。
+四窗使用 USD 中的 Glass_*Lower 刚体动画，JSON 的 Glass_*.Slide 引用并反放上升。
 展厅配置含通用车窗控制脚本，留档星愿场景没有绑定它。额外核查 E22H 的展厅动画，
 其中 298065703 的 Take_001 给两片后窗各一帧静态旋转。当前升降轨迹按本车源网格标定。
 窗片下行、外移并沿门腔倾转，后窗同时向车头偏移以避开后轮拱。前、后窗原点分别下降 490 mm、452 mm。
@@ -45,12 +45,12 @@ E22H_shachepian 的独立圆环是制动盘。原轮圈网格每角含两块 Bru
 同期官方配置表确认探索+配备盈羽 LED 前大灯。
 https://www.geely.com/-/media/project/web-portal/parallel-car/xingyuan-01/geely-xingyuan-specification-table.pdf
 远近光共用每侧展厅模型可见的主照明面，远光以高优先级覆盖近光发光。灯面和照明投射分开配置。
-GLB 的 Mount_LowBeam_* 与 Mount_HighBeam_* 用局部 +Z 表示光轴。锥角、投射距离和强度是视觉调校值。
+整车的 Mount_LowBeam_* 与 Mount_HighBeam_* 用局部 +Z 表示光轴。锥角、投射距离和强度是视觉调校值。
 Unity URP 以 intensityCd × 0.001 映射场景光强。高位制动灯位于后挡玻璃下沿内侧。从原始展厅包 E22H.glb 的 E22H_houdeng 提取灯体。以源模型无孔的右半侧为参考，沿车辆中线镜像配齐左右轮廓和边楞。统一灯面主区域的法线过渡，校正倒角处跨折边插值的法线。修整后的 LampEmitter 共 660 个三角面，按源位置安装在尾门内，随尾门开合。后挡玻璃独立。HighMountStop 仍绑定灯体的唯一材质槽，踩下刹车时，Unity 使用统一的红色发光值点亮灯面。实拍可用于核对点亮外观，内部层数、LED 数量和实际净距均未找到原厂资料。
 实车充电口 https://www.bilibili.com/video/BV1VJ1kYFEcC/?t=8 。
 充电盖位于左后翼子板。外侧是原展厅的漆面，内侧主面是平板，通过窄折边与外盖相连。警示标识和锁扣沿内平面布置。门侧的固定销连接一根宽扁弯臂，经充电槽前侧开口连接盖上安装座，向车头翻开。原展品用两个黑色三角面封住充电槽，此处由实体充电槽和连接臂通道取代。固定槽口与插座小幅内收，为关闭的平板留出间隙。隐藏尺寸由实拍外形和模型运动间隙拟合。
 固定充电槽内重建双插座、锁销和警示标识。交流口靠车头，直流口靠车尾。预览展示拔下防尘盖后的插座。
-GLB 中 ChargePortDoor 和 ChargePort 同挂在 BodyShell 下。JSON 的 ChargePortDoor.Open 负责盖板动作，验收上限 128°。
+USD 中 ChargePortDoor 和 ChargePort 同挂在 BodyShell 下。JSON 的 ChargePortDoor.Open 负责盖板动作，验收上限 128°。
 移动天窗、后雨刮及后排 4:6 分段尚未核实。
 
 网页原件比对
@@ -67,8 +67,7 @@ Unity 验收
 车型页直接选择其它车型，也可用 PgUp / PgDn 切换。验收时按项目路径即时载入预制体。
 已接入 v3 的车型按绑定启用按钮。旧版可查看外观和轮组，依赖 v3 的交互显示为禁用。
 样板是 visual 档。正式赛道物理、车辆能耗和碰撞调校不在此验收场景内。
-车型 GLB 和 JSON 导入后会重新生成同名预制体。也可选中这两类资源，
-使用 Assets > Vehicles > Import Selected v3 Vehicle 手动生成。
+验收场景的默认星愿使用由 USD 生成的同名预制体。导入方式见下方 USD 源资产小节。
 
 USD 源资产
 从 usd/Vehicle.usda 打开整车。Parts 平铺 184 份文件，包含零件、总成和 6 份共用网格。左前门入口为
@@ -89,10 +88,8 @@ USD 动作轨迹。USD 保存右手系、米、Y 向上和 +Z 车头，Unity 将
 同一基准。v3 的车型参数、游戏动作绑定、灯光和材质槽索引继续使用同目录 JSON。
 
 在 Unity 项目窗口选中 usd/Vehicle.usda，执行 Assets > Vehicles >
-Import Selected v3 USD Vehicle 生成或更新吉利星愿-USD预制体。打开现有验收场景，
-进入 Play 后在「车型」页选择「吉利星愿-USD」，也可切回 GLB 版对照。
-从源 GLB 重建时用 Tools/convert_vehicle_usda.py，指定空输出目录。
-该脚本依赖 Python 3.12、usd-core 和 numpy，源名称对照保存在
-Tools/vehicle_usd_names/吉利星愿.json。
+Import Selected v3 USD Vehicle 生成或更新 Assets/Game/Vehicles/吉利星愿.prefab。
+也可以选中车型 JSON 后执行 Import Selected v3 Vehicle。原验收场景进入 Play 后直接加载
+正式的 USD 版星愿。后续模型编辑以 usd/Vehicle.usda 及其组成层为入口。
 
 // todo 门把手指槽和原模型有区别 比如没有下半部分凸唇 下半部分弧度也不一致
