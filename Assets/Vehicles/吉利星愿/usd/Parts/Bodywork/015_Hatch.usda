@@ -1,0 +1,49 @@
+#usda 1.0
+(
+    defaultPrim = "Hatch"
+)
+
+def Xform "Hatch"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.000006960156, 1.474407, -1.350992)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Trunk_parts" (
+        prepend references = @./016_Src_Trunk_parts.usda@
+    )
+    {
+    }
+
+    over "HatchSkin" (
+        prepend references = @./017_HatchSkin.usda@
+    )
+    {
+    }
+
+    over "Glass_Rear" (
+        prepend references = @./073_Glass_Rear.usda@
+    )
+    {
+    }
+
+    over "TailInner_R" (
+        prepend references = @./196_TailInner_R.usda@
+    )
+    {
+    }
+
+    over "TailInner_L" (
+        prepend references = @./201_TailInner_L.usda@
+    )
+    {
+    }
+
+    over "HighStopLamp" (
+        prepend references = @./206_HighStopLamp.usda@
+    )
+    {
+    }
+}
+

@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_Src_BrakePedal_Mesh"
+)
+
+def Mesh "Src_Src_BrakePedal_Mesh" (
+    prepend references = @../../Geometry/068_Src_Src_BrakePedal_Mesh.usda@
+)
+{
+    quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
+    float3 xformOp:scale = (0.01, 0.01, 0.01)
+    float3 xformOp:translate = (-0.36299306, -0.1669929, -0.06429088)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

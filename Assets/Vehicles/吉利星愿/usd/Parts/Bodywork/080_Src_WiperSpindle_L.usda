@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_WiperSpindle_L"
+)
+
+def Mesh "Src_WiperSpindle_L" (
+    prepend references = @../../Geometry/039_Src_WiperSpindle_L.usda@
+)
+{
+    quatf xformOp:orient = (-0.5, 0.5, 0.5, 0.5)
+    float3 xformOp:scale = (-0.001, 0.001, 0.001)
+    float3 xformOp:translate = (-0.60825604, -0.679987, 0.19429702)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

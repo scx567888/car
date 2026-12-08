@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "FrontPlate"
+)
+
+def Mesh "FrontPlate" (
+    prepend references = @../../Geometry/071_FrontPlate.usda@
+)
+{
+    quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
+    float3 xformOp:scale = (0.001, 0.001, 0.001)
+    float3 xformOp:translate = (0.00051719794, 0.4997661, 2.0370152)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

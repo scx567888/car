@@ -1,0 +1,31 @@
+#usda 1.0
+(
+    defaultPrim = "MirrorHead_R"
+)
+
+def Xform "MirrorHead_R"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Mirror_R_Mesh" (
+        prepend references = @./078_Src_Mirror_R_Mesh.usda@
+    )
+    {
+    }
+
+    over "MirrorGlass_R" (
+        prepend references = @./162_MirrorGlass_R.usda@
+    )
+    {
+    }
+
+    over "SideTurnLamp_R" (
+        prepend references = @./164_SideTurnLamp_R.usda@
+    )
+    {
+    }
+}
+

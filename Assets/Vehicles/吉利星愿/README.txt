@@ -70,4 +70,20 @@ Unity 验收
 车型 GLB 和 JSON 导入后会重新生成同名预制体。也可选中这两类资源，
 使用 Assets > Vehicles > Import Selected v3 Vehicle 手动生成。
 
+USD 试点
+整车入口为 usd/Vehicle.usda。Parts 按现有装配节点保存局部变换和父子引用；
+Geometry 保存三角面、法线、UV 与按原顺序编号的材质组；Looks.usda 和
+MaterialBindings.usda 分别保存材质与绑定；Clips 保存十段独立动作的时间采样。
+每段动作文件也可以单独打开预览整车。Textures 保存 GLB 内嵌的 15 张图像。
+Geometry/Unused 收存 GLB 中未被装配引用的 8 份旧把手网格。闭合整车的 227 个节点
+引用了 136 份网格，共 1,119,016 个三角面。
+
+USD 使用右手系、米、Y 向上和 +Z 车头。需要兼容原 v3 路径的节点使用 displayName
+保存旧名。Unity 在导入时转换坐标，并继续用同目录 JSON 绑定部件、动作和灯光。
+在 Unity 项目窗口选中 usd/Vehicle.usda，并使用 Assets > Vehicles >
+Import Selected v3 USD Vehicle 生成或更新吉利星愿-USD预制体。打开现有验收场景，
+进入 Play 后在「车型」页选择「吉利星愿-USD」。GLB 版也在同一场景中供对照。
+需要从原 GLB 重跑拆分时，Tools/convert_vehicle_usda.py 可输出到一个空目录，
+依赖 Python 3.12、usd-core 和 numpy。
+
 // todo 门把手指槽和原模型有区别 比如没有下半部分凸唇 下半部分弧度也不一致

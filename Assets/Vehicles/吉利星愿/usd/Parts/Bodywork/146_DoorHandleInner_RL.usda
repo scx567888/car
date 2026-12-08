@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "DoorHandleInner_RL"
+)
+
+def Xform "DoorHandleInner_RL"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.13957101, 0.07028741, -0.37106043)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Src_DoorHandleInner_RL_Mesh" (
+        prepend references = @./147_Src_Src_DoorHandleInner_RL_Mesh.usda@
+    )
+    {
+    }
+}
+

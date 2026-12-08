@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_hood_R004"
+)
+
+def Mesh "Src_hood_R004" (
+    prepend references = @../../Geometry/030_Src_hood_R004.usda@
+)
+{
+    quatf xformOp:orient = (-0.48978087, 0.35423538, 0.60620576, 0.5168622)
+    float3 xformOp:scale = (-0.009999994, 0.009999981, 0.010000021)
+    float3 xformOp:translate = (0.6603106, 0.9536118, 1.2701772)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

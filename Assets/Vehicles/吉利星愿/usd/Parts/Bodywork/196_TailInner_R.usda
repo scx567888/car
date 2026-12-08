@@ -1,0 +1,37 @@
+#usda 1.0
+(
+    defaultPrim = "TailInner_R"
+)
+
+def Xform "TailInner_R"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "X_RearFogEmitter_R" (
+        prepend references = @./197_X_RearFogEmitter_R.usda@
+    )
+    {
+    }
+
+    over "LampEmitter" (
+        prepend references = @./198_LampEmitter.usda@
+    )
+    {
+    }
+
+    over "LampLens" (
+        prepend references = @./199_LampLens.usda@
+    )
+    {
+    }
+
+    over "LampHousing" (
+        prepend references = @./200_LampHousing.usda@
+    )
+    {
+    }
+}
+

@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "HoodLatch"
+)
+
+def Mesh "HoodLatch" (
+    prepend references = @../../Geometry/027_HoodLatch.usda@
+)
+{
+    quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
+    float3 xformOp:scale = (0.01, 0.01, 0.01)
+    float3 xformOp:translate = (-3.2509888e-8, -0.7439063, 0.28359103)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

@@ -1,0 +1,43 @@
+#usda 1.0
+(
+    defaultPrim = "Headliner"
+)
+
+def Xform "Headliner"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Inner_top" (
+        prepend references = @./046_Src_Inner_top.usda@
+    )
+    {
+    }
+
+    over "SunVisor_R" (
+        prepend references = @./100_SunVisor_R.usda@
+    )
+    {
+    }
+
+    over "SunVisor_L" (
+        prepend references = @./103_SunVisor_L.usda@
+    )
+    {
+    }
+
+    over "X_SunVisorMount_L" (
+        prepend references = @./108_X_SunVisorMount_L.usda@
+    )
+    {
+    }
+
+    over "X_SunVisorMount_R" (
+        prepend references = @./109_X_SunVisorMount_R.usda@
+    )
+    {
+    }
+}
+

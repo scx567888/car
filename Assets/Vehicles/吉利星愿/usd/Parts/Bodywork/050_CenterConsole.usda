@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "CenterConsole"
+)
+
+def Mesh "CenterConsole" (
+    prepend references = @../../Geometry/017_CenterConsole.usda@
+)
+{
+    quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
+    float3 xformOp:scale = (0.001, 0.001, 0.001)
+    float3 xformOp:translate = (0.000006941201, 0.2749571, 1.3115982)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

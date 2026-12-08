@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_Landing_gear_L001"
+)
+
+def Mesh "Src_Landing_gear_L001" (
+    prepend references = @../../Geometry/002_Src_Landing_gear_L.usda@
+)
+{
+    quatf xformOp:orient = (0.5046866, -0.49065766, -0.50929666, -0.49513978)
+    float3 xformOp:scale = (-0.0009999997, 0.0009999996, 0.0009999996)
+    float3 xformOp:translate = (0.003335204, 0.2908354, 1.3167471)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

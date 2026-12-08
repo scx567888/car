@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_kao"
+)
+
+def Mesh "Src_kao" (
+    prepend references = @../../Geometry/021_Src_kao.usda@
+)
+{
+    quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
+    float3 xformOp:scale = (0.001, 0.001, 0.001)
+    float3 xformOp:translate = (0.000006963955, 0.608475, -1.0974877)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

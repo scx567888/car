@@ -1,0 +1,37 @@
+#usda 1.0
+(
+    defaultPrim = "Vehicle"
+    metersPerUnit = 1
+    subLayers = [
+        @./MaterialBindings.usda@,
+        @./Looks.usda@
+    ]
+    upAxis = "Y"
+)
+
+def Xform "Vehicle"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Bodywork" (
+        prepend references = @./Parts/001_Bodywork.usda@
+    )
+    {
+    }
+
+    over "Wheel_visuals" (
+        prepend references = @./Parts/002_Wheel_visuals.usda@
+    )
+    {
+    }
+
+    over "Brake_visuals" (
+        prepend references = @./Parts/063_Brake_visuals.usda@
+    )
+    {
+    }
+}
+

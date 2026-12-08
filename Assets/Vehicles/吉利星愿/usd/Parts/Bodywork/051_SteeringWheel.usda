@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "SteeringWheel"
+)
+
+def Xform "SteeringWheel"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.350007, 1.004049, 0.398874)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Src_SteeringWheel_Mesh" (
+        prepend references = @./117_Src_Src_SteeringWheel_Mesh.usda@
+    )
+    {
+    }
+}
+

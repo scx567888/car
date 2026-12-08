@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "DoorHandleOuterAssembly_RR"
+)
+
+def Xform "DoorHandleOuterAssembly_RR"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "DoorHandleOuter_RR" (
+        prepend references = @./040_DoorHandleOuter_RR.usda@
+    )
+    {
+    }
+
+    over "DoorHandlePocket_RR" (
+        prepend references = @./151_DoorHandlePocket_RR.usda@
+    )
+    {
+    }
+}
+

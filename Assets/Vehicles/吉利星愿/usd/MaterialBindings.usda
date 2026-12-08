@@ -1,0 +1,2488 @@
+#usda 1.0
+
+over "Vehicle"
+{
+    over "Bodywork"
+    {
+        over "Hatch"
+        {
+            over "Src_Trunk_parts"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M00_E22H_Window_Black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_003" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                }
+
+                over "Slot_004" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M05_E22H_LOGO>
+                }
+            }
+
+            over "HatchSkin" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+            }
+
+            over "Glass_Rear" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M01_E22H_Glass>
+            }
+
+            over "TailInner_R"
+            {
+                over "X_RearFogEmitter_R" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M57_E22H_Rearview_mirror_light_Lamp_Off>
+                }
+
+                over "LampEmitter" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M59_E22H_Red_light_Lamp_Off>
+                }
+
+                over "LampLens" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M08_E22H_Light_Glass>
+                }
+
+                over "LampHousing"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M00_E22H_Window_Black>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M44_Tail_lamp_backing>
+                    }
+                }
+            }
+
+            over "TailInner_L"
+            {
+                over "X_ReverseEmitter_L" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M57_E22H_Rearview_mirror_light_Lamp_Off>
+                }
+
+                over "LampEmitter" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M59_E22H_Red_light_Lamp_Off>
+                }
+
+                over "LampLens" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M08_E22H_Light_Glass>
+                }
+
+                over "LampHousing"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M00_E22H_Window_Black>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M44_Tail_lamp_backing>
+                    }
+                }
+            }
+
+            over "HighStopLamp"
+            {
+                over "LampEmitter" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M60_Star_Wish_____rear_window_stop_module_Lamp_Off>
+                }
+            }
+        }
+
+        over "Door_FR"
+        {
+            over "Src_Door_FL_Body"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M10_E22H_Interior_Plastic_Black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M11_E22H_MatteChrome_Silver>
+                }
+
+                over "Slot_003" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M12_Material__68>
+                }
+
+                over "Slot_004" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M13_E22H_Character_white>
+                }
+
+                over "Slot_005" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M14_E22H_High_black_Interior>
+                }
+
+                over "Slot_006" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+
+                over "Slot_007" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                }
+
+                over "Slot_008" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M17_E22H_xian>
+                }
+
+                over "Slot_009" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                }
+
+                over "Slot_010" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M19_E22H_Transparent_Tex_Door>
+                }
+
+                over "Slot_011" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M20_E22H_Door_Black>
+                }
+            }
+
+            over "Glass_FR"
+            {
+                over "Src_Src_Glass_FR_Mesh" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M01_E22H_Glass>
+                }
+            }
+
+            over "DoorHandleOuterAssembly_FR"
+            {
+                over "DoorHandleOuter_FR" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+
+                    over "X_DoorHandleLinkage_FR" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M62_Star_Wish_____handle_linkage_alloy>
+                    }
+                }
+
+                over "DoorHandlePocket_FR" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M61_Star_Wish_____painted_handle_pocket>
+                }
+            }
+
+            over "DoorSkin_FR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+            }
+
+            over "Mirror_R"
+            {
+                over "MirrorHead_R"
+                {
+                    over "Src_Mirror_R_Mesh"
+                    {
+                        over "Slot_000" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                        }
+
+                        over "Slot_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                        }
+                    }
+
+                    over "MirrorGlass_R"
+                    {
+                        over "Src_Src_MirrorGlass_R_Mesh" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M18_E22H_Mirror>
+                        }
+                    }
+
+                    over "SideTurnLamp_R"
+                    {
+                        over "LampEmitter" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M57_E22H_Rearview_mirror_light_Lamp_Off>
+                        }
+                    }
+                }
+            }
+
+            over "DoorHandleInner_FR"
+            {
+                over "Src_Src_DoorHandleInner_FR_Mesh" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+            }
+        }
+
+        over "Door_FL"
+        {
+            over "Src_Door_FR_Body"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M10_E22H_Interior_Plastic_Black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M11_E22H_MatteChrome_Silver>
+                }
+
+                over "Slot_003" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M13_E22H_Character_white>
+                }
+
+                over "Slot_004" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M12_Material__68>
+                }
+
+                over "Slot_005" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M14_E22H_High_black_Interior>
+                }
+
+                over "Slot_006" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+
+                over "Slot_007" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                }
+
+                over "Slot_008" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M17_E22H_xian>
+                }
+
+                over "Slot_009" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                }
+
+                over "Slot_010" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M19_E22H_Transparent_Tex_Door>
+                }
+
+                over "Slot_011" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M20_E22H_Door_Black>
+                }
+            }
+
+            over "Glass_FL"
+            {
+                over "Src_Src_Glass_FL_Mesh" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M01_E22H_Glass>
+                }
+            }
+
+            over "DoorHandleOuterAssembly_FL"
+            {
+                over "DoorHandleOuter_FL" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+
+                    over "X_DoorHandleLinkage_FL" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M62_Star_Wish_____handle_linkage_alloy>
+                    }
+                }
+
+                over "DoorHandlePocket_FL" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M61_Star_Wish_____painted_handle_pocket>
+                }
+            }
+
+            over "DoorSkin_FL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+            }
+
+            over "Mirror_L"
+            {
+                over "MirrorHead_L"
+                {
+                    over "Src_Mirror_L_Mesh"
+                    {
+                        over "Slot_000" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                        }
+
+                        over "Slot_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                        }
+                    }
+
+                    over "MirrorGlass_L"
+                    {
+                        over "Src_Src_MirrorGlass_L_Mesh" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M18_E22H_Mirror>
+                        }
+                    }
+
+                    over "SideTurnLamp_L"
+                    {
+                        over "LampEmitter" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M57_E22H_Rearview_mirror_light_Lamp_Off>
+                        }
+                    }
+                }
+            }
+
+            over "DoorHandleInner_FL"
+            {
+                over "Src_Src_DoorHandleInner_FL_Mesh" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+            }
+        }
+
+        over "Door_RL"
+        {
+            over "Glass_RL"
+            {
+                over "Src_Src_Glass_RL_Mesh" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M01_E22H_Glass>
+                }
+            }
+
+            over "DoorHandleOuterAssembly_RL"
+            {
+                over "DoorHandleOuter_RL" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+
+                    over "X_DoorHandleLinkage_RL" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M62_Star_Wish_____handle_linkage_alloy>
+                    }
+                }
+
+                over "DoorHandlePocket_RL" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M61_Star_Wish_____painted_handle_pocket>
+                }
+            }
+
+            over "Src_Door_RL_Body"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M10_E22H_Interior_Plastic_Black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M21_Color__00ffffff>
+                }
+
+                over "Slot_003" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M21_Color__00ffffff>
+                }
+
+                over "Slot_004" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M11_E22H_MatteChrome_Silver>
+                }
+
+                over "Slot_005" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M13_E22H_Character_white>
+                }
+
+                over "Slot_006" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+
+                over "Slot_007" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                }
+
+                over "Slot_008" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M14_E22H_High_black_Interior>
+                }
+
+                over "Slot_009" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M17_E22H_xian>
+                }
+
+                over "Slot_010" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                }
+
+                over "Slot_011" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M22_E22H_Transparent_Tex_Door_2>
+                }
+
+                over "Slot_012" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M20_E22H_Door_Black>
+                }
+            }
+
+            over "DoorSkin_RL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+            }
+
+            over "DoorHandleInner_RL"
+            {
+                over "Src_Src_DoorHandleInner_RL_Mesh" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+            }
+        }
+
+        over "Door_RR"
+        {
+            over "Src_Door_RR_Body"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M10_E22H_Interior_Plastic_Black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M21_Color__00ffffff>
+                }
+
+                over "Slot_003" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M21_Color__00ffffff>
+                }
+
+                over "Slot_004" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M11_E22H_MatteChrome_Silver>
+                }
+
+                over "Slot_005" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M13_E22H_Character_white>
+                }
+
+                over "Slot_006" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+
+                over "Slot_007" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                }
+
+                over "Slot_008" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M14_E22H_High_black_Interior>
+                }
+
+                over "Slot_009" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M17_E22H_xian>
+                }
+
+                over "Slot_010" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                }
+
+                over "Slot_011" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M22_E22H_Transparent_Tex_Door_2>
+                }
+
+                over "Slot_012" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M20_E22H_Door_Black>
+                }
+            }
+
+            over "Glass_RR"
+            {
+                over "Src_Src_Glass_RR_Mesh" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M01_E22H_Glass>
+                }
+            }
+
+            over "DoorHandleOuterAssembly_RR"
+            {
+                over "DoorHandleOuter_RR" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+
+                    over "X_DoorHandleLinkage_RR" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M62_Star_Wish_____handle_linkage_alloy>
+                    }
+                }
+
+                over "DoorHandlePocket_RR" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M61_Star_Wish_____painted_handle_pocket>
+                }
+            }
+
+            over "DoorSkin_RR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+            }
+
+            over "DoorHandleInner_RR"
+            {
+                over "Src_Src_DoorHandleInner_RR_Mesh" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+            }
+        }
+
+        over "Hood"
+        {
+            over "HoodSkin" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+            }
+
+            over "HoodLatch" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+            }
+        }
+
+        over "BodyShell"
+        {
+            over "ChargePortDoor"
+            {
+                over "Src_Src_ChargePortDoor_Mesh" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+                }
+
+                over "Src_ChargeLidLiner" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M46_Star_Wish_____moulded_black_PA>
+                }
+
+                over "Src_ChargeLidReleaseAndLabel"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M53_Star_Wish_____electrical_caution_decal>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M54_Star_Wish_____caution_pictogram>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M46_Star_Wish_____moulded_black_PA>
+                    }
+                }
+
+                over "X_ChargePortHingeArm" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M46_Star_Wish_____moulded_black_PA>
+                }
+
+                over "X_ChargePortLidMount" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M46_Star_Wish_____moulded_black_PA>
+                }
+            }
+
+            over "ChargePort"
+            {
+                over "Src_ChargePocketMouldedTray"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M47_Star_Wish_____charge_housing_rim>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M48_Star_Wish_____rubber_gasket>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M46_Star_Wish_____moulded_black_PA>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M49_Star_Wish_____deep_socket_wells>
+                    }
+
+                    over "Slot_004" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M50_Star_Wish_____dark_hinge_hardware>
+                    }
+                }
+
+                over "Src_ChargeHingeWell"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M49_Star_Wish_____deep_socket_wells>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M46_Star_Wish_____moulded_black_PA>
+                    }
+                }
+
+                over "X_ChargePortHingeBracket" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M46_Star_Wish_____moulded_black_PA>
+                }
+
+                over "X_ChargePortHingePin" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M50_Star_Wish_____dark_hinge_hardware>
+                }
+
+                over "Src_GB_AC_DC_Inlets"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M46_Star_Wish_____moulded_black_PA>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M47_Star_Wish_____charge_housing_rim>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M49_Star_Wish_____deep_socket_wells>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M50_Star_Wish_____dark_hinge_hardware>
+                    }
+
+                    over "Slot_004" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M51_Star_Wish_____contact_and_hinge_metal>
+                    }
+
+                    over "Slot_005" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M52_Star_Wish_____contact_brass>
+                    }
+                }
+
+                over "Src_ChargeWarningAndTetherPoints"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M46_Star_Wish_____moulded_black_PA>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M47_Star_Wish_____charge_housing_rim>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M53_Star_Wish_____electrical_caution_decal>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M54_Star_Wish_____caution_pictogram>
+                    }
+
+                    over "Slot_004" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M50_Star_Wish_____dark_hinge_hardware>
+                    }
+                }
+            }
+
+            over "Glass_Windshield" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M01_E22H_Glass>
+            }
+
+            over "RearPlate"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M43_E22H_paizhao>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+            }
+
+            over "FrontPlate" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M43_E22H_paizhao>
+            }
+
+            over "FrontWiper_L"
+            {
+                over "Src_WiperSpindle_L" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "FrontWiperArm_L"
+                {
+                    over "Src_WiperArmMesh_L" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "FrontWiperBlade_L"
+                    {
+                        over "Src_WiperBladeMesh_L" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                        }
+                    }
+                }
+            }
+
+            over "FrontWiper_R"
+            {
+                over "Src_WiperSpindle_R" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "FrontWiperArm_R"
+                {
+                    over "Src_WiperArmMesh_R" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "FrontWiperBlade_R"
+                    {
+                        over "Src_WiperBladeMesh_R" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                        }
+                    }
+                }
+            }
+
+            over "HeadLamp_L"
+            {
+                over "FrontDayLamp_L"
+                {
+                    over "LampEmitter" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M58_E22H_Character_white_Lamp_Off>
+                    }
+                }
+
+                over "FrontTurnLamp_L"
+                {
+                    over "LampEmitter" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M58_E22H_Character_white_Lamp_Off>
+                    }
+                }
+
+                over "LampEmitter" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M58_E22H_Character_white_Lamp_Off>
+                }
+
+                over "LampLens" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M08_E22H_Light_Glass>
+                }
+
+                over "LampHousing"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M23_E22H_stainless_steel>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                    }
+                }
+            }
+
+            over "HeadLamp_R"
+            {
+                over "FrontDayLamp_R"
+                {
+                    over "LampEmitter" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M58_E22H_Character_white_Lamp_Off>
+                    }
+                }
+
+                over "FrontTurnLamp_R"
+                {
+                    over "LampEmitter" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M58_E22H_Character_white_Lamp_Off>
+                    }
+                }
+
+                over "LampEmitter" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M58_E22H_Character_white_Lamp_Off>
+                }
+
+                over "LampLens" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M08_E22H_Light_Glass>
+                }
+
+                over "LampHousing"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M23_E22H_stainless_steel>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                    }
+                }
+            }
+
+            over "TailOuter_R"
+            {
+                over "X_RearTurnEmitter_R" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M57_E22H_Rearview_mirror_light_Lamp_Off>
+                }
+
+                over "LampEmitter" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M59_E22H_Red_light_Lamp_Off>
+                }
+
+                over "LampLens" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M08_E22H_Light_Glass>
+                }
+
+                over "LampHousing"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M21_Color__00ffffff>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M09_E22H_Rearview_mirror_light>
+                    }
+                }
+            }
+
+            over "TailOuter_L"
+            {
+                over "X_RearTurnEmitter_L" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M57_E22H_Rearview_mirror_light_Lamp_Off>
+                }
+
+                over "LampEmitter" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M59_E22H_Red_light_Lamp_Off>
+                }
+
+                over "LampLens" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M08_E22H_Light_Glass>
+                }
+
+                over "LampHousing"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M21_Color__00ffffff>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M09_E22H_Rearview_mirror_light>
+                    }
+                }
+            }
+
+            over "Src_Landing_gear_L" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+            }
+
+            over "Src_Landing_gear_R" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+            }
+
+            over "Src_Landing_gear_R001" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+            }
+
+            over "Src_Landing_gear_L001" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+            }
+
+            over "Src_EXT_CarPaint" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+            }
+
+            over "Src_Cowl_WiperMount"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M24_E22H_qianbeixiang_suliao>
+                }
+            }
+
+            over "Src_EXT"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M25_DI>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M26__7___Default>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_003" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_004" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M11_E22H_MatteChrome_Silver>
+                }
+
+                over "Slot_005" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M07_E22H_light_R>
+                }
+
+                over "Slot_006" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M27_Color__000000ff>
+                }
+
+                over "Slot_007" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M28_E22H_Carpet>
+                }
+
+                over "Slot_008" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M00_E22H_Window_Black>
+                }
+
+                over "Slot_009" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M05_E22H_LOGO>
+                }
+
+                over "Slot_010" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M23_E22H_stainless_steel>
+                }
+
+                over "Slot_011" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M24_E22H_qianbeixiang_suliao>
+                }
+
+                over "Slot_012" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+            }
+
+            over "Src_Roof"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M00_E22H_Window_Black>
+                }
+            }
+        }
+
+        over "Interior"
+        {
+            over "Headliner"
+            {
+                over "Src_Inner_top"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M29_E22H_Top_weave>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M30_E22H_Interior_Plastic_white_Top>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M11_E22H_MatteChrome_Silver>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                    }
+
+                    over "Slot_004" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                    }
+                }
+
+                over "SunVisor_R"
+                {
+                    over "Src_Src_SunVisor_R_Mesh" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M29_E22H_Top_weave>
+                    }
+
+                    over "Src_Src_VanityRecessCover" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M55_Added_warm_grey_visor_cover>
+                    }
+                }
+
+                over "SunVisor_L"
+                {
+                    over "Src_Src_SunVisor_L_Mesh" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M29_E22H_Top_weave>
+                    }
+
+                    over "Src_Src_VanityRecessCover" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M55_Added_warm_grey_visor_cover>
+                    }
+                }
+
+                over "X_SunVisorMount_L" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M30_E22H_Interior_Plastic_white_Top>
+
+                    over "Src_SunVisorHingePost_L" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M30_E22H_Interior_Plastic_white_Top>
+                    }
+                }
+
+                over "X_SunVisorMount_R" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M30_E22H_Interior_Plastic_white_Top>
+
+                    over "Src_SunVisorHingePost_R" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M30_E22H_Interior_Plastic_white_Top>
+                    }
+                }
+            }
+
+            over "InteriorMirror"
+            {
+                over "Src_Src_InteriorMirror_Mesh"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M18_E22H_Mirror>
+                    }
+                }
+            }
+
+            over "Dashboard"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M10_E22H_Interior_Plastic_Black>
+                }
+
+                over "Slot_003" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+
+                over "Slot_004" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_005" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_006" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M14_E22H_High_black_Interior>
+                }
+
+                over "Slot_007" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M31_E22H_Screen_Tex_2>
+                }
+
+                over "Slot_008" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M32_E22H_Screen_Tex_1>
+                }
+
+                over "Slot_009" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M33_E22H_Transparent_Tex>
+                }
+            }
+
+            over "SteeringColumn"
+            {
+                over "SteeringWheel"
+                {
+                    over "Src_Src_SteeringWheel_Mesh"
+                    {
+                        over "Slot_000" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M21_Color__00ffffff>
+                        }
+
+                        over "Slot_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                        }
+
+                        over "Slot_002" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M34_E22H_Luminous_symbol>
+                        }
+
+                        over "Slot_003" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M21_Color__00ffffff>
+                        }
+
+                        over "Slot_004" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                        }
+
+                        over "Slot_005" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M35_E22H_Interior_Black_leather>
+                        }
+
+                        over "Slot_006" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M10_E22H_Interior_Plastic_Black>
+                        }
+                    }
+                }
+
+                over "WiperStalk"
+                {
+                    over "Src_Src_WiperStalk_Mesh"
+                    {
+                        over "Slot_000" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                        }
+
+                        over "Slot_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M13_E22H_Character_white>
+                        }
+                    }
+                }
+
+                over "TurnSignalStalk"
+                {
+                    over "Src_Src_TurnSignalStalk_Mesh"
+                    {
+                        over "Slot_000" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                        }
+
+                        over "Slot_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M13_E22H_Character_white>
+                        }
+                    }
+                }
+            }
+
+            over "Carpet" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M28_E22H_Carpet>
+            }
+
+            over "PedalSet"
+            {
+                over "BrakePedal"
+                {
+                    over "Src_Src_BrakePedal_Mesh" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M14_E22H_High_black_Interior>
+                    }
+                }
+
+                over "AcceleratorPedal"
+                {
+                    over "Src_Src_AcceleratorPedal_Mesh" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M14_E22H_High_black_Interior>
+                    }
+                }
+            }
+
+            over "CenterConsole"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M13_E22H_Character_white>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_003" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M14_E22H_High_black_Interior>
+                }
+            }
+
+            over "SeatBench_R2"
+            {
+                over "BenchBack_R2"
+                {
+                    over "Src_Src_BenchBack_R2_Mesh"
+                    {
+                        over "Slot_000" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                        }
+
+                        over "Slot_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M36_E22H_Seat_hole_Black>
+                        }
+
+                        over "Slot_002" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                        }
+                    }
+                }
+
+                over "BenchCushion_R2"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M39_E22H_seat_belt_red>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M36_E22H_Seat_hole_Black>
+                    }
+                }
+            }
+
+            over "Seat_R1L"
+            {
+                over "SeatBack_R1L"
+                {
+                    over "Src_Src_SeatBack_R1L_Mesh"
+                    {
+                        over "Slot_000" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                        }
+
+                        over "Slot_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M36_E22H_Seat_hole_Black>
+                        }
+
+                        over "Slot_002" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                        }
+                    }
+                }
+
+                over "SeatCushion_R1L"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M36_E22H_Seat_hole_Black>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                    }
+
+                    over "Slot_004" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "Slot_005" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M37_E22H_Red>
+                    }
+                }
+            }
+
+            over "Seat_R1R"
+            {
+                over "SeatBack_R1R"
+                {
+                    over "Src_Src_SeatBack_R1R_Mesh"
+                    {
+                        over "Slot_000" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                        }
+
+                        over "Slot_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M36_E22H_Seat_hole_Black>
+                        }
+
+                        over "Slot_002" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                        }
+                    }
+                }
+
+                over "SeatCushion_R1R"
+                {
+                    over "Slot_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M16_E22H_Interior_leather_Black>
+                    }
+
+                    over "Slot_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M36_E22H_Seat_hole_Black>
+                    }
+
+                    over "Slot_002" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+                    }
+
+                    over "Slot_003" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                    }
+
+                    over "Slot_004" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom rel material:binding = </Materials/M37_E22H_Red>
+                    }
+                }
+            }
+
+            over "Src_Rear_component" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M04_E22H_Interior_Black_Plastic>
+            }
+
+            over "Src_kao" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M28_E22H_Carpet>
+            }
+
+            over "Src_Seatbelt_A"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M40__1>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M38_E22H_Seat_belt>
+                }
+
+                over "Slot_003" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+            }
+
+            over "Src_Seatbelt_B"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M02_E22H_Plastic_Black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M38_E22H_Seat_belt>
+                }
+            }
+        }
+
+        over "Underbody"
+        {
+            over "SuspensionDisplay" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+            }
+
+            over "Src_Qianzhijia" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M06_E22H_CarPaint_Green>
+            }
+
+            over "Src_hood_R004"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M24_E22H_qianbeixiang_suliao>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M45_Hood_strut_trim>
+                }
+            }
+
+            over "Src_hood_R2"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M24_E22H_qianbeixiang_suliao>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M45_Hood_strut_trim>
+                }
+            }
+        }
+    }
+
+    over "Wheel_visuals"
+    {
+        over "Wheel_FL"
+        {
+            over "Tire_FL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M41_E22H_Wheel>
+            }
+
+            over "Rim_FL"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M23_E22H_stainless_steel>
+                }
+            }
+        }
+
+        over "Wheel_FR"
+        {
+            over "Tire_FR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M41_E22H_Wheel>
+            }
+
+            over "Rim_FR"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M23_E22H_stainless_steel>
+                }
+            }
+        }
+
+        over "Wheel_RL"
+        {
+            over "Tire_RL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M41_E22H_Wheel>
+            }
+
+            over "Rim_RL"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M23_E22H_stainless_steel>
+                }
+            }
+        }
+
+        over "Wheel_RR"
+        {
+            over "Rim_RR"
+            {
+                over "Slot_000" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_001" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M03_E22H_Pitch_black>
+                }
+
+                over "Slot_002" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M23_E22H_stainless_steel>
+                }
+            }
+
+            over "Tire_RR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M41_E22H_Wheel>
+            }
+        }
+    }
+
+    over "Brake_visuals"
+    {
+        over "BrakeCarrier_FL"
+        {
+            over "HubRotor_FL"
+            {
+                over "BrakeDisc_FL" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M42_E22H_shachepian>
+                }
+            }
+
+            over "Caliper_FL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+            }
+        }
+
+        over "BrakeCarrier_FR"
+        {
+            over "HubRotor_FR"
+            {
+                over "BrakeDisc_FR" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M42_E22H_shachepian>
+                }
+            }
+
+            over "Caliper_FR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+            }
+        }
+
+        over "BrakeCarrier_RL"
+        {
+            over "HubRotor_RL"
+            {
+                over "BrakeDisc_RL" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M42_E22H_shachepian>
+                }
+            }
+
+            over "Caliper_RL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+            }
+        }
+
+        over "BrakeCarrier_RR"
+        {
+            over "HubRotor_RR"
+            {
+                over "BrakeDisc_RR" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </Materials/M42_E22H_shachepian>
+                }
+            }
+
+            over "Caliper_RR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </Materials/M15_E22H_Brushed_Silver>
+            }
+        }
+    }
+}
+

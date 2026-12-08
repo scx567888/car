@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "X_ChargePortHingePin"
+)
+
+def Mesh "X_ChargePortHingePin" (
+    prepend references = @../../Geometry/050_X_ChargePortHingePin.usda@
+)
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

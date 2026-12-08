@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_WiperArmMesh_R"
+)
+
+def Mesh "Src_WiperArmMesh_R" (
+    prepend references = @../../Geometry/142_Src_WiperArmMesh_R.usda@
+)
+{
+    quatf xformOp:orient = (-0.5, 0.5, 0.5, 0.5)
+    float3 xformOp:scale = (-0.001, 0.001, 0.001)
+    float3 xformOp:translate = (-0.088300005, -0.73240006, 0.13180001)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

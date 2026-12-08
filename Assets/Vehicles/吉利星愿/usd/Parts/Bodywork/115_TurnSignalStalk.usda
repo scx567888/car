@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "TurnSignalStalk"
+)
+
+def Xform "TurnSignalStalk"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.439, 1.002, 0.51)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Src_TurnSignalStalk_Mesh" (
+        prepend references = @./116_Src_Src_TurnSignalStalk_Mesh.usda@
+    )
+    {
+    }
+}
+

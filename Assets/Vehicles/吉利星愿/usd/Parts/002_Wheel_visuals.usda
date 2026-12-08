@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    defaultPrim = "Wheel_visuals"
+)
+
+def Xform "Wheel_visuals" (
+    displayName = "Wheel visuals"
+)
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Wheel_FL" (
+        prepend references = @./Wheel_visuals/003_Wheel_FL.usda@
+    )
+    {
+    }
+
+    over "Wheel_FR" (
+        prepend references = @./Wheel_visuals/006_Wheel_FR.usda@
+    )
+    {
+    }
+
+    over "Wheel_RL" (
+        prepend references = @./Wheel_visuals/009_Wheel_RL.usda@
+    )
+    {
+    }
+
+    over "Wheel_RR" (
+        prepend references = @./Wheel_visuals/012_Wheel_RR.usda@
+    )
+    {
+    }
+}
+

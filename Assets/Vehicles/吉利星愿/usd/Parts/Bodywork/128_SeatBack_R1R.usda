@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "SeatBack_R1R"
+)
+
+def Xform "SeatBack_R1R"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.35, 0.58, -0.237)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Src_SeatBack_R1R_Mesh" (
+        prepend references = @./209_Src_Src_SeatBack_R1R_Mesh.usda@
+    )
+    {
+    }
+}
+

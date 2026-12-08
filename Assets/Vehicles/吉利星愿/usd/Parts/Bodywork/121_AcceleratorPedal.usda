@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "AcceleratorPedal"
+)
+
+def Xform "AcceleratorPedal"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.2, 0.627, 1.075)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Src_AcceleratorPedal_Mesh" (
+        prepend references = @./122_Src_Src_AcceleratorPedal_Mesh.usda@
+    )
+    {
+    }
+}
+

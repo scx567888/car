@@ -1,0 +1,67 @@
+#usda 1.0
+(
+    defaultPrim = "Bodywork"
+)
+
+def Xform "Bodywork"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Hatch" (
+        prepend references = @./Bodywork/015_Hatch.usda@
+    )
+    {
+    }
+
+    over "Door_FR" (
+        prepend references = @./Bodywork/022_Door_FR.usda@
+    )
+    {
+    }
+
+    over "Door_FL" (
+        prepend references = @./Bodywork/027_Door_FL.usda@
+    )
+    {
+    }
+
+    over "Door_RL" (
+        prepend references = @./Bodywork/032_Door_RL.usda@
+    )
+    {
+    }
+
+    over "Door_RR" (
+        prepend references = @./Bodywork/037_Door_RR.usda@
+    )
+    {
+    }
+
+    over "Hood" (
+        prepend references = @./Bodywork/074_Hood.usda@
+    )
+    {
+    }
+
+    over "BodyShell" (
+        prepend references = @./Bodywork/083_BodyShell.usda@
+    )
+    {
+    }
+
+    over "Interior" (
+        prepend references = @./Bodywork/084_Interior.usda@
+    )
+    {
+    }
+
+    over "Underbody" (
+        prepend references = @./Bodywork/085_Underbody.usda@
+    )
+    {
+    }
+}
+

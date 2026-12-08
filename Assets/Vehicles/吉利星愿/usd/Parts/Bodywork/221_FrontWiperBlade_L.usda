@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "FrontWiperBlade_L"
+)
+
+def Xform "FrontWiperBlade_L"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.39080003, 0.0421, -0.034900002)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_WiperBladeMesh_L" (
+        prepend references = @./222_Src_WiperBladeMesh_L.usda@
+    )
+    {
+    }
+}
+

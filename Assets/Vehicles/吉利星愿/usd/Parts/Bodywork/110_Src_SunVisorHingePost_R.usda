@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_SunVisorHingePost_R"
+)
+
+def Mesh "Src_SunVisorHingePost_R" (
+    prepend references = @../../Geometry/063_Src_SunVisorHingePost_R.usda@
+)
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

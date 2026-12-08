@@ -1,0 +1,43 @@
+#usda 1.0
+(
+    defaultPrim = "ChargePortDoor"
+)
+
+def Xform "ChargePortDoor"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.852, 0.921, -1.267)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Src_ChargePortDoor_Mesh" (
+        prepend references = @./087_Src_Src_ChargePortDoor_Mesh.usda@
+    )
+    {
+    }
+
+    over "Src_ChargeLidLiner" (
+        prepend references = @./089_Src_ChargeLidLiner.usda@
+    )
+    {
+    }
+
+    over "Src_ChargeLidReleaseAndLabel" (
+        prepend references = @./090_Src_ChargeLidReleaseAndLabel.usda@
+    )
+    {
+    }
+
+    over "X_ChargePortHingeArm" (
+        prepend references = @./095_X_ChargePortHingeArm.usda@
+    )
+    {
+    }
+
+    over "X_ChargePortLidMount" (
+        prepend references = @./096_X_ChargePortLidMount.usda@
+    )
+    {
+    }
+}
+

@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_GB_AC_DC_Inlets"
+)
+
+def Mesh "Src_GB_AC_DC_Inlets" (
+    prepend references = @../../Geometry/053_Src_GB_AC_DC_Inlets.usda@
+)
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.009, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

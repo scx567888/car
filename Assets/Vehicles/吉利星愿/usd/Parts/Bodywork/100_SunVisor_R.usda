@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "SunVisor_R"
+)
+
+def Xform "SunVisor_R"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.4613037, 1.4157743, 0.25027585)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Src_SunVisor_R_Mesh" (
+        prepend references = @./101_Src_Src_SunVisor_R_Mesh.usda@
+    )
+    {
+    }
+
+    over "Src_Src_VanityRecessCover" (
+        prepend references = @./102_Src_Src_VanityRecessCover.usda@
+    )
+    {
+    }
+}
+

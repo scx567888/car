@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_Src_VanityRecessCover"
+)
+
+def Mesh "Src_Src_VanityRecessCover" (
+    prepend references = @../../Geometry/057_Src_Src_VanityRecessCover.usda@
+)
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.023596292, 0.015225595, 0.013724141)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

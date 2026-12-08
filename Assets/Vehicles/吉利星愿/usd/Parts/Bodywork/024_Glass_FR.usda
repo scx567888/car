@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "Glass_FR"
+)
+
+def Xform "Glass_FR"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.1428585, 0.33093357, -0.6450446)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Src_Src_Glass_FR_Mesh" (
+        prepend references = @./138_Src_Src_Glass_FR_Mesh.usda@
+    )
+    {
+    }
+}
+

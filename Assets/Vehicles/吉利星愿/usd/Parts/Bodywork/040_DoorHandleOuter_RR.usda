@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "DoorHandleOuter_RR"
+)
+
+def Mesh "DoorHandleOuter_RR" (
+    prepend references = @../../Geometry/012_DoorHandleOuter_RR.usda@
+)
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.026897242, 0.055196177, -0.79984254)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "X_DoorHandleLinkage_RR" (
+        prepend references = @./218_X_DoorHandleLinkage_RR.usda@
+    )
+    {
+    }
+}
+

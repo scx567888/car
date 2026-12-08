@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_Src_InteriorMirror_Mesh"
+)
+
+def Mesh "Src_Src_InteriorMirror_Mesh" (
+    prepend references = @../../Geometry/060_Src_Src_InteriorMirror_Mesh.usda@
+)
+{
+    quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
+    float3 xformOp:scale = (0.001, 0.001, 0.001)
+    float3 xformOp:translate = (0.000006943941, -1.095043, 0.9355982)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

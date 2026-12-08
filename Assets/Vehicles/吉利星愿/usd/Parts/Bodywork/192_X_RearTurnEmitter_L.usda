@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "X_RearTurnEmitter_L"
+)
+
+def Mesh "X_RearTurnEmitter_L" (
+    prepend references = @../../Geometry/122_X_RearTurnEmitter_L.usda@
+)
+{
+    quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
+    float3 xformOp:scale = (0.001, 0.001, 0.001)
+    float3 xformOp:translate = (0.000006943941, 0.27495715, 1.3115981)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

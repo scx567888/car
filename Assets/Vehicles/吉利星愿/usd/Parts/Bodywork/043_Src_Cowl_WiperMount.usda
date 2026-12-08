@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "Src_Cowl_WiperMount"
+)
+
+def Mesh "Src_Cowl_WiperMount" (
+    prepend references = @../../Geometry/041_Src_Cowl_WiperMount.usda@
+)
+{
+    quatf xformOp:orient = (-0.5, 0.5, 0.5, 0.5)
+    float3 xformOp:scale = (-0.001, 0.001, 0.001)
+    float3 xformOp:translate = (0.000006943941, 0.27495715, 1.3115982)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+}
+

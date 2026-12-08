@@ -1,0 +1,55 @@
+#usda 1.0
+(
+    defaultPrim = "HeadLamp_L"
+)
+
+def Xform "HeadLamp_L"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "FrontDayLamp_L" (
+        prepend references = @./167_FrontDayLamp_L.usda@
+    )
+    {
+    }
+
+    over "FrontTurnLamp_L" (
+        prepend references = @./169_FrontTurnLamp_L.usda@
+    )
+    {
+    }
+
+    over "LampEmitter" (
+        prepend references = @./171_LampEmitter.usda@
+    )
+    {
+    }
+
+    over "Mount_LowBeam_L" (
+        prepend references = @./172_Mount_LowBeam_L.usda@
+    )
+    {
+    }
+
+    over "Mount_HighBeam_L" (
+        prepend references = @./173_Mount_HighBeam_L.usda@
+    )
+    {
+    }
+
+    over "LampLens" (
+        prepend references = @./174_LampLens.usda@
+    )
+    {
+    }
+
+    over "LampHousing" (
+        prepend references = @./175_LampHousing.usda@
+    )
+    {
+    }
+}
+
