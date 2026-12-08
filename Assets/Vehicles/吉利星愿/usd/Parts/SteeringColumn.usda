@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "SteeringColumn"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "SteeringColumn"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "SteeringWheel" (
+        prepend references = @./SteeringWheel.usda@
+    )
+    {
+    }
+
+    over "WiperStalk" (
+        prepend references = @./WiperStalk.usda@
+    )
+    {
+    }
+
+    over "TurnSignalStalk" (
+        prepend references = @./TurnSignalStalk.usda@
+    )
+    {
+    }
+}
+

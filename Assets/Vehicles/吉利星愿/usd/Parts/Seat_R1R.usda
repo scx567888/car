@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Seat_R1R"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Seat_R1R"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "SeatBack_R1R" (
+        prepend references = @./SeatBack_R1R.usda@
+    )
+    {
+    }
+
+    over "SeatCushion_R1R" (
+        prepend references = @./SeatCushion_R1R.usda@
+    )
+    {
+    }
+}
+

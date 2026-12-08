@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "InteriorPlastic_Black_A" (
+        customData = {
+            string gltfMaterialName = "E22H_Interior_Black Plastic"
+        }
+        displayName = "InteriorPlastic_Black_A"
+    )
+    {
+        token outputs:surface.connect = </Materials/InteriorPlastic_Black_A/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "InteriorPlastic_Black_A"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.12477182, 0.12477182, 0.12477182)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            normal3f inputs:normal.connect = </Materials/InteriorPlastic_Black_A/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.7751
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "PlasticB_N.basis"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/InteriorPlastic_Normal.png@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/InteriorPlastic_Black_A/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

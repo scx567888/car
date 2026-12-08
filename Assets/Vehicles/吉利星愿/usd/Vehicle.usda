@@ -1,11 +1,9 @@
 #usda 1.0
 (
     defaultPrim = "Vehicle"
+    framesPerSecond = 30
     metersPerUnit = 1
-    subLayers = [
-        @./MaterialBindings.usda@,
-        @./Looks.usda@
-    ]
+    timeCodesPerSecond = 1
     upAxis = "Y"
 )
 
@@ -16,22 +14,195 @@ def Xform "Vehicle"
     float3 xformOp:translate = (0, 0, 0)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-    over "Bodywork" (
-        prepend references = @./Parts/001_Bodywork.usda@
-    )
+    def Xform "Bodywork"
     {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Hatch" (
+            prepend references = @./Parts/Hatch.usda@
+        )
+        {
+        }
+
+        over "Door_FR" (
+            prepend references = @./Parts/Door_FR.usda@
+        )
+        {
+        }
+
+        over "Door_FL" (
+            prepend references = @./Parts/Door_FL.usda@
+        )
+        {
+        }
+
+        over "Door_RL" (
+            prepend references = @./Parts/Door_RL.usda@
+        )
+        {
+        }
+
+        over "Door_RR" (
+            prepend references = @./Parts/Door_RR.usda@
+        )
+        {
+        }
+
+        over "Hood" (
+            prepend references = @./Parts/Hood.usda@
+        )
+        {
+        }
+
+        over "BodyShell" (
+            prepend references = @./Parts/BodyShell.usda@
+        )
+        {
+        }
+
+        over "Interior" (
+            prepend references = @./Parts/Interior.usda@
+        )
+        {
+        }
+
+        over "Underbody" (
+            prepend references = @./Parts/Underbody.usda@
+        )
+        {
+        }
     }
 
-    over "Wheel_visuals" (
-        prepend references = @./Parts/002_Wheel_visuals.usda@
-    )
+    def Xform "WheelVisuals"
     {
+        custom string vehicle:legacyName = "Wheel visuals"
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Wheel_FL" (
+            prepend references = @./Parts/Wheel_FL.usda@
+        )
+        {
+        }
+
+        over "Wheel_FR" (
+            prepend references = @./Parts/Wheel_FR.usda@
+        )
+        {
+        }
+
+        over "Wheel_RL" (
+            prepend references = @./Parts/Wheel_RL.usda@
+        )
+        {
+        }
+
+        over "Wheel_RR" (
+            prepend references = @./Parts/Wheel_RR.usda@
+        )
+        {
+        }
     }
 
-    over "Brake_visuals" (
-        prepend references = @./Parts/063_Brake_visuals.usda@
-    )
+    def Xform "BrakeVisuals"
     {
+        custom string vehicle:legacyName = "Brake visuals"
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "BrakeCarrier_FL" (
+            prepend references = @./Parts/BrakeCarrier_FL.usda@
+        )
+        {
+        }
+
+        over "BrakeCarrier_FR" (
+            prepend references = @./Parts/BrakeCarrier_FR.usda@
+        )
+        {
+        }
+
+        over "BrakeCarrier_RL" (
+            prepend references = @./Parts/BrakeCarrier_RL.usda@
+        )
+        {
+        }
+
+        over "BrakeCarrier_RR" (
+            prepend references = @./Parts/BrakeCarrier_RR.usda@
+        )
+        {
+        }
+    }
+
+    def Scope "Animations"
+    {
+        over "Glass_FLLower" (
+            prepend references = @./Animations/Glass_FLLower.usda@</Glass_FLLower>
+        )
+        {
+        }
+
+        over "Glass_FRLower" (
+            prepend references = @./Animations/Glass_FRLower.usda@</Glass_FRLower>
+        )
+        {
+        }
+
+        over "Glass_RLLower" (
+            prepend references = @./Animations/Glass_RLLower.usda@</Glass_RLLower>
+        )
+        {
+        }
+
+        over "Glass_RRLower" (
+            prepend references = @./Animations/Glass_RRLower.usda@</Glass_RRLower>
+        )
+        {
+        }
+
+        over "HoodOpen" (
+            prepend references = @./Animations/HoodOpen.usda@</HoodOpen>
+        )
+        {
+        }
+
+        over "HoodClose" (
+            prepend references = @./Animations/HoodClose.usda@</HoodClose>
+        )
+        {
+        }
+
+        over "HatchOpen" (
+            prepend references = @./Animations/HatchOpen.usda@</HatchOpen>
+        )
+        {
+        }
+
+        over "HatchClose" (
+            prepend references = @./Animations/HatchClose.usda@</HatchClose>
+        )
+        {
+        }
+
+        over "FrontWiper_LWipe" (
+            prepend references = @./Animations/FrontWiper_LWipe.usda@</FrontWiper_LWipe>
+        )
+        {
+        }
+
+        over "FrontWiper_RWipe" (
+            prepend references = @./Animations/FrontWiper_RWipe.usda@</FrontWiper_RWipe>
+        )
+        {
+        }
     }
 }
 

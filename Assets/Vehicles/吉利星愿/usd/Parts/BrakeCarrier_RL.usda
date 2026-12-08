@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "BrakeCarrier_RL"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "BrakeCarrier_RL"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.7762608, 0.32508454, -1.3100199)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "HubRotor_RL" (
+        prepend references = @./HubRotor_RL.usda@
+    )
+    {
+    }
+
+    over "Caliper_RL" (
+        prepend references = @./Caliper_RL.usda@
+    )
+    {
+    }
+}
+

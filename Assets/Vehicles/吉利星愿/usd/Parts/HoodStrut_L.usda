@@ -1,0 +1,52 @@
+#usda 1.0
+(
+    defaultPrim = "HoodStrut_L"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Mesh "HoodStrut_L" (
+    customData = {
+        dictionary gltfExtras = {
+            string sourceName = "E22H_hood_R004"
+        }
+    }
+    prepend references = @./HoodStrut_SharedMesh.usda@
+)
+{
+    custom string vehicle:legacyName = "Src_hood_R004"
+    quatf xformOp:orient = (-0.48978087, 0.35423538, 0.60620576, 0.5168622)
+    float3 xformOp:scale = (-0.009999994, 0.009999981, 0.010000021)
+    float3 xformOp:translate = (0.6603106, 0.9536118, 1.2701772)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Scope "Materials"
+    {
+        over "FrontCompartmentPlastic" (
+            prepend references = @../Materials/FrontCompartmentPlastic.usda@</Materials/FrontCompartmentPlastic>
+        )
+        {
+        }
+
+        over "HoodStrut_Trim" (
+            prepend references = @../Materials/HoodStrut_Trim.usda@</Materials/HoodStrut_Trim>
+        )
+        {
+        }
+    }
+
+    over "Slot_000" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        custom rel material:binding = </HoodStrut_L/Materials/FrontCompartmentPlastic>
+    }
+
+    over "Slot_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        custom rel material:binding = </HoodStrut_L/Materials/HoodStrut_Trim>
+    }
+}
+

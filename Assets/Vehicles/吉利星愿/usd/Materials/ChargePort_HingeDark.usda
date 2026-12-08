@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "ChargePort_HingeDark" (
+        customData = {
+            string gltfMaterialName = "Star Wish • dark hinge hardware"
+        }
+        displayName = "ChargePort_HingeDark"
+    )
+    {
+        token outputs:surface.connect = </Materials/ChargePort_HingeDark/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "ChargePort_HingeDark"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.046, 0.051, 0.057)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.18
+            float inputs:opacity = 1
+            float inputs:roughness = 0.67
+            token outputs:surface
+        }
+    }
+}
+

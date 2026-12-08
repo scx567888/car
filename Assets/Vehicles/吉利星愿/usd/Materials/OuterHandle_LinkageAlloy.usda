@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "OuterHandle_LinkageAlloy" (
+        customData = {
+            string gltfMaterialName = "Star Wish • handle linkage alloy"
+        }
+        displayName = "OuterHandle_LinkageAlloy"
+    )
+    {
+        token outputs:surface.connect = </Materials/OuterHandle_LinkageAlloy/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "OuterHandle_LinkageAlloy"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.35, 0.39, 0.37)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.37
+            float inputs:opacity = 1
+            float inputs:roughness = 0.48
+            token outputs:surface
+        }
+    }
+}
+

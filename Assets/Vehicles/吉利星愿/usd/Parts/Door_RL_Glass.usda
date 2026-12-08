@@ -1,0 +1,43 @@
+#usda 1.0
+(
+    defaultPrim = "Door_RL_Glass"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Door_RL_Glass"
+{
+    custom string vehicle:legacyName = "Glass_RL"
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.14482993, 0.26584846, -0.46569175)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Mesh "Mesh" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+        customData = {
+            dictionary gltfExtras = {
+                string sourceName = "Src_Glass_RL_Mesh"
+            }
+        }
+        prepend references = @./RearDoorGlass_SharedMesh.usda@
+    )
+    {
+        custom rel material:binding = </Door_RL_Glass/Materials/WindowGlass>
+        custom string vehicle:legacyName = "Src_Src_Glass_RL_Mesh"
+        quatf xformOp:orient = (-0.5, 0.5, -0.5, -0.5)
+        float3 xformOp:scale = (0.001, 0.001, 0.001)
+        float3 xformOp:translate = (-0.6931231, -0.9392785, 2.0221817)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Scope "Materials"
+    {
+        over "WindowGlass" (
+            prepend references = @../Materials/WindowGlass.usda@</Materials/WindowGlass>
+        )
+        {
+        }
+    }
+}
+

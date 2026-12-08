@@ -1,0 +1,129 @@
+#usda 1.0
+(
+    defaultPrim = "BodyShell"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "BodyShell"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "ChargePortDoor" (
+        prepend references = @./ChargePortDoor.usda@
+    )
+    {
+    }
+
+    over "ChargePort" (
+        prepend references = @./ChargePort.usda@
+    )
+    {
+    }
+
+    over "Glass_Windshield" (
+        prepend references = @./Glass_Windshield.usda@
+    )
+    {
+    }
+
+    over "RearPlate" (
+        prepend references = @./RearPlate.usda@
+    )
+    {
+    }
+
+    over "FrontPlate" (
+        prepend references = @./FrontPlate.usda@
+    )
+    {
+    }
+
+    over "FrontWiper_L" (
+        prepend references = @./FrontWiper_L.usda@
+    )
+    {
+    }
+
+    over "FrontWiper_R" (
+        prepend references = @./FrontWiper_R.usda@
+    )
+    {
+    }
+
+    over "HeadLamp_L" (
+        prepend references = @./HeadLamp_L.usda@
+    )
+    {
+    }
+
+    over "HeadLamp_R" (
+        prepend references = @./HeadLamp_R.usda@
+    )
+    {
+    }
+
+    over "TailOuter_R" (
+        prepend references = @./TailOuter_R.usda@
+    )
+    {
+    }
+
+    over "TailOuter_L" (
+        prepend references = @./TailOuter_L.usda@
+    )
+    {
+    }
+
+    over "HatchStrut_L_01" (
+        prepend references = @./HatchStrut_L_01.usda@
+    )
+    {
+    }
+
+    over "HatchStrut_R_01" (
+        prepend references = @./HatchStrut_R_01.usda@
+    )
+    {
+    }
+
+    over "HatchStrut_R_02" (
+        prepend references = @./HatchStrut_R_02.usda@
+    )
+    {
+    }
+
+    over "HatchStrut_L_02" (
+        prepend references = @./HatchStrut_L_02.usda@
+    )
+    {
+    }
+
+    over "BodyShell_PaintSurfaces" (
+        prepend references = @./BodyShell_PaintSurfaces.usda@
+    )
+    {
+    }
+
+    over "Cowl_WiperMount" (
+        prepend references = @./Cowl_WiperMount.usda@
+    )
+    {
+    }
+
+    over "BodyShell_ExteriorDetail" (
+        prepend references = @./BodyShell_ExteriorDetail.usda@
+    )
+    {
+    }
+
+    over "Roof" (
+        prepend references = @./Roof.usda@
+    )
+    {
+    }
+}
+

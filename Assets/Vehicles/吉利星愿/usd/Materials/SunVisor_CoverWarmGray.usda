@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "SunVisor_CoverWarmGray" (
+        customData = {
+            string gltfMaterialName = "Added warm grey visor cover"
+        }
+        displayName = "SunVisor_CoverWarmGray"
+    )
+    {
+        token outputs:surface.connect = </Materials/SunVisor_CoverWarmGray/PreviewSurface.outputs:surface>
+        custom bool vehicle:doubleSided = 1
+        custom string vehicle:materialId = "SunVisor_CoverWarmGray"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.52, 0.5, 0.46)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 1
+            float inputs:opacity = 1
+            float inputs:roughness = 0.88
+            token outputs:surface
+        }
+    }
+}
+

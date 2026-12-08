@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Hood"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Hood"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.000006976451, 1.0188634, 1.028007)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Hood_Skin" (
+        prepend references = @./Hood_Skin.usda@
+    )
+    {
+    }
+
+    over "HoodLatch" (
+        prepend references = @./HoodLatch.usda@
+    )
+    {
+    }
+}
+

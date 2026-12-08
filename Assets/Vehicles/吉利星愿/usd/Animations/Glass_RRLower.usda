@@ -1,0 +1,41 @@
+#usda 1.0
+(
+    defaultPrim = "Glass_RRLower"
+    metersPerUnit = 1
+    timeCodesPerSecond = 1
+    upAxis = "Y"
+)
+
+def Scope "Glass_RRLower"
+{
+    def Scope "Door_RR_Glass_translate_00"
+    {
+        custom token property = "xformOp:translate"
+        custom string target = "Bodywork/Door_RR/Door_RR_Glass"
+        custom float3 values
+        float3 values.timeSamples = {
+            0: (0.14686286, 0.2722175, -0.4656718),
+            0.23000000417232513: (0.109862864, 0.1522175, -0.4546718),
+            0.46000000834465027: (0.08186287, 0.050217513, -0.4476718),
+            0.6899999976158142: (0.059862863, -0.04278249, -0.4226718),
+            0.9200000166893005: (0.036862865, -0.119782485, -0.41167182),
+            1.149999976158142: (0.027862864, -0.1797825, -0.4036718),
+        }
+    }
+
+    def Scope "Door_RR_Glass_orient_01"
+    {
+        custom token property = "xformOp:orient"
+        custom string target = "Bodywork/Door_RR/Door_RR_Glass"
+        custom quatf values
+        quatf values.timeSamples = {
+            0: (1, 0, 0, 0),
+            0.23000000417232513: (0.9998477, 0, 0, 0.017452406),
+            0.46000000834465027: (0.99904823, 0, 0, 0.043619387),
+            0.6899999976158142: (0.9969173, 0, 0, 0.0784591),
+            0.9200000166893005: (0.9935719, 0, 0, 0.11320321),
+            1.149999976158142: (0.9914449, 0, 0, 0.13052619),
+        }
+    }
+}
+

@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    defaultPrim = "TailInner_R"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "TailInner_R"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "RearFogEmitter_R" (
+        prepend references = @./RearFogEmitter_R.usda@
+    )
+    {
+    }
+
+    over "TailInner_R_Emitter" (
+        prepend references = @./TailInner_R_Emitter.usda@
+    )
+    {
+    }
+
+    over "TailInner_R_Lens" (
+        prepend references = @./TailInner_R_Lens.usda@
+    )
+    {
+    }
+
+    over "TailInner_R_Housing" (
+        prepend references = @./TailInner_R_Housing.usda@
+    )
+    {
+    }
+}
+

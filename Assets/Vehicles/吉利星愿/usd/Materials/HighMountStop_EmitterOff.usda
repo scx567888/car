@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "HighMountStop_EmitterOff" (
+        customData = {
+            string gltfMaterialName = "Star Wish • rear window stop module Lamp Off"
+        }
+        displayName = "HighMountStop_EmitterOff"
+    )
+    {
+        token outputs:surface.connect = </Materials/HighMountStop_EmitterOff/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "HighMountStop_EmitterOff"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.4125426, 0, 0)
+            color3f inputs:emissiveColor = (0.0002, 0.0002, 0.0002)
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:roughness = 0.4333
+            token outputs:surface
+        }
+    }
+}
+

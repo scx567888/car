@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Chrome_MatteSilver" (
+        customData = {
+            string gltfMaterialName = "E22H_MatteChrome_Silver"
+        }
+        displayName = "Chrome_MatteSilver"
+    )
+    {
+        token outputs:surface.connect = </Materials/Chrome_MatteSilver/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Chrome_MatteSilver"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.67244315, 0.67244315, 0.67244315)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.3
+            float inputs:opacity = 1
+            float inputs:roughness = 0.45
+            token outputs:surface
+        }
+    }
+}
+

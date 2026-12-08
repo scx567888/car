@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    defaultPrim = "Door_RL"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Door_RL"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.83796, 0.94838697, -0.24489196)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Door_RL_Glass" (
+        prepend references = @./Door_RL_Glass.usda@
+    )
+    {
+    }
+
+    over "Door_RL_OuterHandleAssembly" (
+        prepend references = @./Door_RL_OuterHandleAssembly.usda@
+    )
+    {
+    }
+
+    over "Door_RL_InnerBody" (
+        prepend references = @./Door_RL_InnerBody.usda@
+    )
+    {
+    }
+
+    over "Door_RL_Skin" (
+        prepend references = @./Door_RL_Skin.usda@
+    )
+    {
+    }
+
+    over "Door_RL_InnerHandle" (
+        prepend references = @./Door_RL_InnerHandle.usda@
+    )
+    {
+    }
+}
+

@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Metal_BrushedSilver" (
+        customData = {
+            string gltfMaterialName = "E22H_Brushed Silver"
+        }
+        displayName = "Metal_BrushedSilver"
+    )
+    {
+        token outputs:surface.connect = </Materials/Metal_BrushedSilver/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Metal_BrushedSilver"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.33245152, 0.34191442, 0.3662526)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 1
+            float inputs:opacity = 1
+            float inputs:roughness = 0.6493
+            token outputs:surface
+        }
+    }
+}
+

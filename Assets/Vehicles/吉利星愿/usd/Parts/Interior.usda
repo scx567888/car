@@ -1,0 +1,99 @@
+#usda 1.0
+(
+    defaultPrim = "Interior"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Interior"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Headliner" (
+        prepend references = @./Headliner.usda@
+    )
+    {
+    }
+
+    over "InteriorMirror" (
+        prepend references = @./InteriorMirror.usda@
+    )
+    {
+    }
+
+    over "Dashboard" (
+        prepend references = @./Dashboard.usda@
+    )
+    {
+    }
+
+    over "SteeringColumn" (
+        prepend references = @./SteeringColumn.usda@
+    )
+    {
+    }
+
+    over "Carpet" (
+        prepend references = @./Carpet.usda@
+    )
+    {
+    }
+
+    over "PedalSet" (
+        prepend references = @./PedalSet.usda@
+    )
+    {
+    }
+
+    over "CenterConsole" (
+        prepend references = @./CenterConsole.usda@
+    )
+    {
+    }
+
+    over "SeatBench_R2" (
+        prepend references = @./SeatBench_R2.usda@
+    )
+    {
+    }
+
+    over "Seat_R1L" (
+        prepend references = @./Seat_R1L.usda@
+    )
+    {
+    }
+
+    over "Seat_R1R" (
+        prepend references = @./Seat_R1R.usda@
+    )
+    {
+    }
+
+    over "RearInterior_Trim" (
+        prepend references = @./RearInterior_Trim.usda@
+    )
+    {
+    }
+
+    over "Interior_FabricPanel" (
+        prepend references = @./Interior_FabricPanel.usda@
+    )
+    {
+    }
+
+    over "SeatBelt_A" (
+        prepend references = @./SeatBelt_A.usda@
+    )
+    {
+    }
+
+    over "SeatBelt_B" (
+        prepend references = @./SeatBelt_B.usda@
+    )
+    {
+    }
+}
+

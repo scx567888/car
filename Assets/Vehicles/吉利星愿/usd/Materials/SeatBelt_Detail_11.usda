@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "SeatBelt_Detail_11" (
+        customData = {
+            string gltfMaterialName = "11"
+        }
+        displayName = "SeatBelt_Detail_11"
+    )
+    {
+        token outputs:surface.connect = </Materials/SeatBelt_Detail_11/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "SeatBelt_Detail_11"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.4598964, 0.4598964, 0.4598964)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 1
+            float inputs:opacity = 1
+            float inputs:roughness = 0.9090909
+            token outputs:surface
+        }
+    }
+}
+

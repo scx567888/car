@@ -1,0 +1,73 @@
+#usda 1.0
+(
+    defaultPrim = "HeadLamp_L"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "HeadLamp_L"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "FrontDayLamp_L" (
+        prepend references = @./FrontDayLamp_L.usda@
+    )
+    {
+    }
+
+    over "FrontTurnLamp_L" (
+        prepend references = @./FrontTurnLamp_L.usda@
+    )
+    {
+    }
+
+    over "HeadLamp_L_Emitter" (
+        prepend references = @./HeadLamp_L_Emitter.usda@
+    )
+    {
+    }
+
+    def Xform "Mount_LowBeam_L" (
+        customData = {
+            dictionary gltfExtras = {
+                string role = "beamProjection"
+            }
+        }
+    )
+    {
+        quatf xformOp:orient = (0.99691737, 0.07845909, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0.6941356, 0.83806443, 1.7524819)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Xform "Mount_HighBeam_L" (
+        customData = {
+            dictionary gltfExtras = {
+                string role = "beamProjection"
+            }
+        }
+    )
+    {
+        quatf xformOp:orient = (0.99991435, 0.013089595, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0.6941356, 0.83806443, 1.7524819)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    over "HeadLamp_L_Lens" (
+        prepend references = @./HeadLamp_L_Lens.usda@
+    )
+    {
+    }
+
+    over "HeadLamp_L_Housing" (
+        prepend references = @./HeadLamp_L_Housing.usda@
+    )
+    {
+    }
+}
+

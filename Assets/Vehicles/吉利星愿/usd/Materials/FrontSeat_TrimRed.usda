@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "FrontSeat_TrimRed" (
+        customData = {
+            string gltfMaterialName = "E22H_Red"
+        }
+        displayName = "FrontSeat_TrimRed"
+    )
+    {
+        token outputs:surface.connect = </Materials/FrontSeat_TrimRed/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "FrontSeat_TrimRed"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.34079418, 0.0011076238, 0.0011076238)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 1
+            float inputs:opacity = 1
+            float inputs:roughness = 0.9090909
+            token outputs:surface
+        }
+    }
+}
+

@@ -1,0 +1,34 @@
+#usda 1.0
+(
+    defaultPrim = "HatchStrut_L_01"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Mesh "HatchStrut_L_01" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        dictionary gltfExtras = {
+            string sourceName = "E22H_Landing gear L"
+        }
+    }
+    prepend references = @./HatchStrut_L_SharedMesh.usda@
+)
+{
+    custom rel material:binding = </HatchStrut_L_01/Materials/Plastic_Black>
+    custom string vehicle:legacyName = "Src_Landing_gear_L"
+    quatf xformOp:orient = (-0.49999994, 0.50000006, -0.5, -0.49999997)
+    float3 xformOp:scale = (0.0009999996, 0.0009999996, 0.0009999996)
+    float3 xformOp:translate = (0.000009402107, 0.27495223, 1.3115985)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Scope "Materials"
+    {
+        over "Plastic_Black" (
+            prepend references = @../Materials/Plastic_Black.usda@</Materials/Plastic_Black>
+        )
+        {
+        }
+    }
+}
+
