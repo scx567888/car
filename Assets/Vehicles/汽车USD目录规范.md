@@ -13,7 +13,6 @@ usd/
   Materials/
   Textures/
   Animations/
-  Unused/
 ```
 
 | 路径 | 放什么 |
