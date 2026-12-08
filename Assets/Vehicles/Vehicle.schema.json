@@ -1,0 +1,4534 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "车辆模型与参数协议 v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "xyz": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^Vehicle(?:/(?:[A-Za-z][A-Za-z0-9_]*|Wheel visuals|Brake visuals))*$"
+    },
+    "partId": {
+      "anyOf": [
+        {
+          "enum": [
+            "Vehicle",
+            "Bodywork",
+            "BodyShell",
+            "WheelVisuals",
+            "Wheel_FL",
+            "Wheel_FR",
+            "Wheel_RL",
+            "Wheel_RR",
+            "BrakeVisuals",
+            "SourceShared",
+            "Anchors",
+            "Interior",
+            "Underbody",
+            "Frame",
+            "Roof",
+            "FrontBumper",
+            "RearBumper",
+            "FrontBumperBeam",
+            "RearBumperBeam",
+            "FrontCrashAbsorber",
+            "RearCrashAbsorber",
+            "FrontFender_L",
+            "FrontFender_R",
+            "RearQuarter_L",
+            "RearQuarter_R",
+            "SideSkirt_L",
+            "SideSkirt_R",
+            "WheelArchTrim_FL",
+            "WheelArchTrim_FR",
+            "WheelArchTrim_RL",
+            "WheelArchTrim_RR",
+            "WheelArchLiner_FL",
+            "WheelArchLiner_FR",
+            "WheelArchLiner_RL",
+            "WheelArchLiner_RR",
+            "Grille",
+            "RearDiffuser",
+            "Spoiler",
+            "RoofRail_L",
+            "RoofRail_R",
+            "FrontBadge",
+            "RearBadge",
+            "FrontPlate",
+            "RearPlate",
+            "Undertray",
+            "DoorOpeningTrim_L",
+            "DoorOpeningTrim_R",
+            "Door_FL",
+            "Door_FR",
+            "Door_RL",
+            "Door_RR",
+            "DoorSkin_FL",
+            "DoorSkin_FR",
+            "DoorSkin_RL",
+            "DoorSkin_RR",
+            "DoorInnerTrim_FL",
+            "DoorInnerTrim_FR",
+            "DoorInnerTrim_RL",
+            "DoorInnerTrim_RR",
+            "DoorHandleOuter_FL",
+            "DoorHandleOuterAssembly_FL",
+            "DoorHandleOuterAssembly_FR",
+            "DoorHandleOuterAssembly_RL",
+            "DoorHandleOuterAssembly_RR",
+            "DoorHandlePocket_FL",
+            "DoorHandlePocket_FR",
+            "DoorHandlePocket_RL",
+            "DoorHandlePocket_RR",
+            "DoorHandleOuter_FR",
+            "DoorHandleOuter_RL",
+            "DoorHandleOuter_RR",
+            "DoorHandleInner_FL",
+            "DoorHandleInner_FR",
+            "DoorHandleInner_RL",
+            "DoorHandleInner_RR",
+            "DoorSeal_FL",
+            "DoorSeal_FR",
+            "DoorSeal_RL",
+            "DoorSeal_RR",
+            "DoorHinge_FL",
+            "DoorHinge_FR",
+            "DoorHinge_RL",
+            "DoorHinge_RR",
+            "DoorCheck_FL",
+            "DoorCheck_FR",
+            "DoorCheck_RL",
+            "DoorCheck_RR",
+            "Glass_FL",
+            "Glass_FR",
+            "Glass_RL",
+            "Glass_RR",
+            "DoorFixedGlass_FL",
+            "DoorFixedGlass_FR",
+            "DoorFixedGlass_RL",
+            "DoorFixedGlass_RR",
+            "Hood",
+            "HoodSkin",
+            "HoodInner",
+            "HoodHinge_L",
+            "HoodHinge_R",
+            "HoodStrut_L",
+            "HoodStrut_R",
+            "HoodLatch",
+            "EngineBay",
+            "FrunkTub",
+            "Hatch",
+            "HatchSkin",
+            "HatchInnerTrim",
+            "HatchHinge_L",
+            "HatchHinge_R",
+            "HatchStrut_L",
+            "HatchStrut_R",
+            "HatchLatch",
+            "CargoTrim",
+            "CargoFloor",
+            "ChargePortDoor",
+            "ChargePort",
+            "FuelDoor",
+            "FuelFiller",
+            "Glass_Windshield",
+            "Glass_Rear",
+            "QuarterGlass_L",
+            "QuarterGlass_R",
+            "Glass_SunroofFixed",
+            "Glass_Sunroof",
+            "Sunshade",
+            "FrontWipers",
+            "FrontWiper_L",
+            "FrontWiper_R",
+            "FrontWiperArm_L",
+            "FrontWiperArm_R",
+            "FrontWiperBlade_L",
+            "FrontWiperBlade_R",
+            "RearWiper",
+            "RearWiperArm",
+            "RearWiperBlade",
+            "WasherNozzle_L",
+            "WasherNozzle_R",
+            "Mirror_L",
+            "Mirror_R",
+            "MirrorBase_L",
+            "MirrorBase_R",
+            "MirrorHead_L",
+            "MirrorHead_R",
+            "MirrorCap_L",
+            "MirrorCap_R",
+            "MirrorGlass_L",
+            "MirrorGlass_R",
+            "InteriorMirror",
+            "Tire_FL",
+            "Tire_FR",
+            "Tire_RL",
+            "Tire_RR",
+            "Rim_FL",
+            "Rim_FR",
+            "Rim_RL",
+            "Rim_RR",
+            "CenterCap_FL",
+            "CenterCap_FR",
+            "CenterCap_RL",
+            "CenterCap_RR",
+            "WheelFasteners_FL",
+            "WheelFasteners_FR",
+            "WheelFasteners_RL",
+            "WheelFasteners_RR",
+            "ValveStem_FL",
+            "ValveStem_FR",
+            "ValveStem_RL",
+            "ValveStem_RR",
+            "BrakeCarrier_FL",
+            "BrakeCarrier_FR",
+            "BrakeCarrier_RL",
+            "BrakeCarrier_RR",
+            "Knuckle_FL",
+            "Knuckle_FR",
+            "Knuckle_RL",
+            "Knuckle_RR",
+            "Caliper_FL",
+            "Caliper_FR",
+            "Caliper_RL",
+            "Caliper_RR",
+            "DustShield_FL",
+            "DustShield_FR",
+            "DustShield_RL",
+            "DustShield_RR",
+            "BrakeHose_FL",
+            "BrakeHose_FR",
+            "BrakeHose_RL",
+            "BrakeHose_RR",
+            "HubRotor_FL",
+            "HubRotor_FR",
+            "HubRotor_RL",
+            "HubRotor_RR",
+            "HubFlange_FL",
+            "HubFlange_FR",
+            "HubFlange_RL",
+            "HubFlange_RR",
+            "BrakeDisc_FL",
+            "BrakeDisc_FR",
+            "BrakeDisc_RL",
+            "BrakeDisc_RR",
+            "BrakeDrum_FL",
+            "BrakeDrum_FR",
+            "BrakeDrum_RL",
+            "BrakeDrum_RR",
+            "SuspensionDisplay",
+            "Suspension_FL",
+            "Suspension_FR",
+            "Suspension_RL",
+            "Suspension_RR",
+            "Spring_FL",
+            "Spring_FR",
+            "Spring_RL",
+            "Spring_RR",
+            "Damper_FL",
+            "Damper_FR",
+            "Damper_RL",
+            "Damper_RR",
+            "DamperBody_FL",
+            "DamperBody_FR",
+            "DamperBody_RL",
+            "DamperBody_RR",
+            "DamperRod_FL",
+            "DamperRod_FR",
+            "DamperRod_RL",
+            "DamperRod_RR",
+            "LowerArm_FL",
+            "LowerArm_FR",
+            "LowerArm_RL",
+            "LowerArm_RR",
+            "UpperArm_FL",
+            "UpperArm_FR",
+            "UpperArm_RL",
+            "UpperArm_RR",
+            "TieRod_FL",
+            "TieRod_FR",
+            "TieRod_RL",
+            "TieRod_RR",
+            "AntiRollLink_FL",
+            "AntiRollLink_FR",
+            "AntiRollLink_RL",
+            "AntiRollLink_RR",
+            "AntiRollBar_F",
+            "AntiRollBar_R",
+            "Subframe_F",
+            "Subframe_R",
+            "RearAxleBeam",
+            "SteeringRack",
+            "HalfShaft_FL",
+            "HalfShaft_FR",
+            "HalfShaft_RL",
+            "HalfShaft_RR",
+            "PropShaft",
+            "Engine",
+            "DriveMotor_F",
+            "DriveMotor_R",
+            "Gearbox",
+            "BatteryPack",
+            "FuelTank",
+            "Dashboard",
+            "InstrumentCluster",
+            "CenterDisplay",
+            "CenterConsole",
+            "HVACControls",
+            "AirVents",
+            "GloveBox",
+            "CenterArmrest",
+            "Headliner",
+            "Carpet",
+            "CabinFloor",
+            "SteeringColumn",
+            "SteeringWheel",
+            "TurnSignalStalk",
+            "WiperStalk",
+            "ShiftPaddle_L",
+            "ShiftPaddle_R",
+            "Shifter",
+            "ParkingBrakeControl",
+            "PedalSet",
+            "AcceleratorPedal",
+            "BrakePedal",
+            "ClutchPedal",
+            "DeadPedal",
+            "Seat_R1L",
+            "Seat_R1C",
+            "Seat_R1R",
+            "Seat_R2L",
+            "Seat_R2C",
+            "Seat_R2R",
+            "Seat_R3L",
+            "Seat_R3C",
+            "Seat_R3R",
+            "SeatBack_R1L",
+            "SeatBack_R1C",
+            "SeatBack_R1R",
+            "SeatBack_R2L",
+            "SeatBack_R2C",
+            "SeatBack_R2R",
+            "SeatBack_R3L",
+            "SeatBack_R3C",
+            "SeatBack_R3R",
+            "SeatCushion_R1L",
+            "SeatCushion_R1C",
+            "SeatCushion_R1R",
+            "SeatCushion_R2L",
+            "SeatCushion_R2C",
+            "SeatCushion_R2R",
+            "SeatCushion_R3L",
+            "SeatCushion_R3C",
+            "SeatCushion_R3R",
+            "Headrest_R1L",
+            "Headrest_R1C",
+            "Headrest_R1R",
+            "Headrest_R2L",
+            "Headrest_R2C",
+            "Headrest_R2R",
+            "Headrest_R3L",
+            "Headrest_R3C",
+            "Headrest_R3R",
+            "SeatRail_R1L",
+            "SeatRail_R1C",
+            "SeatRail_R1R",
+            "SeatRail_R2L",
+            "SeatRail_R2C",
+            "SeatRail_R2R",
+            "SeatRail_R3L",
+            "SeatRail_R3C",
+            "SeatRail_R3R",
+            "SeatBench_R1",
+            "SeatBench_R2",
+            "SeatBench_R3",
+            "BenchBack_R1",
+            "BenchBack_R2",
+            "BenchBack_R3",
+            "BenchCushion_R1",
+            "BenchCushion_R2",
+            "BenchCushion_R3",
+            "BenchArmrest_R1",
+            "BenchArmrest_R2",
+            "BenchArmrest_R3",
+            "Seatbelt_R1L",
+            "Seatbelt_R1C",
+            "Seatbelt_R1R",
+            "Seatbelt_R2L",
+            "Seatbelt_R2C",
+            "Seatbelt_R2R",
+            "Seatbelt_R3L",
+            "Seatbelt_R3C",
+            "Seatbelt_R3R",
+            "BeltBuckle_R1L",
+            "BeltBuckle_R1C",
+            "BeltBuckle_R1R",
+            "BeltBuckle_R2L",
+            "BeltBuckle_R2C",
+            "BeltBuckle_R2R",
+            "BeltBuckle_R3L",
+            "BeltBuckle_R3C",
+            "BeltBuckle_R3R",
+            "SunVisor_L",
+            "SunVisor_R",
+            "GrabHandle_FL",
+            "GrabHandle_FR",
+            "GrabHandle_RL",
+            "GrabHandle_RR",
+            "PillarTrim_AL",
+            "PillarTrim_AR",
+            "PillarTrim_BL",
+            "PillarTrim_BR",
+            "PillarTrim_CL",
+            "PillarTrim_CR",
+            "PillarTrim_DL",
+            "PillarTrim_DR",
+            "HeadLamp_L",
+            "HeadLamp_R",
+            "TailOuter_L",
+            "TailOuter_R",
+            "TailInner_L",
+            "TailInner_R",
+            "TailBar",
+            "HighStopLamp",
+            "FrontFogLamp_L",
+            "FrontFogLamp_R",
+            "RearFogLamp_L",
+            "RearFogLamp_R",
+            "FrontDayLamp_L",
+            "FrontDayLamp_R",
+            "FrontTurnLamp_L",
+            "FrontTurnLamp_R",
+            "SideTurnLamp_L",
+            "SideTurnLamp_R",
+            "ReverseLamp_L",
+            "ReverseLamp_R",
+            "PlateLamp_L",
+            "PlateLamp_R",
+            "CourtesyLamp_L",
+            "CourtesyLamp_R",
+            "CabinLamp",
+            "CargoLamp",
+            "AmbientLamp",
+            "RearReflector_L",
+            "RearReflector_R",
+            "HatchUpper",
+            "HatchLower",
+            "Hatch_L",
+            "Hatch_R",
+            "RearFogLamp_C",
+            "ReverseLamp_C",
+            "PlateLamp_C",
+            "HeadLamp_L.LampLens",
+            "HeadLamp_L.LampReflector",
+            "HeadLamp_L.LampEmitter",
+            "HeadLamp_L.LampHousing",
+            "HeadLamp_R.LampLens",
+            "HeadLamp_R.LampReflector",
+            "HeadLamp_R.LampEmitter",
+            "HeadLamp_R.LampHousing",
+            "TailOuter_L.LampLens",
+            "TailOuter_L.LampReflector",
+            "TailOuter_L.LampEmitter",
+            "TailOuter_L.LampHousing",
+            "TailOuter_R.LampLens",
+            "TailOuter_R.LampReflector",
+            "TailOuter_R.LampEmitter",
+            "TailOuter_R.LampHousing",
+            "TailInner_L.LampLens",
+            "TailInner_L.LampReflector",
+            "TailInner_L.LampEmitter",
+            "TailInner_L.LampHousing",
+            "TailInner_R.LampLens",
+            "TailInner_R.LampReflector",
+            "TailInner_R.LampEmitter",
+            "TailInner_R.LampHousing",
+            "TailBar.LampLens",
+            "TailBar.LampReflector",
+            "TailBar.LampEmitter",
+            "TailBar.LampHousing",
+            "HighStopLamp.LampLens",
+            "HighStopLamp.LampReflector",
+            "HighStopLamp.LampEmitter",
+            "HighStopLamp.LampHousing",
+            "FrontFogLamp_L.LampLens",
+            "FrontFogLamp_L.LampReflector",
+            "FrontFogLamp_L.LampEmitter",
+            "FrontFogLamp_L.LampHousing",
+            "FrontFogLamp_R.LampLens",
+            "FrontFogLamp_R.LampReflector",
+            "FrontFogLamp_R.LampEmitter",
+            "FrontFogLamp_R.LampHousing",
+            "RearFogLamp_L.LampLens",
+            "RearFogLamp_L.LampReflector",
+            "RearFogLamp_L.LampEmitter",
+            "RearFogLamp_L.LampHousing",
+            "RearFogLamp_R.LampLens",
+            "RearFogLamp_R.LampReflector",
+            "RearFogLamp_R.LampEmitter",
+            "RearFogLamp_R.LampHousing",
+            "FrontDayLamp_L.LampLens",
+            "FrontDayLamp_L.LampReflector",
+            "FrontDayLamp_L.LampEmitter",
+            "FrontDayLamp_L.LampHousing",
+            "FrontDayLamp_R.LampLens",
+            "FrontDayLamp_R.LampReflector",
+            "FrontDayLamp_R.LampEmitter",
+            "FrontDayLamp_R.LampHousing",
+            "FrontTurnLamp_L.LampLens",
+            "FrontTurnLamp_L.LampReflector",
+            "FrontTurnLamp_L.LampEmitter",
+            "FrontTurnLamp_L.LampHousing",
+            "FrontTurnLamp_R.LampLens",
+            "FrontTurnLamp_R.LampReflector",
+            "FrontTurnLamp_R.LampEmitter",
+            "FrontTurnLamp_R.LampHousing",
+            "SideTurnLamp_L.LampLens",
+            "SideTurnLamp_L.LampReflector",
+            "SideTurnLamp_L.LampEmitter",
+            "SideTurnLamp_L.LampHousing",
+            "SideTurnLamp_R.LampLens",
+            "SideTurnLamp_R.LampReflector",
+            "SideTurnLamp_R.LampEmitter",
+            "SideTurnLamp_R.LampHousing",
+            "ReverseLamp_L.LampLens",
+            "ReverseLamp_L.LampReflector",
+            "ReverseLamp_L.LampEmitter",
+            "ReverseLamp_L.LampHousing",
+            "ReverseLamp_R.LampLens",
+            "ReverseLamp_R.LampReflector",
+            "ReverseLamp_R.LampEmitter",
+            "ReverseLamp_R.LampHousing",
+            "PlateLamp_L.LampLens",
+            "PlateLamp_L.LampReflector",
+            "PlateLamp_L.LampEmitter",
+            "PlateLamp_L.LampHousing",
+            "PlateLamp_R.LampLens",
+            "PlateLamp_R.LampReflector",
+            "PlateLamp_R.LampEmitter",
+            "PlateLamp_R.LampHousing",
+            "CourtesyLamp_L.LampLens",
+            "CourtesyLamp_L.LampReflector",
+            "CourtesyLamp_L.LampEmitter",
+            "CourtesyLamp_L.LampHousing",
+            "CourtesyLamp_R.LampLens",
+            "CourtesyLamp_R.LampReflector",
+            "CourtesyLamp_R.LampEmitter",
+            "CourtesyLamp_R.LampHousing",
+            "CabinLamp.LampLens",
+            "CabinLamp.LampReflector",
+            "CabinLamp.LampEmitter",
+            "CabinLamp.LampHousing",
+            "CargoLamp.LampLens",
+            "CargoLamp.LampReflector",
+            "CargoLamp.LampEmitter",
+            "CargoLamp.LampHousing",
+            "AmbientLamp.LampLens",
+            "AmbientLamp.LampReflector",
+            "AmbientLamp.LampEmitter",
+            "AmbientLamp.LampHousing",
+            "RearFogLamp_C.LampLens",
+            "RearFogLamp_C.LampReflector",
+            "RearFogLamp_C.LampEmitter",
+            "RearFogLamp_C.LampHousing",
+            "ReverseLamp_C.LampLens",
+            "ReverseLamp_C.LampReflector",
+            "ReverseLamp_C.LampEmitter",
+            "ReverseLamp_C.LampHousing",
+            "PlateLamp_C.LampLens",
+            "PlateLamp_C.LampReflector",
+            "PlateLamp_C.LampEmitter",
+            "PlateLamp_C.LampHousing"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^(?:Mount_[A-Za-z0-9_]+|X_[A-Za-z0-9_]+)$"
+        }
+      ]
+    },
+    "corner": {
+      "enum": [
+        "FL",
+        "FR",
+        "RL",
+        "RR"
+      ]
+    },
+    "part": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "separate",
+            "shared",
+            "material",
+            "anchor",
+            "absent",
+            "unknown",
+            "notApplicable"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "owner": {
+          "$ref": "#/$defs/partId"
+        },
+        "primitiveIndices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "separate"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "owner"
+                  ]
+                },
+                {
+                  "required": [
+                    "primitiveIndices"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "anchor"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "owner"
+                  ]
+                },
+                {
+                  "required": [
+                    "primitiveIndices"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "shared"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "owner"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "primitiveIndices"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "material"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "owner",
+              "path",
+              "primitiveIndices"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "absent"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "path"
+                  ]
+                },
+                {
+                  "required": [
+                    "owner"
+                  ]
+                },
+                {
+                  "required": [
+                    "primitiveIndices"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "path"
+                  ]
+                },
+                {
+                  "required": [
+                    "owner"
+                  ]
+                },
+                {
+                  "required": [
+                    "primitiveIndices"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "notApplicable"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "path"
+                  ]
+                },
+                {
+                  "required": [
+                    "owner"
+                  ]
+                },
+                {
+                  "required": [
+                    "primitiveIndices"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "joint": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "revolute"
+            },
+            "target": {
+              "$ref": "#/$defs/partId"
+            },
+            "frame": {
+              "type": "object",
+              "properties": {
+                "pivotM": {
+                  "$ref": "#/$defs/xyz"
+                },
+                "axis": {
+                  "$ref": "#/$defs/xyz"
+                },
+                "space": {
+                  "const": "partClosedLocal"
+                }
+              },
+              "required": [
+                "pivotM",
+                "axis",
+                "space"
+              ],
+              "additionalProperties": false
+            },
+            "minDeg": {
+              "type": "number"
+            },
+            "maxDeg": {
+              "type": "number"
+            },
+            "contactStopsDeg": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "kind",
+            "target",
+            "frame",
+            "minDeg",
+            "maxDeg"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "prismatic"
+            },
+            "target": {
+              "$ref": "#/$defs/partId"
+            },
+            "axis": {
+              "$ref": "#/$defs/xyz"
+            },
+            "space": {
+              "const": "partClosedLocal"
+            },
+            "minM": {
+              "type": "number"
+            },
+            "maxM": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "target",
+            "axis",
+            "space",
+            "minM",
+            "maxM"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "clip"
+            },
+            "target": {
+              "$ref": "#/$defs/partId"
+            },
+            "openClip": {
+              "type": "string",
+              "minLength": 1
+            },
+            "closeClip": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reverseClose": {
+              "type": "boolean"
+            },
+            "durationS": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "target",
+            "openClip"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": [
+                "closeClip"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "reverseClose"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "reverseClose"
+              ],
+              "properties": {
+                "reverseClose": {
+                  "const": true
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "closeClip"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "link"
+            },
+            "target": {
+              "$ref": "#/$defs/partId"
+            },
+            "start": {
+              "$ref": "#/$defs/partId"
+            },
+            "end": {
+              "$ref": "#/$defs/partId"
+            },
+            "axis": {
+              "$ref": "#/$defs/xyz"
+            },
+            "method": {
+              "enum": [
+                "aim",
+                "telescopic",
+                "spring"
+              ]
+            },
+            "minLengthM": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maxLengthM": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "target",
+            "start",
+            "end",
+            "axis",
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "wheel": {
+      "type": "object",
+      "properties": {
+        "centerM": {
+          "$ref": "#/$defs/xyz"
+        },
+        "axleAxis": {
+          "$ref": "#/$defs/xyz"
+        },
+        "radiusM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "widthM": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tireGroundYM": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hubOffsetM": {
+          "$ref": "#/$defs/xyz"
+        },
+        "restCamberDeg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "restToeDeg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "centerM",
+        "axleAxis",
+        "radiusM"
+      ],
+      "additionalProperties": false
+    },
+    "pose": {
+      "type": "object",
+      "properties": {
+        "positionM": {
+          "$ref": "#/$defs/xyz"
+        },
+        "rotationXyzw": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "positionM",
+        "rotationXyzw"
+      ],
+      "additionalProperties": false
+    },
+    "lightingChannel": {
+      "enum": [
+        "LowBeam_L",
+        "LowBeam_R",
+        "HighBeam_L",
+        "HighBeam_R",
+        "DaytimeRunning_L",
+        "DaytimeRunning_R",
+        "FrontPosition_L",
+        "FrontPosition_R",
+        "FrontIndicator_L",
+        "FrontIndicator_R",
+        "SideIndicator_L",
+        "SideIndicator_R",
+        "RearPosition_L",
+        "RearPosition_R",
+        "RearIndicator_L",
+        "RearIndicator_R",
+        "Stop_L",
+        "Stop_R",
+        "Reverse_L",
+        "Reverse_R",
+        "FrontFog_L",
+        "FrontFog_R",
+        "RearFog_L",
+        "RearFog_R",
+        "PlateIllumination_L",
+        "PlateIllumination_R",
+        "Courtesy_L",
+        "Courtesy_R",
+        "TailCenterPosition",
+        "TailCenterStop",
+        "HighMountStop",
+        "RearFogCenter",
+        "ReverseCenter",
+        "PlateCenter",
+        "CabinReading",
+        "Ambient",
+        "Cargo",
+        "InstrumentBacklight"
+      ]
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "const": 3
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "maxLength": 96
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "nameZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brandZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturerZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelYear": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1886
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "market": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "nameZh",
+        "brandZh",
+        "manufacturerZh",
+        "modelName",
+        "modelYear",
+        "market",
+        "trim",
+        "aliases"
+      ],
+      "additionalProperties": false
+    },
+    "roadSpec": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "lengthMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "widthMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "heightMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wheelbaseMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontTrackMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearTrackMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "groundClearanceMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "turningRadiusM": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "curbWeightKg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "grossWeightKg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "class": {
+              "type": "string",
+              "minLength": 1
+            },
+            "doorCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "seatCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fuelTankLitres": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "trunkLitres": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "trunkFoldedLitres": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frunkLitres": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "widthIncludingMirrorsMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "widthWithoutMirrorsMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontOverhangMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearOverhangMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "approachAngleDeg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "departureAngleDeg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "breakoverAngleDeg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "dragCoefficient": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontalAreaM2": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "roofLoadKg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxFrontAxleLoadKg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxRearAxleLoadKg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "payloadKg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "lengthMm",
+            "widthMm",
+            "heightMm",
+            "wheelbaseMm",
+            "frontTrackMm",
+            "rearTrackMm",
+            "groundClearanceMm",
+            "turningRadiusM",
+            "curbWeightKg",
+            "grossWeightKg",
+            "class",
+            "doorCount",
+            "seatCount",
+            "fuelTankLitres",
+            "trunkLitres",
+            "trunkFoldedLitres",
+            "frunkLitres"
+          ],
+          "additionalProperties": false
+        },
+        "massDistribution": {
+          "type": "object",
+          "properties": {
+            "frontAxleLoadRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearAxleLoadRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "condition": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "centerOfMassHeightMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontLeftLoadRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontRightLoadRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearLeftLoadRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearRightLoadRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "frontAxleLoadRatio",
+            "rearAxleLoadRatio",
+            "condition"
+          ],
+          "additionalProperties": false
+        },
+        "powertrain": {
+          "type": "object",
+          "properties": {
+            "energyType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "drive": {
+              "enum": [
+                "FWD",
+                "RWD",
+                "AWD",
+                "4WD"
+              ]
+            },
+            "transmission": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fixedGearCount": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "forwardGearRatios": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "minItems": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "finalDriveRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reverseRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineTorqueCurve": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rpm": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "torqueNm": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "rpm",
+                      "torqueNm"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motorTorqueCurve": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rpm": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "torqueNm": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "rpm",
+                      "torqueNm"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineMaxPowerKw": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineMaxTorqueNm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motorMaxPowerKw": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motorMaxTorqueNm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "systemMaxPowerKw": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "systemMaxTorqueNm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineCode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "displacementCc": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cylinders": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "aspiration": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "layout": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motorCount": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motorType": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineMaxPowerRpmMin": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineMaxPowerRpmMax": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineMaxTorqueRpmMin": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engineMaxTorqueRpmMax": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motorMaxRpm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "continuousMotorPowerKw": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "combinedReductionRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "energyType",
+            "drive",
+            "transmission",
+            "fixedGearCount",
+            "forwardGearRatios",
+            "finalDriveRatio",
+            "reverseRatio",
+            "engineTorqueCurve",
+            "motorTorqueCurve",
+            "engineMaxPowerKw",
+            "engineMaxTorqueNm",
+            "motorMaxPowerKw",
+            "motorMaxTorqueNm",
+            "systemMaxPowerKw",
+            "systemMaxTorqueNm"
+          ],
+          "additionalProperties": true
+        },
+        "chassis": {
+          "type": "object",
+          "properties": {
+            "frontTire": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "widthMm": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "aspectRatioPct": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "rimDiameterIn": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "nominalUnloadedRadiusMm": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "widthMm",
+                    "aspectRatioPct",
+                    "rimDiameterIn",
+                    "nominalUnloadedRadiusMm"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearTire": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "widthMm": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "aspectRatioPct": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "rimDiameterIn": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "nominalUnloadedRadiusMm": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "widthMm",
+                    "aspectRatioPct",
+                    "rimDiameterIn",
+                    "nominalUnloadedRadiusMm"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "optionalTireSizes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "widthMm": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "aspectRatioPct": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "rimDiameterIn": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "nominalUnloadedRadiusMm": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "code",
+                  "widthMm",
+                  "aspectRatioPct",
+                  "rimDiameterIn",
+                  "nominalUnloadedRadiusMm"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "bodyConstruction": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "steering": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontSuspension": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearSuspension": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontBrake": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearBrake": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxInsideSteerAngleDeg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxOutsideSteerAngleDeg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "steeringRatio": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontDiscDiameterMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearDiscDiameterMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontDiscThicknessMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearDiscThicknessMm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontCaliperPistons": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearCaliperPistons": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontWheelOffsetMm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearWheelOffsetMm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontSpringRateNPerM": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rearSpringRateNPerM": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "adaptiveSuspension": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "frontTire",
+            "rearTire",
+            "optionalTireSizes"
+          ],
+          "additionalProperties": true
+        },
+        "performance": {
+          "type": "object",
+          "properties": {
+            "topSpeedKmh": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "zeroTo100KmhSeconds": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "topSpeedKmh",
+            "zeroTo100KmhSeconds"
+          ],
+          "additionalProperties": true
+        },
+        "battery": {
+          "type": "object",
+          "properties": {
+            "capacityKwh": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "chemistry": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usableCapacityKwh": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nominalVoltageV": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "acMaxPowerKw": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "dcMaxPowerKw": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "dcChargeFromPercent": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "dcChargeToPercent": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "dcChargeMinutes": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "capacityKwh",
+            "chemistry"
+          ],
+          "additionalProperties": true
+        },
+        "closures": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/partId"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "mechanism": {
+                "enum": [
+                  "hinged",
+                  "sliding",
+                  "multiLink",
+                  "fixed",
+                  "unknown"
+                ]
+              },
+              "maxOpenAngleDeg": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 360
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "openDetentsDeg": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 360
+                    },
+                    "minItems": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxTravelMm": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "powered": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "softClose": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "mechanism",
+              "maxOpenAngleDeg"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "lighting": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/lightingChannel"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "technology": {
+                "enum": [
+                  "halogen",
+                  "led",
+                  "matrixLed",
+                  "hidXenon",
+                  "laserAssisted",
+                  "incandescent",
+                  "other",
+                  "unknown"
+                ]
+              },
+              "quantity": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "color": {
+                "enum": [
+                  "white",
+                  "amber",
+                  "red",
+                  "other",
+                  "unknown"
+                ]
+              },
+              "adaptive": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "ratedPowerW": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "colorTemperatureK": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "luminousFluxLm": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "luminousIntensityCd": {
+                "description": "Documented luminous intensity in candela. Record the reference direction and operating condition in notes.",
+                "type": ["number", "null"],
+                "minimum": 0
+              },
+              "placement": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "technology"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "body",
+        "massDistribution",
+        "powertrain",
+        "chassis",
+        "performance",
+        "battery",
+        "closures",
+        "lighting"
+      ],
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "anyOf": [
+            { "const": "usd/Vehicle.usda" },
+            { "pattern": "^[^/\\\\:*?\"<>|]+\\.glb$" }
+          ]
+        },
+        "root": {
+          "const": "Vehicle"
+        },
+        "coordinateSpace": {
+          "const": "unityMeters"
+        },
+        "profile": {
+          "enum": [
+            "visual",
+            "drivable"
+          ]
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "lengthM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "widthIncludingMirrorsM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "heightFromGroundM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "paintedShellWidthM": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wheelbaseM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "frontTrackM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "rearTrackM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sourceWheelbaseM": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lengthDifferenceFromRoadMm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "heightDifferenceFromRoadMm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "lengthM",
+            "widthIncludingMirrorsM",
+            "heightFromGroundM",
+            "paintedShellWidthM",
+            "wheelbaseM",
+            "frontTrackM",
+            "rearTrackM",
+            "sourceWheelbaseM",
+            "lengthDifferenceFromRoadMm",
+            "heightDifferenceFromRoadMm"
+          ],
+          "additionalProperties": false
+        },
+        "parts": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/partId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/part"
+          },
+          "required": [
+            "Vehicle",
+            "Bodywork",
+            "BodyShell",
+            "WheelVisuals"
+          ],
+          "properties": {
+            "Vehicle": {
+              "properties": {
+                "state": {
+                  "const": "separate"
+                },
+                "path": {
+                  "const": "Vehicle"
+                }
+              }
+            },
+            "Bodywork": {
+              "properties": {
+                "state": {
+                  "const": "separate"
+                },
+                "path": {
+                  "const": "Vehicle/Bodywork"
+                }
+              }
+            },
+            "BodyShell": {
+              "properties": {
+                "state": {
+                  "const": "separate"
+                },
+                "path": {
+                  "const": "Vehicle/Bodywork/BodyShell"
+                }
+              }
+            },
+            "WheelVisuals": {
+              "properties": {
+                "state": {
+                  "const": "separate"
+                },
+                "path": {
+                  "const": "Vehicle/Wheel visuals"
+                }
+              }
+            }
+          }
+        },
+        "wheels": {
+          "type": "object",
+          "properties": {
+            "FL": {
+              "$ref": "#/$defs/wheel"
+            },
+            "FR": {
+              "$ref": "#/$defs/wheel"
+            },
+            "RL": {
+              "$ref": "#/$defs/wheel"
+            },
+            "RR": {
+              "$ref": "#/$defs/wheel"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "windowTravel": {
+          "description": "Verified deployed model geometry at the lower end of a side-window Slide joint.",
+          "type": "object",
+          "patternProperties": {
+            "^Glass_(FL|FR|RL|RR)$": {
+              "type": "object",
+              "properties": {
+                "loweredPosition": {
+                  "enum": ["fullyStowed", "partiallyStowed"]
+                },
+                "verticalDropMm": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": ["loweredPosition", "verticalDropMm"],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "joints": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.]*\\.(?:Open|Fold|Adjust|Slide|Steer|Wipe|Press|Articulate)$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/joint"
+          }
+        },
+        "lighting": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/lightingChannel"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "fixtures": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/partId"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "emissive",
+                        "visibility"
+                      ]
+                    },
+                    "path": {
+                      "$ref": "#/$defs/path"
+                    },
+                    "primitiveIndices": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "colorLinear": {
+                      "description": "Scene-linear RGB of the emitting surface, before multiplying by strength.",
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "strength": {
+                      "description": "Unitless HDR multiplier applied to colorLinear. Physical light output is recorded separately.",
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "path"
+                  ],
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "if": {
+                        "required": [
+                          "kind"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "const": "emissive"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "primitiveIndices",
+                          "colorLinear",
+                          "strength"
+                        ],
+                        "not": {
+                          "anyOf": [
+                            {
+                              "required": [
+                                "active"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "kind"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "const": "visibility"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "active"
+                        ],
+                        "not": {
+                          "anyOf": [
+                            {
+                              "required": [
+                                "primitiveIndices"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "colorLinear"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "strength"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "minItems": 0
+              },
+              "projections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "anchor": {
+                      "$ref": "#/$defs/partId"
+                    },
+                    "rangeM": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "intensityCd": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "outerConeDeg": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 179
+                    }
+                  },
+                  "required": [
+                    "anchor",
+                    "rangeM",
+                    "intensityCd",
+                    "outerConeDeg"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "fixtures"
+            ],
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "targets"
+                ],
+                "properties": {
+                  "targets": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "required": [
+                  "projections"
+                ],
+                "properties": {
+                  "projections": {
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "sourceToVehicle": {
+          "type": "object",
+          "properties": {
+            "uniformScale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "rotationXyzw": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "translationM": {
+              "$ref": "#/$defs/xyz"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "uniformScale",
+            "rotationXyzw",
+            "translationM",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "inventory": {
+          "type": "object",
+          "properties": {
+            "triangleCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "embeddedImageCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "skinCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "morphMeshCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "animationNames": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "triangleCount",
+            "embeddedImageCount",
+            "skinCount",
+            "morphMeshCount",
+            "animationNames"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "file",
+        "root",
+        "coordinateSpace",
+        "profile",
+        "parts",
+        "wheels",
+        "joints",
+        "lighting"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "const": "drivable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parts": {
+                "required": [
+                  "Wheel_FL",
+                  "Wheel_FR",
+                  "Wheel_RL",
+                  "Wheel_RR"
+                ],
+                "properties": {
+                  "Wheel_FL": {
+                    "properties": {
+                      "state": {
+                        "const": "separate"
+                      },
+                      "path": {
+                        "const": "Vehicle/Wheel visuals/Wheel_FL"
+                      }
+                    }
+                  },
+                  "Wheel_FR": {
+                    "properties": {
+                      "state": {
+                        "const": "separate"
+                      },
+                      "path": {
+                        "const": "Vehicle/Wheel visuals/Wheel_FR"
+                      }
+                    }
+                  },
+                  "Wheel_RL": {
+                    "properties": {
+                      "state": {
+                        "const": "separate"
+                      },
+                      "path": {
+                        "const": "Vehicle/Wheel visuals/Wheel_RL"
+                      }
+                    }
+                  },
+                  "Wheel_RR": {
+                    "properties": {
+                      "state": {
+                        "const": "separate"
+                      },
+                      "path": {
+                        "const": "Vehicle/Wheel visuals/Wheel_RR"
+                      }
+                    }
+                  }
+                }
+              },
+              "wheels": {
+                "required": [
+                  "FL",
+                  "FR",
+                  "RL",
+                  "RR"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "gamePhysics": {
+      "type": "object",
+      "properties": {
+        "prefab": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "massKg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "centerOfMassM": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inertiaTensorKgM2": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frontBrakeBias": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wheelFriction": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "FL": {
+                  "type": "object",
+                  "properties": {
+                    "forwardStiffness": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sidewaysStiffness": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "forwardPeakSlip": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sidewaysPeakSlip": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rollingResistanceCoefficient": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "FR": {
+                  "type": "object",
+                  "properties": {
+                    "forwardStiffness": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sidewaysStiffness": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "forwardPeakSlip": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sidewaysPeakSlip": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rollingResistanceCoefficient": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "RL": {
+                  "type": "object",
+                  "properties": {
+                    "forwardStiffness": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sidewaysStiffness": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "forwardPeakSlip": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sidewaysPeakSlip": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rollingResistanceCoefficient": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "RR": {
+                  "type": "object",
+                  "properties": {
+                    "forwardStiffness": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sidewaysStiffness": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "forwardPeakSlip": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sidewaysPeakSlip": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rollingResistanceCoefficient": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suspension": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "FL": {
+                  "type": "object",
+                  "properties": {
+                    "travelM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "springNPerM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "damperNsPerM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetPosition": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unsprungMassKg": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "forceAppPointDistanceM": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "travelM",
+                    "springNPerM",
+                    "damperNsPerM"
+                  ],
+                  "additionalProperties": false
+                },
+                "FR": {
+                  "type": "object",
+                  "properties": {
+                    "travelM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "springNPerM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "damperNsPerM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetPosition": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unsprungMassKg": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "forceAppPointDistanceM": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "travelM",
+                    "springNPerM",
+                    "damperNsPerM"
+                  ],
+                  "additionalProperties": false
+                },
+                "RL": {
+                  "type": "object",
+                  "properties": {
+                    "travelM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "springNPerM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "damperNsPerM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetPosition": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unsprungMassKg": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "forceAppPointDistanceM": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "travelM",
+                    "springNPerM",
+                    "damperNsPerM"
+                  ],
+                  "additionalProperties": false
+                },
+                "RR": {
+                  "type": "object",
+                  "properties": {
+                    "travelM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "springNPerM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "damperNsPerM": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetPosition": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unsprungMassKg": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "forceAppPointDistanceM": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "travelM",
+                    "springNPerM",
+                    "damperNsPerM"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "breakaway": {
+          "anyOf": [
+            {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/partId"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "detachImpulseNs": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "damageThreshold": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "breakJointForceN": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "breakJointTorqueNm": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "minImpactSpeedMps": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "detachedMassKg": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "allowDetach": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "notConfigured",
+            "visualPrefab",
+            "tuned"
+          ]
+        },
+        "maxDriveTorqueNm": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxBrakeTorqueNm": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxHandbrakeTorqueNm": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxSteerAngleDeg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 360
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "driveCorners": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/corner"
+          },
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "steerCorners": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/corner"
+          },
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "torqueDelivery": {
+          "const": "directWheel"
+        },
+        "aerodynamic": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "dragCoefficient": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "frontalAreaM2": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "downforceCoefficient": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "controls": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "steerResponsePerS": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "throttleResponsePerS": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "brakeResponsePerS": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "tractionControl": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "abs": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "panelTuning": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/partId"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "maxOpenAngleDeg": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 360
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "openDurationS": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "closeDurationS": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxTravelM": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "prefab",
+        "massKg",
+        "centerOfMassM",
+        "inertiaTensorKgM2",
+        "frontBrakeBias",
+        "wheelFriction",
+        "suspension",
+        "breakaway",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "verifiedOn": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "sourceDocuments": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https?://"
+              },
+              "archive": {
+                "type": "string",
+                "minLength": 1
+              },
+              "market": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trim": {
+                "type": "string",
+                "minLength": 1
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "url"
+                ]
+              },
+              {
+                "required": [
+                  "archive"
+                ]
+              }
+            ]
+          },
+          "minProperties": 1
+        },
+        "fields": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^/(?:[^~]|~[01])+$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "manufacturer",
+                  "measured",
+                  "inferred",
+                  "estimated",
+                  "gameTuned",
+                  "unknown",
+                  "notApplicable"
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "status",
+              "sources"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "manufacturer"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "sources": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "measured",
+                        "inferred",
+                        "estimated",
+                        "gameTuned",
+                        "notApplicable"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "method"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "verifiedOn",
+        "sourceDocuments",
+        "fields",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "identity",
+    "roadSpec",
+    "model",
+    "gamePhysics",
+    "provenance"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "const": "drivable"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "gamePhysics": {
+            "required": [
+              "status",
+              "massKg",
+              "driveCorners",
+              "steerCorners",
+              "torqueDelivery",
+              "maxDriveTorqueNm",
+              "maxBrakeTorqueNm",
+              "maxSteerAngleDeg",
+              "suspension"
+            ],
+            "properties": {
+              "status": {
+                "const": "tuned"
+              },
+              "massKg": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "maxDriveTorqueNm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "maxBrakeTorqueNm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "maxSteerAngleDeg": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 90
+              },
+              "suspension": {
+                "type": "object",
+                "required": [
+                  "FL",
+                  "FR",
+                  "RL",
+                  "RR"
+                ],
+                "additionalProperties": {
+                  "properties": {
+                    "travelM": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "springNPerM": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "damperNsPerM": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
