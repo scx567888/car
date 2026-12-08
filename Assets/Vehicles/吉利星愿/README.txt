@@ -8,7 +8,7 @@
 规范见 Assets/Vehicles/汽车模型与参数规范.md。
 
 重建和动作证据
-网页留档的左舵绿色配置有 1,064,136 个三角面。本版计 1,119,400 个三角面，沿用全部 15 张源图和原始四轮轮心。
+网页留档的左舵绿色配置有 1,064,136 个三角面。当前装配计 1,119,016 个三角面，沿用全部 15 张源图和原始四轮轮心。
 网页装配轴距约 2.620 m，前轮胎底比参考地面高约 17.9 mm。未拉伸车身，未移动轮组。
 原样板的 HubRotor_* 空节点留在整车原点，刹车盘网格借子节点补偿了静态位置。
 本次将转子根移到各自轮心并保留盘面静态位置。导入校验要求转子和非滚转载体同轴。
@@ -70,20 +70,29 @@ Unity 验收
 车型 GLB 和 JSON 导入后会重新生成同名预制体。也可选中这两类资源，
 使用 Assets > Vehicles > Import Selected v3 Vehicle 手动生成。
 
-USD 试点
-整车入口为 usd/Vehicle.usda。Parts 按现有装配节点保存局部变换和父子引用；
-Geometry 保存三角面、法线、UV 与按原顺序编号的材质组；Looks.usda 和
-MaterialBindings.usda 分别保存材质与绑定；Clips 保存十段独立动作的时间采样。
-每段动作文件也可以单独打开预览整车。Textures 保存 GLB 内嵌的 15 张图像。
-Geometry/Unused 收存 GLB 中未被装配引用的 8 份旧把手网格。闭合整车的 227 个节点
-引用了 136 份网格，共 1,119,016 个三角面。
+USD 源资产
+从 usd/Vehicle.usda 打开整车。Parts 平铺 184 份文件，包含零件、总成和 6 份共用网格。左前门入口为
+Door_FL.usda，门皮、玻璃和外把手总成分别为 Door_FL_Skin.usda、Door_FL_Glass.usda
+与 Door_FL_OuterHandleAssembly.usda。零件保存专用网格及材质面组绑定。Materials
+平铺 63 个材质文件，例如 BodyPaint_Green.usda。Textures 保存原 GLB 内嵌的 15 张
+图片，按用途和通道命名，例如 BodyPaint_Occlusion.png。右前胎和右后胎共用
+Parts/Tire_R_SharedMesh.usda。Unused 保存 8 份源 GLB 默认场景无节点引用的旧把手
+网格，Vehicle.usda 的全部组合层也不依赖该目录。闭合整车的 227 个
+节点使用 136 份网格。踏板、玻璃、镜片等零件的本体网格保留为其文件内的 Mesh 子节点。
+USD 使用规范零件名，兼容 v3 绑定的旧名存入 vehicle:legacyName，原节点备注保存在
+customData.gltfExtras。跨车型命名规则见车辆目录中的汽车USD目录规范.md。
 
-USD 使用右手系、米、Y 向上和 +Z 车头。需要兼容原 v3 路径的节点使用 displayName
-保存旧名。Unity 在导入时转换坐标，并继续用同目录 JSON 绑定部件、动作和灯光。
-在 Unity 项目窗口选中 usd/Vehicle.usda，并使用 Assets > Vehicles >
+整车将 10 段关键帧动作引用到 /Vehicle/Animations，每个子节点对应一个独立的
+动画文件和 Unity clip。从同一个 Stage 读取动作名、目标路径、属性和采样即可。
+四门转轴、外把手等仍使用车型 JSON 里的程序关节，玻璃、前盖、尾门和前雨刮使用
+USD 动作轨迹。USD 保存右手系、米、Y 向上和 +Z 车头，Unity 将模型和动画转换到
+同一基准。v3 的车型参数、游戏动作绑定、灯光和材质槽索引继续使用同目录 JSON。
+
+在 Unity 项目窗口选中 usd/Vehicle.usda，执行 Assets > Vehicles >
 Import Selected v3 USD Vehicle 生成或更新吉利星愿-USD预制体。打开现有验收场景，
-进入 Play 后在「车型」页选择「吉利星愿-USD」。GLB 版也在同一场景中供对照。
-需要从原 GLB 重跑拆分时，Tools/convert_vehicle_usda.py 可输出到一个空目录，
-依赖 Python 3.12、usd-core 和 numpy。
+进入 Play 后在「车型」页选择「吉利星愿-USD」，也可切回 GLB 版对照。
+从源 GLB 重建时用 Tools/convert_vehicle_usda.py，指定空输出目录。
+该脚本依赖 Python 3.12、usd-core 和 numpy，源名称对照保存在
+Tools/vehicle_usd_names/吉利星愿.json。
 
 // todo 门把手指槽和原模型有区别 比如没有下半部分凸唇 下半部分弧度也不一致
