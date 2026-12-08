@@ -2032,7 +2032,7 @@
     }
   },
   "gamePhysics": {
-    "prefab": "Assets/Game/Vehicles/吉利星愿.prefab",
+    "prefab": "Assets/Vehicles/吉利星愿/Unity/Vehicle.prefab",
     "massKg": null,
     "centerOfMassM": null,
     "inertiaTensorKgM2": null,
