@@ -216,7 +216,7 @@
     }
   },
   "model": {
-    "file": "usd/Vehicle.usda",
+    "file": "USD/Vehicle.usda",
     "root": "Vehicle",
     "coordinateSpace": "unityMeters",
     "profile": "visual",
@@ -243,11 +243,11 @@
       },
       "WheelVisuals": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals"
+        "path": "Vehicle/WheelVisuals"
       },
       "BrakeVisuals": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals"
+        "path": "Vehicle/BrakeVisuals"
       },
       "BodyShell": {
         "state": "separate",
@@ -271,19 +271,19 @@
       },
       "X_ChargePortHingeBracket": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/ChargePort/X_ChargePortHingeBracket"
+        "path": "Vehicle/Bodywork/BodyShell/ChargePort/ChargePortHingeBracket"
       },
       "X_ChargePortHingePin": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/ChargePort/X_ChargePortHingePin"
+        "path": "Vehicle/Bodywork/BodyShell/ChargePort/ChargePortHingePin"
       },
       "X_ChargePortHingeArm": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/ChargePortDoor/X_ChargePortHingeArm"
+        "path": "Vehicle/Bodywork/BodyShell/ChargePortDoor/ChargePortHingeArm"
       },
       "X_ChargePortLidMount": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/ChargePortDoor/X_ChargePortLidMount"
+        "path": "Vehicle/Bodywork/BodyShell/ChargePortDoor/ChargePortLidMount"
       },
       "Hood": {
         "state": "separate",
@@ -295,7 +295,7 @@
       },
       "HoodSkin": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hood/HoodSkin"
+        "path": "Vehicle/Bodywork/Hood/Hood_Skin"
       },
       "HoodLatch": {
         "state": "separate",
@@ -303,7 +303,7 @@
       },
       "HatchSkin": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/HatchSkin"
+        "path": "Vehicle/Bodywork/Hatch/Hatch_Skin"
       },
       "Glass_Rear": {
         "state": "separate",
@@ -312,10 +312,6 @@
       "Glass_Windshield": {
         "state": "separate",
         "path": "Vehicle/Bodywork/BodyShell/Glass_Windshield"
-      },
-      "SuspensionDisplay": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Underbody/SuspensionDisplay"
       },
       "Headliner": {
         "state": "separate",
@@ -335,11 +331,11 @@
       },
       "X_SunVisorMount_L": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Interior/Headliner/X_SunVisorMount_L"
+        "path": "Vehicle/Bodywork/Interior/Headliner/SunVisorMount_L"
       },
       "X_SunVisorMount_R": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Interior/Headliner/X_SunVisorMount_R"
+        "path": "Vehicle/Bodywork/Interior/Headliner/SunVisorMount_R"
       },
       "Dashboard": {
         "state": "separate",
@@ -429,257 +425,241 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_FL"
       },
-      "DoorSkin_FL": {
+      "Door_FL_Shell": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/DoorSkin_FL"
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_Shell"
       },
-      "Glass_FL": {
+      "Door_FL_Glass_001": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/Glass_FL"
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_Glass_001"
       },
-      "DoorHandleOuterAssembly_FL": {
+      "Door_FL_ExteriorHandle": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/DoorHandleOuterAssembly_FL"
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_ExteriorHandle"
       },
-      "DoorHandlePocket_FL": {
+      "X_Door_FL_ExteriorHandlePocket": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/DoorHandleOuterAssembly_FL/DoorHandlePocket_FL"
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_ExteriorHandle/Pocket"
       },
-      "DoorHandleOuter_FL": {
+      "X_Door_FL_ExteriorHandleLever": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/DoorHandleOuterAssembly_FL/DoorHandleOuter_FL"
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_ExteriorHandle/Lever"
       },
-      "X_DoorHandleLinkage_FL": {
+      "X_Door_FL_ExteriorHandleLinkage": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/DoorHandleOuterAssembly_FL/DoorHandleOuter_FL/X_DoorHandleLinkage_FL"
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_ExteriorHandle/Lever/Linkage"
       },
-      "DoorHandleInner_FL": {
+      "Door_FL_InteriorHandle": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/DoorHandleInner_FL"
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_InteriorHandle"
       },
-      "DoorInnerTrim_FL": {
-        "state": "shared",
-        "owner": "Door_FL"
+      "Door_FL_InteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_InteriorTrim_001"
       },
       "Wheel_FL": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_FL"
+        "path": "Vehicle/WheelVisuals/Wheel_FL"
       },
-      "Tire_FL": {
+      "Wheel_FL_Tire": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_FL/Tire_FL"
+        "path": "Vehicle/WheelVisuals/Wheel_FL/Wheel_FL_Tire"
       },
-      "Rim_FL": {
+      "Wheel_FL_Wheel": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_FL/Rim_FL"
+        "path": "Vehicle/WheelVisuals/Wheel_FL/Wheel_FL_Wheel"
       },
-      "BrakeCarrier_FL": {
+      "Brake_FL": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_FL"
+        "path": "Vehicle/BrakeVisuals/Brake_FL"
       },
-      "HubRotor_FL": {
+      "Brake_FL_Disc": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_FL/HubRotor_FL"
+        "path": "Vehicle/BrakeVisuals/Brake_FL/Brake_FL_Disc"
       },
-      "BrakeDisc_FL": {
+      "Brake_FL_Caliper": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_FL/HubRotor_FL/BrakeDisc_FL"
-      },
-      "Caliper_FL": {
-        "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_FL/Caliper_FL"
+        "path": "Vehicle/BrakeVisuals/Brake_FL/Brake_FL_Caliper"
       },
       "Door_FR": {
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_FR"
       },
-      "DoorSkin_FR": {
+      "Door_FR_Shell": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/DoorSkin_FR"
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_Shell"
       },
-      "Glass_FR": {
+      "Door_FR_Glass_001": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/Glass_FR"
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_Glass_001"
       },
-      "DoorHandleOuterAssembly_FR": {
+      "Door_FR_ExteriorHandle": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/DoorHandleOuterAssembly_FR"
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_ExteriorHandle"
       },
-      "DoorHandlePocket_FR": {
+      "X_Door_FR_ExteriorHandlePocket": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/DoorHandleOuterAssembly_FR/DoorHandlePocket_FR"
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_ExteriorHandle/Pocket"
       },
-      "DoorHandleOuter_FR": {
+      "X_Door_FR_ExteriorHandleLever": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/DoorHandleOuterAssembly_FR/DoorHandleOuter_FR"
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_ExteriorHandle/Lever"
       },
-      "X_DoorHandleLinkage_FR": {
+      "X_Door_FR_ExteriorHandleLinkage": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/DoorHandleOuterAssembly_FR/DoorHandleOuter_FR/X_DoorHandleLinkage_FR"
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_ExteriorHandle/Lever/Linkage"
       },
-      "DoorHandleInner_FR": {
+      "Door_FR_InteriorHandle": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/DoorHandleInner_FR"
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_InteriorHandle"
       },
-      "DoorInnerTrim_FR": {
-        "state": "shared",
-        "owner": "Door_FR"
+      "Door_FR_InteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_InteriorTrim_001"
       },
       "Wheel_FR": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_FR"
+        "path": "Vehicle/WheelVisuals/Wheel_FR"
       },
-      "Tire_FR": {
+      "Wheel_FR_Tire": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_FR/Tire_FR"
+        "path": "Vehicle/WheelVisuals/Wheel_FR/Wheel_FR_Tire"
       },
-      "Rim_FR": {
+      "Wheel_FR_Wheel": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_FR/Rim_FR"
+        "path": "Vehicle/WheelVisuals/Wheel_FR/Wheel_FR_Wheel"
       },
-      "BrakeCarrier_FR": {
+      "Brake_FR": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_FR"
+        "path": "Vehicle/BrakeVisuals/Brake_FR"
       },
-      "HubRotor_FR": {
+      "Brake_FR_Disc": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_FR/HubRotor_FR"
+        "path": "Vehicle/BrakeVisuals/Brake_FR/Brake_FR_Disc"
       },
-      "BrakeDisc_FR": {
+      "Brake_FR_Caliper": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_FR/HubRotor_FR/BrakeDisc_FR"
-      },
-      "Caliper_FR": {
-        "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_FR/Caliper_FR"
+        "path": "Vehicle/BrakeVisuals/Brake_FR/Brake_FR_Caliper"
       },
       "Door_RL": {
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_RL"
       },
-      "DoorSkin_RL": {
+      "Door_RL_Shell": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RL/DoorSkin_RL"
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_Shell"
       },
-      "Glass_RL": {
+      "Door_RL_Glass_001": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RL/Glass_RL"
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_Glass_001"
       },
-      "DoorHandleOuterAssembly_RL": {
+      "Door_RL_ExteriorHandle": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RL/DoorHandleOuterAssembly_RL"
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_ExteriorHandle"
       },
-      "DoorHandlePocket_RL": {
+      "X_Door_RL_ExteriorHandlePocket": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RL/DoorHandleOuterAssembly_RL/DoorHandlePocket_RL"
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_ExteriorHandle/Pocket"
       },
-      "DoorHandleOuter_RL": {
+      "X_Door_RL_ExteriorHandleLever": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RL/DoorHandleOuterAssembly_RL/DoorHandleOuter_RL"
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_ExteriorHandle/Lever"
       },
-      "X_DoorHandleLinkage_RL": {
+      "X_Door_RL_ExteriorHandleLinkage": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RL/DoorHandleOuterAssembly_RL/DoorHandleOuter_RL/X_DoorHandleLinkage_RL"
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_ExteriorHandle/Lever/Linkage"
       },
-      "DoorHandleInner_RL": {
+      "Door_RL_InteriorHandle": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RL/DoorHandleInner_RL"
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_InteriorHandle"
       },
-      "DoorInnerTrim_RL": {
-        "state": "shared",
-        "owner": "Door_RL"
+      "Door_RL_InteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_InteriorTrim_001"
       },
       "Wheel_RL": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_RL"
+        "path": "Vehicle/WheelVisuals/Wheel_RL"
       },
-      "Tire_RL": {
+      "Wheel_RL_Tire": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_RL/Tire_RL"
+        "path": "Vehicle/WheelVisuals/Wheel_RL/Wheel_RL_Tire"
       },
-      "Rim_RL": {
+      "Wheel_RL_Wheel": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_RL/Rim_RL"
+        "path": "Vehicle/WheelVisuals/Wheel_RL/Wheel_RL_Wheel"
       },
-      "BrakeCarrier_RL": {
+      "Brake_RL": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_RL"
+        "path": "Vehicle/BrakeVisuals/Brake_RL"
       },
-      "HubRotor_RL": {
+      "Brake_RL_Disc": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_RL/HubRotor_RL"
+        "path": "Vehicle/BrakeVisuals/Brake_RL/Brake_RL_Disc"
       },
-      "BrakeDisc_RL": {
+      "Brake_RL_Caliper": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_RL/HubRotor_RL/BrakeDisc_RL"
-      },
-      "Caliper_RL": {
-        "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_RL/Caliper_RL"
+        "path": "Vehicle/BrakeVisuals/Brake_RL/Brake_RL_Caliper"
       },
       "Door_RR": {
         "state": "separate",
         "path": "Vehicle/Bodywork/Door_RR"
       },
-      "DoorSkin_RR": {
+      "Door_RR_Shell": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RR/DoorSkin_RR"
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_Shell"
       },
-      "Glass_RR": {
+      "Door_RR_Glass_001": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RR/Glass_RR"
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_Glass_001"
       },
-      "DoorHandleOuterAssembly_RR": {
+      "Door_RR_ExteriorHandle": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RR/DoorHandleOuterAssembly_RR"
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_ExteriorHandle"
       },
-      "DoorHandlePocket_RR": {
+      "X_Door_RR_ExteriorHandlePocket": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RR/DoorHandleOuterAssembly_RR/DoorHandlePocket_RR"
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_ExteriorHandle/Pocket"
       },
-      "DoorHandleOuter_RR": {
+      "X_Door_RR_ExteriorHandleLever": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RR/DoorHandleOuterAssembly_RR/DoorHandleOuter_RR"
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_ExteriorHandle/Lever"
       },
-      "X_DoorHandleLinkage_RR": {
+      "X_Door_RR_ExteriorHandleLinkage": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RR/DoorHandleOuterAssembly_RR/DoorHandleOuter_RR/X_DoorHandleLinkage_RR"
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_ExteriorHandle/Lever/Linkage"
       },
-      "DoorHandleInner_RR": {
+      "Door_RR_InteriorHandle": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_RR/DoorHandleInner_RR"
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_InteriorHandle"
       },
-      "DoorInnerTrim_RR": {
-        "state": "shared",
-        "owner": "Door_RR"
+      "Door_RR_InteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_InteriorTrim_001"
       },
       "Wheel_RR": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_RR"
+        "path": "Vehicle/WheelVisuals/Wheel_RR"
       },
-      "Tire_RR": {
+      "Wheel_RR_Tire": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_RR/Tire_RR"
+        "path": "Vehicle/WheelVisuals/Wheel_RR/Wheel_RR_Tire"
       },
-      "Rim_RR": {
+      "Wheel_RR_Wheel": {
         "state": "separate",
-        "path": "Vehicle/Wheel visuals/Wheel_RR/Rim_RR"
+        "path": "Vehicle/WheelVisuals/Wheel_RR/Wheel_RR_Wheel"
       },
-      "BrakeCarrier_RR": {
+      "Brake_RR": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_RR"
+        "path": "Vehicle/BrakeVisuals/Brake_RR"
       },
-      "HubRotor_RR": {
+      "Brake_RR_Disc": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_RR/HubRotor_RR"
+        "path": "Vehicle/BrakeVisuals/Brake_RR/Brake_RR_Disc"
       },
-      "BrakeDisc_RR": {
+      "Brake_RR_Caliper": {
         "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_RR/HubRotor_RR/BrakeDisc_RR"
-      },
-      "Caliper_RR": {
-        "state": "separate",
-        "path": "Vehicle/Brake visuals/BrakeCarrier_RR/Caliper_RR"
+        "path": "Vehicle/BrakeVisuals/Brake_RR/Brake_RR_Caliper"
       },
       "Mirror_L": {
         "state": "separate",
@@ -699,7 +679,7 @@
       },
       "SideTurnLamp_L.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/Mirror_L/MirrorHead_L/SideTurnLamp_L/LampEmitter"
+        "path": "Vehicle/Bodywork/Door_FL/Mirror_L/MirrorHead_L/SideTurnLamp_L/SideTurnLamp_L_Emitter"
       },
       "Mirror_R": {
         "state": "separate",
@@ -719,7 +699,7 @@
       },
       "SideTurnLamp_R.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/Mirror_R/MirrorHead_R/SideTurnLamp_R/LampEmitter"
+        "path": "Vehicle/Bodywork/Door_FR/Mirror_R/MirrorHead_R/SideTurnLamp_R/SideTurnLamp_R_Emitter"
       },
       "FrontWiper_L": {
         "state": "separate",
@@ -763,7 +743,7 @@
       },
       "FrontDayLamp_L.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontDayLamp_L/LampEmitter"
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontDayLamp_L/FrontDayLamp_L_Emitter"
       },
       "FrontTurnLamp_L": {
         "state": "separate",
@@ -771,11 +751,11 @@
       },
       "FrontTurnLamp_L.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontTurnLamp_L/LampEmitter"
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontTurnLamp_L/FrontTurnLamp_L_Emitter"
       },
       "HeadLamp_L.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/LampEmitter"
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_Emitter"
       },
       "Mount_LowBeam_L": {
         "state": "anchor",
@@ -787,11 +767,11 @@
       },
       "HeadLamp_L.LampLens": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/LampLens"
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_Lens"
       },
       "HeadLamp_L.LampHousing": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/LampHousing"
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_Housing"
       },
       "HeadLamp_R": {
         "state": "separate",
@@ -803,7 +783,7 @@
       },
       "FrontDayLamp_R.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontDayLamp_R/LampEmitter"
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontDayLamp_R/FrontDayLamp_R_Emitter"
       },
       "FrontTurnLamp_R": {
         "state": "separate",
@@ -811,11 +791,11 @@
       },
       "FrontTurnLamp_R.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontTurnLamp_R/LampEmitter"
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontTurnLamp_R/FrontTurnLamp_R_Emitter"
       },
       "HeadLamp_R.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/LampEmitter"
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_Emitter"
       },
       "Mount_LowBeam_R": {
         "state": "anchor",
@@ -827,11 +807,11 @@
       },
       "HeadLamp_R.LampLens": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/LampLens"
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_Lens"
       },
       "HeadLamp_R.LampHousing": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/LampHousing"
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_Housing"
       },
       "TailOuter_R": {
         "state": "separate",
@@ -839,19 +819,19 @@
       },
       "X_RearTurnEmitter_R": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/X_RearTurnEmitter_R"
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/RearTurnEmitter_R"
       },
       "TailOuter_R.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/LampEmitter"
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_Emitter"
       },
       "TailOuter_R.LampLens": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/LampLens"
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_Lens"
       },
       "TailOuter_R.LampHousing": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/LampHousing"
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_Housing"
       },
       "TailOuter_L": {
         "state": "separate",
@@ -859,19 +839,19 @@
       },
       "X_RearTurnEmitter_L": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/X_RearTurnEmitter_L"
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/RearTurnEmitter_L"
       },
       "TailOuter_L.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/LampEmitter"
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_Emitter"
       },
       "TailOuter_L.LampLens": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/LampLens"
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_Lens"
       },
       "TailOuter_L.LampHousing": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/LampHousing"
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_Housing"
       },
       "TailInner_R": {
         "state": "separate",
@@ -879,19 +859,19 @@
       },
       "X_RearFogEmitter_R": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/TailInner_R/X_RearFogEmitter_R"
+        "path": "Vehicle/Bodywork/Hatch/TailInner_R/RearFogEmitter_R"
       },
       "TailInner_R.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/TailInner_R/LampEmitter"
+        "path": "Vehicle/Bodywork/Hatch/TailInner_R/TailInner_R_Emitter"
       },
       "TailInner_R.LampLens": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/TailInner_R/LampLens"
+        "path": "Vehicle/Bodywork/Hatch/TailInner_R/TailInner_R_Lens"
       },
       "TailInner_R.LampHousing": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/TailInner_R/LampHousing"
+        "path": "Vehicle/Bodywork/Hatch/TailInner_R/TailInner_R_Housing"
       },
       "TailInner_L": {
         "state": "separate",
@@ -899,19 +879,19 @@
       },
       "X_ReverseEmitter_L": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/TailInner_L/X_ReverseEmitter_L"
+        "path": "Vehicle/Bodywork/Hatch/TailInner_L/ReverseEmitter_L"
       },
       "TailInner_L.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/TailInner_L/LampEmitter"
+        "path": "Vehicle/Bodywork/Hatch/TailInner_L/TailInner_L_Emitter"
       },
       "TailInner_L.LampLens": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/TailInner_L/LampLens"
+        "path": "Vehicle/Bodywork/Hatch/TailInner_L/TailInner_L_Lens"
       },
       "TailInner_L.LampHousing": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/TailInner_L/LampHousing"
+        "path": "Vehicle/Bodywork/Hatch/TailInner_L/TailInner_L_Housing"
       },
       "HighStopLamp": {
         "state": "separate",
@@ -919,7 +899,39 @@
       },
       "HighStopLamp.LampEmitter": {
         "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/HighStopLamp/LampEmitter"
+        "path": "Vehicle/Bodywork/Hatch/HighStopLamp/HighStopLamp_Emitter"
+      },
+      "Door_FL_InteriorTrim_002": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_InteriorTrim_002"
+      },
+      "Door_FR_InteriorTrim_002": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_InteriorTrim_002"
+      },
+      "Door_RL_InteriorTrim_002": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_InteriorTrim_002"
+      },
+      "Door_RR_InteriorTrim_002": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_InteriorTrim_002"
+      },
+      "Suspension_FL": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/Suspension_FL"
+      },
+      "Suspension_FR": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/Suspension_FR"
+      },
+      "Suspension_RL": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/Suspension_RL"
+      },
+      "Suspension_RR": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/Suspension_RR"
       }
     },
     "wheels": {
@@ -1176,16 +1188,16 @@
         "minM": -0.07,
         "maxM": 0.07
       },
-      "Glass_FL.Slide": {
+      "Door_FL_Glass_001.Slide": {
         "kind": "clip",
-        "target": "Glass_FL",
+        "target": "Door_FL_Glass_001",
         "openClip": "Glass_FLLower",
         "reverseClose": true,
         "durationS": 1.15
       },
-      "DoorHandleOuter_FL.Open": {
+      "X_Door_FL_ExteriorHandleLever.Open": {
         "kind": "revolute",
-        "target": "DoorHandleOuter_FL",
+        "target": "X_Door_FL_ExteriorHandleLever",
         "frame": {
           "pivotM": [
             0,
@@ -1202,9 +1214,9 @@
         "minDeg": 0,
         "maxDeg": 28
       },
-      "DoorHandleInner_FL.Press": {
+      "Door_FL_InteriorHandle.Press": {
         "kind": "revolute",
-        "target": "DoorHandleInner_FL",
+        "target": "Door_FL_InteriorHandle",
         "frame": {
           "pivotM": [
             0,
@@ -1221,16 +1233,16 @@
         "minDeg": 0,
         "maxDeg": 25
       },
-      "Glass_FR.Slide": {
+      "Door_FR_Glass_001.Slide": {
         "kind": "clip",
-        "target": "Glass_FR",
+        "target": "Door_FR_Glass_001",
         "openClip": "Glass_FRLower",
         "reverseClose": true,
         "durationS": 1.15
       },
-      "DoorHandleOuter_FR.Open": {
+      "X_Door_FR_ExteriorHandleLever.Open": {
         "kind": "revolute",
-        "target": "DoorHandleOuter_FR",
+        "target": "X_Door_FR_ExteriorHandleLever",
         "frame": {
           "pivotM": [
             0,
@@ -1247,9 +1259,9 @@
         "minDeg": 0,
         "maxDeg": 28
       },
-      "DoorHandleInner_FR.Press": {
+      "Door_FR_InteriorHandle.Press": {
         "kind": "revolute",
-        "target": "DoorHandleInner_FR",
+        "target": "Door_FR_InteriorHandle",
         "frame": {
           "pivotM": [
             0,
@@ -1266,16 +1278,16 @@
         "minDeg": 0,
         "maxDeg": 25
       },
-      "Glass_RL.Slide": {
+      "Door_RL_Glass_001.Slide": {
         "kind": "clip",
-        "target": "Glass_RL",
+        "target": "Door_RL_Glass_001",
         "openClip": "Glass_RLLower",
         "reverseClose": true,
         "durationS": 1.15
       },
-      "DoorHandleOuter_RL.Open": {
+      "X_Door_RL_ExteriorHandleLever.Open": {
         "kind": "revolute",
-        "target": "DoorHandleOuter_RL",
+        "target": "X_Door_RL_ExteriorHandleLever",
         "frame": {
           "pivotM": [
             0,
@@ -1292,9 +1304,9 @@
         "minDeg": 0,
         "maxDeg": 28
       },
-      "DoorHandleInner_RL.Press": {
+      "Door_RL_InteriorHandle.Press": {
         "kind": "revolute",
-        "target": "DoorHandleInner_RL",
+        "target": "Door_RL_InteriorHandle",
         "frame": {
           "pivotM": [
             0,
@@ -1311,16 +1323,16 @@
         "minDeg": 0,
         "maxDeg": 25
       },
-      "Glass_RR.Slide": {
+      "Door_RR_Glass_001.Slide": {
         "kind": "clip",
-        "target": "Glass_RR",
+        "target": "Door_RR_Glass_001",
         "openClip": "Glass_RRLower",
         "reverseClose": true,
         "durationS": 1.15
       },
-      "DoorHandleOuter_RR.Open": {
+      "X_Door_RR_ExteriorHandleLever.Open": {
         "kind": "revolute",
-        "target": "DoorHandleOuter_RR",
+        "target": "X_Door_RR_ExteriorHandleLever",
         "frame": {
           "pivotM": [
             0,
@@ -1337,9 +1349,9 @@
         "minDeg": 0,
         "maxDeg": 28
       },
-      "DoorHandleInner_RR.Press": {
+      "Door_RR_InteriorHandle.Press": {
         "kind": "revolute",
-        "target": "DoorHandleInner_RR",
+        "target": "Door_RR_InteriorHandle",
         "frame": {
           "pivotM": [
             0,
@@ -1593,19 +1605,19 @@
       }
     },
     "windowTravel": {
-      "Glass_FL": {
+      "Door_FL_Glass_001": {
         "loweredPosition": "fullyStowed",
         "verticalDropMm": 490
       },
-      "Glass_FR": {
+      "Door_FR_Glass_001": {
         "loweredPosition": "fullyStowed",
         "verticalDropMm": 490
       },
-      "Glass_RL": {
+      "Door_RL_Glass_001": {
         "loweredPosition": "fullyStowed",
         "verticalDropMm": 452
       },
-      "Glass_RR": {
+      "Door_RR_Glass_001": {
         "loweredPosition": "fullyStowed",
         "verticalDropMm": 452
       }
@@ -1618,7 +1630,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/Door_FL/Mirror_L/MirrorHead_L/SideTurnLamp_L/LampEmitter",
+            "path": "Vehicle/Bodywork/Door_FL/Mirror_L/MirrorHead_L/SideTurnLamp_L/SideTurnLamp_L_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1638,7 +1650,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/Door_FR/Mirror_R/MirrorHead_R/SideTurnLamp_R/LampEmitter",
+            "path": "Vehicle/Bodywork/Door_FR/Mirror_R/MirrorHead_R/SideTurnLamp_R/SideTurnLamp_R_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1658,7 +1670,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontDayLamp_L/LampEmitter",
+            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontDayLamp_L/FrontDayLamp_L_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1678,7 +1690,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontTurnLamp_L/LampEmitter",
+            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontTurnLamp_L/FrontTurnLamp_L_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1698,7 +1710,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/LampEmitter",
+            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1726,7 +1738,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/LampEmitter",
+            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1755,7 +1767,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontDayLamp_R/LampEmitter",
+            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontDayLamp_R/FrontDayLamp_R_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1775,7 +1787,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontTurnLamp_R/LampEmitter",
+            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontTurnLamp_R/FrontTurnLamp_R_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1795,7 +1807,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/LampEmitter",
+            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1823,7 +1835,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/LampEmitter",
+            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1852,7 +1864,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/X_RearTurnEmitter_R",
+            "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/RearTurnEmitter_R",
             "primitiveIndices": [
               0
             ],
@@ -1873,7 +1885,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/LampEmitter",
+            "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1886,7 +1898,7 @@
           },
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/TailInner_R/LampEmitter",
+            "path": "Vehicle/Bodywork/Hatch/TailInner_R/TailInner_R_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1906,7 +1918,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/X_RearTurnEmitter_L",
+            "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/RearTurnEmitter_L",
             "primitiveIndices": [
               0
             ],
@@ -1927,7 +1939,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/LampEmitter",
+            "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1940,7 +1952,7 @@
           },
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/TailInner_L/LampEmitter",
+            "path": "Vehicle/Bodywork/Hatch/TailInner_L/TailInner_L_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -1960,7 +1972,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/TailInner_R/X_RearFogEmitter_R",
+            "path": "Vehicle/Bodywork/Hatch/TailInner_R/RearFogEmitter_R",
             "primitiveIndices": [
               0
             ],
@@ -1980,7 +1992,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/TailInner_L/X_ReverseEmitter_L",
+            "path": "Vehicle/Bodywork/Hatch/TailInner_L/ReverseEmitter_L",
             "primitiveIndices": [
               0
             ],
@@ -2000,7 +2012,7 @@
         "targets": [
           {
             "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/HighStopLamp/LampEmitter",
+            "path": "Vehicle/Bodywork/Hatch/HighStopLamp/HighStopLamp_Emitter",
             "primitiveIndices": [
               0
             ],
@@ -2086,7 +2098,7 @@
       "ex2Showroom": {
         "title": "吉利 EX2 数字展厅与留档原始几何",
         "url": "https://global.geely.com/digital/3d/en/ex2",
-        "archive": "Assets/Vehicles/吉利星愿/raw/吉利星愿.zip"
+        "archive": "Raw/吉利星愿.zip"
       },
       "ex2Hazards": {
         "title": "EX2 实车双闪与尾门开启对照，约 0:45–0:53",
@@ -2104,12 +2116,6 @@
       "xingyuanHandleVideo": {
         "title": "早期吉利星愿 410KM 探索+ 版实车开门近景，约 22–24 秒",
         "url": "https://www.bilibili.com/video/BV1VJ1kYFEcC/?t=22"
-      },
-      "xingyuanHandleAssemblyPhotos": {
-        "title": "用户提供的星愿外把手总成拆件照片，含盖板、指槽和背面两只连接柱"
-      },
-      "xingyuanDoorHandlePhotos": {
-        "title": "用户提供的星愿车门拆件照片两张，含门把手拆下后的钣金开口近景"
       },
       "xingyuanDetails": {
         "title": "2024 年星愿实车外观细节，含门把手、充电盖和高位灯点亮照片",
@@ -2153,7 +2159,8 @@
       },
       "/roadSpec/closures/Door_FL/maxOpenAngleDeg": {
         "status": "unknown",
-        "sources": []
+        "sources": [],
+        "method": "See the vehicle README for evidence awaiting archival."
       },
       "/gamePhysics/panelTuning/Door_FL/maxOpenAngleDeg": {
         "status": "gameTuned",
@@ -2169,7 +2176,8 @@
       },
       "/roadSpec/closures/Door_FR/maxOpenAngleDeg": {
         "status": "unknown",
-        "sources": []
+        "sources": [],
+        "method": "See the vehicle README for evidence awaiting archival."
       },
       "/gamePhysics/panelTuning/Door_FR/maxOpenAngleDeg": {
         "status": "gameTuned",
@@ -2185,7 +2193,8 @@
       },
       "/roadSpec/closures/Door_RL/maxOpenAngleDeg": {
         "status": "unknown",
-        "sources": []
+        "sources": [],
+        "method": "See the vehicle README for evidence awaiting archival."
       },
       "/gamePhysics/panelTuning/Door_RL/maxOpenAngleDeg": {
         "status": "gameTuned",
@@ -2201,7 +2210,8 @@
       },
       "/roadSpec/closures/Door_RR/maxOpenAngleDeg": {
         "status": "unknown",
-        "sources": []
+        "sources": [],
+        "method": "See the vehicle README for evidence awaiting archival."
       },
       "/gamePhysics/panelTuning/Door_RR/maxOpenAngleDeg": {
         "status": "gameTuned",
@@ -2414,25 +2424,23 @@
         ],
         "method": "按可辨识的源零件、接缝和局部姿态标定的验收用动作。"
       },
-      "/model/joints/Glass_FL.Slide": {
+      "/model/joints/Door_FL_Glass_001.Slide": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
         "method": "前门玻璃按原网格在门内收纳，采用前移、外移、下行与倾转的 GLB 轨道；前窗提早向车头移动，避免后缘在中途越出门框。节点垂向移动 490 mm。"
       },
-      "/model/parts/DoorHandleOuterAssembly_FL": {
+      "/model/parts/Door_FL_ExteriorHandle": {
         "status": "gameTuned",
         "sources": [
-          "xingyuanDoorHandlePhotos",
           "ex2Showroom"
         ],
         "method": "参考左前门拆件照片重建圆角开口，按左右门皮分别贴合。圆滑的通孔留在门皮，固定指槽和活动拉手随总成取下。"
       },
-      "/model/joints/DoorHandleOuter_FL.Open": {
+      "/model/joints/X_Door_FL_ExteriorHandleLever.Open": {
         "status": "gameTuned",
         "sources": [
-          "xingyuanHandleAssemblyPhotos",
           "xingyuanHandleVideo",
           "ex2HandleManual",
           "xingyuanDetails",
@@ -2440,32 +2448,30 @@
         ],
         "method": "拆件照片可见两只沿长边分布的 U 形连接柱和共用横轴。指槽下半保留既有曲面，上半给连接柱留出行程。左右轴按门皮和盖板闭合、翻开间隙拟合，28° 为 Unity 预览行程。"
       },
-      "/model/joints/DoorHandleInner_FL.Press": {
+      "/model/joints/Door_FL_InteriorHandle.Press": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
         "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。按反馈将验收行程增至 25°。"
       },
-      "/model/joints/Glass_FR.Slide": {
+      "/model/joints/Door_FR_Glass_001.Slide": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
         "method": "前门玻璃按原网格在门内收纳，采用前移、外移、下行与倾转的 GLB 轨道；前窗提早向车头移动，避免后缘在中途越出门框。节点垂向移动 490 mm。"
       },
-      "/model/parts/DoorHandleOuterAssembly_FR": {
+      "/model/parts/Door_FR_ExteriorHandle": {
         "status": "gameTuned",
         "sources": [
-          "xingyuanDoorHandlePhotos",
           "ex2Showroom"
         ],
         "method": "参考左前门拆件照片重建圆角开口，按左右门皮分别贴合。圆滑的通孔留在门皮，固定指槽和活动拉手随总成取下。"
       },
-      "/model/joints/DoorHandleOuter_FR.Open": {
+      "/model/joints/X_Door_FR_ExteriorHandleLever.Open": {
         "status": "gameTuned",
         "sources": [
-          "xingyuanHandleAssemblyPhotos",
           "xingyuanHandleVideo",
           "ex2HandleManual",
           "xingyuanDetails",
@@ -2473,32 +2479,30 @@
         ],
         "method": "拆件照片可见两只沿长边分布的 U 形连接柱和共用横轴。指槽下半保留既有曲面，上半给连接柱留出行程。左右轴按门皮和盖板闭合、翻开间隙拟合，28° 为 Unity 预览行程。"
       },
-      "/model/joints/DoorHandleInner_FR.Press": {
+      "/model/joints/Door_FR_InteriorHandle.Press": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
         "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。按反馈将验收行程增至 25°。"
       },
-      "/model/joints/Glass_RL.Slide": {
+      "/model/joints/Door_RL_Glass_001.Slide": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
         "method": "后门玻璃按原网格在门内收纳，沿 GLB 轨道下行并向车头偏移 62 mm 避开轮拱，叠加侧向倾转；玻璃节点垂向移动 452 mm。"
       },
-      "/model/parts/DoorHandleOuterAssembly_RL": {
+      "/model/parts/Door_RL_ExteriorHandle": {
         "status": "gameTuned",
         "sources": [
-          "xingyuanDoorHandlePhotos",
           "ex2Showroom"
         ],
         "method": "按本车后门原指槽轮廓重建开口，沿用前门拆件照片的分件方式。圆滑的通孔留在门皮，固定指槽和活动拉手随总成取下。"
       },
-      "/model/joints/DoorHandleOuter_RL.Open": {
+      "/model/joints/X_Door_RL_ExteriorHandleLever.Open": {
         "status": "gameTuned",
         "sources": [
-          "xingyuanHandleAssemblyPhotos",
           "xingyuanHandleVideo",
           "ex2HandleManual",
           "xingyuanDetails",
@@ -2506,32 +2510,30 @@
         ],
         "method": "拆件照片可见两只沿长边分布的 U 形连接柱和共用横轴。指槽下半保留既有曲面，上半给连接柱留出行程。左右轴按门皮和盖板闭合、翻开间隙拟合，28° 为 Unity 预览行程。"
       },
-      "/model/joints/DoorHandleInner_RL.Press": {
+      "/model/joints/Door_RL_InteriorHandle.Press": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
         "method": "银色开门拉手的前端向乘员舱扣动，后端为铰接侧。按反馈将验收行程增至 25°。"
       },
-      "/model/joints/Glass_RR.Slide": {
+      "/model/joints/Door_RR_Glass_001.Slide": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
         ],
         "method": "后门玻璃按原网格在门内收纳，沿 GLB 轨道下行并向车头偏移 62 mm 避开轮拱，叠加侧向倾转；玻璃节点垂向移动 452 mm。"
       },
-      "/model/parts/DoorHandleOuterAssembly_RR": {
+      "/model/parts/Door_RR_ExteriorHandle": {
         "status": "gameTuned",
         "sources": [
-          "xingyuanDoorHandlePhotos",
           "ex2Showroom"
         ],
         "method": "按本车后门原指槽轮廓重建开口，沿用前门拆件照片的分件方式。圆滑的通孔留在门皮，固定指槽和活动拉手随总成取下。"
       },
-      "/model/joints/DoorHandleOuter_RR.Open": {
+      "/model/joints/X_Door_RR_ExteriorHandleLever.Open": {
         "status": "gameTuned",
         "sources": [
-          "xingyuanHandleAssemblyPhotos",
           "xingyuanHandleVideo",
           "ex2HandleManual",
           "xingyuanDetails",
@@ -2539,7 +2541,7 @@
         ],
         "method": "拆件照片可见两只沿长边分布的 U 形连接柱和共用横轴。指槽下半保留既有曲面，上半给连接柱留出行程。左右轴按门皮和盖板闭合、翻开间隙拟合，28° 为 Unity 预览行程。"
       },
-      "/model/joints/DoorHandleInner_RR.Press": {
+      "/model/joints/Door_RR_InteriorHandle.Press": {
         "status": "gameTuned",
         "sources": [
           "ex2Showroom"
@@ -2623,28 +2625,28 @@
         ],
         "method": "按可辨识的源零件、接缝和局部姿态标定的验收用动作。"
       },
-      "/model/parts/Caliper_FL": {
+      "/model/parts/Brake_FL_Caliper": {
         "status": "inferred",
         "sources": [
           "ex2Showroom"
         ],
         "method": "原轮圈内两个 Brushed Silver 连通岛分别 2221 和 1105 面。制动盘为独立圆环。卡钳改挂非滚转支架，不改闭合几何。"
       },
-      "/model/parts/Caliper_FR": {
+      "/model/parts/Brake_FR_Caliper": {
         "status": "inferred",
         "sources": [
           "ex2Showroom"
         ],
         "method": "原轮圈内两个 Brushed Silver 连通岛分别 2221 和 1105 面。制动盘为独立圆环。卡钳改挂非滚转支架，不改闭合几何。"
       },
-      "/model/parts/Caliper_RL": {
+      "/model/parts/Brake_RL_Caliper": {
         "status": "inferred",
         "sources": [
           "ex2Showroom"
         ],
         "method": "原轮圈内两个 Brushed Silver 连通岛分别 2221 和 1105 面。制动盘为独立圆环。卡钳改挂非滚转支架，不改闭合几何。"
       },
-      "/model/parts/Caliper_RR": {
+      "/model/parts/Brake_RR_Caliper": {
         "status": "inferred",
         "sources": [
           "ex2Showroom"
@@ -2752,22 +2754,6 @@
         "status": "inferred",
         "sources": [],
         "method": "按用户说明登记 LED 制动灯，具体高位灯规格留待厂家资料确认。"
-      },
-      "/model/lighting/Reverse_R": {
-        "status": "unknown",
-        "sources": [
-          "ex2Showroom",
-          "ex2Hazards"
-        ],
-        "method": "仅左侧确认倒车功能；用户给定的右侧光区用于后雾灯，未登记右侧或中央倒车灯。"
-      },
-      "/model/lighting/ReverseCenter": {
-        "status": "unknown",
-        "sources": [
-          "ex2Showroom",
-          "ex2Hazards"
-        ],
-        "method": "仅左侧确认倒车功能；用户给定的右侧光区用于后雾灯，未登记右侧或中央倒车灯。"
       }
     },
     "notes": [
@@ -2775,7 +2761,10 @@
       "网页底盘轮距、轴距和静态轮位保留，前轮胎底距参考地面约 17.9 mm。",
       "保险杠或内门板仍与源总成一体。原挂点保留。前后盖与撑杆采用原网页开合轨道重定向。",
       "星愿遮阳板保留原板身，固定座留在顶衬，新增沿原开口封合的化妆镜盖。",
-      "样板为 visual 档，车轮验收驱动来自预览姿态，未写入未经调校的可驾驶参数。"
+      "样板为 visual 档，车轮验收驱动来自预览姿态，未写入未经调校的可驾驶参数。",
+      "尚未归档的制作参考：用户提供的星愿外把手总成拆件照片，含盖板、指槽和背面两只连接柱",
+      "尚未归档的制作参考：用户提供的星愿车门拆件照片两张，含门把手拆下后的钣金开口近景",
+      "仅左侧倒车灯有可用证据，右侧和中央未配置倒车灯。右侧光区用于后雾灯。参考 ex2Showroom 与 ex2Hazards。"
     ]
   }
 }

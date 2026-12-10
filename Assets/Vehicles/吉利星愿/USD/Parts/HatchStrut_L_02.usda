@@ -16,7 +16,6 @@ def Mesh "HatchStrut_L_02" (
 )
 {
     custom rel material:binding = </HatchStrut_L_02/Materials/Plastic_Black>
-    custom string vehicle:legacyName = "Src_Landing_gear_L001"
     quatf xformOp:orient = (0.5046866, -0.49065766, -0.50929666, -0.49513978)
     float3 xformOp:scale = (-0.0009999997, 0.0009999996, 0.0009999996)
     float3 xformOp:translate = (0.003335204, 0.2908354, 1.3167471)

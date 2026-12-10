@@ -12,8 +12,26 @@ def Xform "Underbody"
     float3 xformOp:translate = (0, 0, 0)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-    over "SuspensionDisplay" (
-        prepend references = @./SuspensionDisplay.usda@
+    over "Suspension_FL" (
+        prepend references = @./Suspension_FL.usda@
+    )
+    {
+    }
+
+    over "Suspension_FR" (
+        prepend references = @./Suspension_FR.usda@
+    )
+    {
+    }
+
+    over "Suspension_RL" (
+        prepend references = @./Suspension_RL.usda@
+    )
+    {
+    }
+
+    over "Suspension_RR" (
+        prepend references = @./Suspension_RR.usda@
     )
     {
     }

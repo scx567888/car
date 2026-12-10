@@ -35,7 +35,6 @@ def Xform "MirrorGlass_L"
             interpolation = "vertex"
         )
         uniform token subdivisionScheme = "none"
-        custom string vehicle:legacyName = "Src_Src_MirrorGlass_L_Mesh"
         quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
         float3 xformOp:scale = (0.001, 0.001, 0.001)
         float3 xformOp:translate = (-0.90981287, -0.86133003, 0.7500803)

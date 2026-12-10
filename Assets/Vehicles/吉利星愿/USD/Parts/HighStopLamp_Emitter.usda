@@ -25,7 +25,6 @@ def Mesh "HighStopLamp_Emitter" (
         interpolation = "vertex"
     )
     uniform token subdivisionScheme = "none"
-    custom string vehicle:legacyName = "LampEmitter"
     quatf xformOp:orient = (1, 0, 0, 0)
     float3 xformOp:scale = (1, 1, 1)
     float3 xformOp:translate = (0, 0, 0)

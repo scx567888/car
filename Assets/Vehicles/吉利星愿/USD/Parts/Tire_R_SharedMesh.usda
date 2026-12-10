@@ -7,7 +7,7 @@
 
 def Mesh "Tire_R_SharedMesh" (
     customData = {
-        string[] gltfMeshUsers = ["Tire_FR", "Tire_RR"]
+        string[] gltfMeshUsers = ["Wheel_FR_Tire", "Wheel_RR_Tire"]
     }
 )
 {

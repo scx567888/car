@@ -34,7 +34,6 @@ def Xform "SeatBack_R1R"
         )
         uniform token subdivisionScheme = "none"
         uniform token subsetFamily:materialBind:familyType = "partition"
-        custom string vehicle:legacyName = "Src_Src_SeatBack_R1R_Mesh"
         quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
         float3 xformOp:scale = (0.001, 0.001, 0.001)
         float3 xformOp:translate = (0.35000634, -0.30504388, 1.5486012)

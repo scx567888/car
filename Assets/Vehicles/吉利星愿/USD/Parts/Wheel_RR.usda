@@ -12,14 +12,14 @@ def Xform "Wheel_RR"
     float3 xformOp:translate = (-0.7762597, 0.3250846, -1.31002)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-    over "Rim_RR" (
-        prepend references = @./Rim_RR.usda@
+    over "Wheel_RR_Wheel" (
+        prepend references = @./Wheel_RR_Wheel.usda@
     )
     {
     }
 
-    over "Tire_RR" (
-        prepend references = @./Tire_RR.usda@
+    over "Wheel_RR_Tire" (
+        prepend references = @./Wheel_RR_Tire.usda@
     )
     {
     }

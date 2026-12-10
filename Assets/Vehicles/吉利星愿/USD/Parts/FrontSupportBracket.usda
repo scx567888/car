@@ -30,7 +30,6 @@ def Mesh "FrontSupportBracket" (
         interpolation = "vertex"
     )
     uniform token subdivisionScheme = "none"
-    custom string vehicle:legacyName = "Src_Qianzhijia"
     quatf xformOp:orient = (-0.114399545, 0.114399746, 0.6977907, 0.69779193)
     float3 xformOp:scale = (-0.01, 0.01, 0.01)
     float3 xformOp:translate = (0.000006943941, 1.0098141, 1.028007)

@@ -78,7 +78,6 @@ def Xform "Vehicle"
 
     def Xform "WheelVisuals"
     {
-        custom string vehicle:legacyName = "Wheel visuals"
         quatf xformOp:orient = (1, 0, 0, 0)
         float3 xformOp:scale = (1, 1, 1)
         float3 xformOp:translate = (0, 0, 0)
@@ -111,32 +110,31 @@ def Xform "Vehicle"
 
     def Xform "BrakeVisuals"
     {
-        custom string vehicle:legacyName = "Brake visuals"
         quatf xformOp:orient = (1, 0, 0, 0)
         float3 xformOp:scale = (1, 1, 1)
         float3 xformOp:translate = (0, 0, 0)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-        over "BrakeCarrier_FL" (
-            prepend references = @./Parts/BrakeCarrier_FL.usda@
+        over "Brake_FL" (
+            prepend references = @./Parts/Brake_FL.usda@
         )
         {
         }
 
-        over "BrakeCarrier_FR" (
-            prepend references = @./Parts/BrakeCarrier_FR.usda@
+        over "Brake_FR" (
+            prepend references = @./Parts/Brake_FR.usda@
         )
         {
         }
 
-        over "BrakeCarrier_RL" (
-            prepend references = @./Parts/BrakeCarrier_RL.usda@
+        over "Brake_RL" (
+            prepend references = @./Parts/Brake_RL.usda@
         )
         {
         }
 
-        over "BrakeCarrier_RR" (
-            prepend references = @./Parts/BrakeCarrier_RR.usda@
+        over "Brake_RR" (
+            prepend references = @./Parts/Brake_RR.usda@
         )
         {
         }

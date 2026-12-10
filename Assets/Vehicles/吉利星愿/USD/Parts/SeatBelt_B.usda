@@ -26,7 +26,6 @@ def Mesh "SeatBelt_B" (
     )
     uniform token subdivisionScheme = "none"
     uniform token subsetFamily:materialBind:familyType = "partition"
-    custom string vehicle:legacyName = "Src_Seatbelt_B"
     quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
     float3 xformOp:scale = (0.001, 0.001, 0.001)
     float3 xformOp:translate = (0.000006943941, 0.27495706, 1.3115982)

@@ -12,26 +12,32 @@ def Xform "Door_FR"
     float3 xformOp:translate = (-0.83938706, 0.88863003, 0.84820694)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-    over "Door_FR_InnerBody" (
-        prepend references = @./Door_FR_InnerBody.usda@
+    over "Door_FR_InteriorTrim_001" (
+        prepend references = @./Door_FR_InteriorTrim_001.usda@
     )
     {
     }
 
-    over "Door_FR_Glass" (
-        prepend references = @./Door_FR_Glass.usda@
+    over "Door_FR_InteriorTrim_002" (
+        prepend references = @./Door_FR_InteriorTrim_002.usda@
     )
     {
     }
 
-    over "Door_FR_OuterHandleAssembly" (
-        prepend references = @./Door_FR_OuterHandleAssembly.usda@
+    over "Door_FR_Glass_001" (
+        prepend references = @./Door_FR_Glass_001.usda@
     )
     {
     }
 
-    over "Door_FR_Skin" (
-        prepend references = @./Door_FR_Skin.usda@
+    over "Door_FR_ExteriorHandle" (
+        prepend references = @./Door_FR_ExteriorHandle.usda@
+    )
+    {
+    }
+
+    over "Door_FR_Shell" (
+        prepend references = @./Door_FR_Shell.usda@
     )
     {
     }
@@ -42,8 +48,8 @@ def Xform "Door_FR"
     {
     }
 
-    over "Door_FR_InnerHandle" (
-        prepend references = @./Door_FR_InnerHandle.usda@
+    over "Door_FR_InteriorHandle" (
+        prepend references = @./Door_FR_InteriorHandle.usda@
     )
     {
     }

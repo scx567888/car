@@ -29,7 +29,6 @@ def Mesh "SunVisorHingePost_L" (
         interpolation = "vertex"
     )
     uniform token subdivisionScheme = "none"
-    custom string vehicle:legacyName = "Src_SunVisorHingePost_L"
     quatf xformOp:orient = (1, 0, 0, 0)
     float3 xformOp:scale = (1, 1, 1)
     float3 xformOp:translate = (0, 0, 0)

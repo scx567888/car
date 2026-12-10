@@ -11,7 +11,7 @@ def Scope "Glass_FRLower"
     def Scope "Door_FR_Glass_translate_00"
     {
         custom token property = "xformOp:translate"
-        custom string target = "Bodywork/Door_FR/Door_FR_Glass"
+        custom string target = "Bodywork/Door_FR/Door_FR_Glass_001"
         custom float3 values
         float3 values.timeSamples = {
             0: (0.1428585, 0.33093357, -0.6450446),
@@ -31,7 +31,7 @@ def Scope "Glass_FRLower"
     def Scope "Door_FR_Glass_orient_01"
     {
         custom token property = "xformOp:orient"
-        custom string target = "Bodywork/Door_FR/Door_FR_Glass"
+        custom string target = "Bodywork/Door_FR/Door_FR_Glass_001"
         custom quatf values
         quatf values.timeSamples = {
             0: (1, 0, 0, 0),
