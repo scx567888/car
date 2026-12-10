@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Mirror_Indicator_Switchable" (
+        customData = {
+            string showroomMaterial = "yaguang_metal"
+        }
+        displayName = "Mirror_Indicator_Switchable"
+    )
+    {
+        token outputs:surface.connect = </Materials/Mirror_Indicator_Switchable/PreviewSurface.outputs:surface>
+        custom bool vehicle:dynamicEmission = 1
+        custom string vehicle:materialId = "Mirror_Indicator_Switchable"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.022173885, 0.022173885, 0.022173885)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:roughness = 0
+            token outputs:surface
+        }
+    }
+}
+

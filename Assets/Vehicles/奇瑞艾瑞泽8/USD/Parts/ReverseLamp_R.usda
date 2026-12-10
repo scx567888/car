@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "ReverseLamp_R"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "ReverseLamp_R"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "ReverseLamp_R_Emitter" (
+        prepend references = @./ReverseLamp_R_Emitter.usda@
+    )
+    {
+    }
+}
+

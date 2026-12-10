@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "PlateLamp_L"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "PlateLamp_L"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "PlateLamp_L_Emitter" (
+        prepend references = @./PlateLamp_L_Emitter.usda@
+    )
+    {
+    }
+
+    over "Mount_PlateIllumination_L" (
+        prepend references = @./Mount_PlateIllumination_L.usda@
+    )
+    {
+    }
+}
+
