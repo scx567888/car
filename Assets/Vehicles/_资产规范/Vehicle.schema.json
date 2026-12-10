@@ -15,7 +15,7 @@
     },
     "path": {
       "type": "string",
-      "pattern": "^Vehicle(?:/(?:[A-Za-z][A-Za-z0-9_]*|Wheel visuals|Brake visuals))*$"
+      "pattern": "^Vehicle(?:/[A-Za-z][A-Za-z0-9_]*)*$"
     },
     "partId": {
       "anyOf": [
@@ -72,34 +72,6 @@
             "Door_FR",
             "Door_RL",
             "Door_RR",
-            "DoorSkin_FL",
-            "DoorSkin_FR",
-            "DoorSkin_RL",
-            "DoorSkin_RR",
-            "DoorInnerTrim_FL",
-            "DoorInnerTrim_FR",
-            "DoorInnerTrim_RL",
-            "DoorInnerTrim_RR",
-            "DoorHandleOuter_FL",
-            "DoorHandleOuterAssembly_FL",
-            "DoorHandleOuterAssembly_FR",
-            "DoorHandleOuterAssembly_RL",
-            "DoorHandleOuterAssembly_RR",
-            "DoorHandlePocket_FL",
-            "DoorHandlePocket_FR",
-            "DoorHandlePocket_RL",
-            "DoorHandlePocket_RR",
-            "DoorHandleOuter_FR",
-            "DoorHandleOuter_RL",
-            "DoorHandleOuter_RR",
-            "DoorHandleInner_FL",
-            "DoorHandleInner_FR",
-            "DoorHandleInner_RL",
-            "DoorHandleInner_RR",
-            "DoorSeal_FL",
-            "DoorSeal_FR",
-            "DoorSeal_RL",
-            "DoorSeal_RR",
             "DoorHinge_FL",
             "DoorHinge_FR",
             "DoorHinge_RL",
@@ -108,14 +80,6 @@
             "DoorCheck_FR",
             "DoorCheck_RL",
             "DoorCheck_RR",
-            "Glass_FL",
-            "Glass_FR",
-            "Glass_RL",
-            "Glass_RR",
-            "DoorFixedGlass_FL",
-            "DoorFixedGlass_FR",
-            "DoorFixedGlass_RL",
-            "DoorFixedGlass_RR",
             "Hood",
             "HoodSkin",
             "HoodInner",
@@ -170,14 +134,6 @@
             "MirrorGlass_L",
             "MirrorGlass_R",
             "InteriorMirror",
-            "Tire_FL",
-            "Tire_FR",
-            "Tire_RL",
-            "Tire_RR",
-            "Rim_FL",
-            "Rim_FR",
-            "Rim_RL",
-            "Rim_RR",
             "CenterCap_FL",
             "CenterCap_FR",
             "CenterCap_RL",
@@ -190,18 +146,10 @@
             "ValveStem_FR",
             "ValveStem_RL",
             "ValveStem_RR",
-            "BrakeCarrier_FL",
-            "BrakeCarrier_FR",
-            "BrakeCarrier_RL",
-            "BrakeCarrier_RR",
             "Knuckle_FL",
             "Knuckle_FR",
             "Knuckle_RL",
             "Knuckle_RR",
-            "Caliper_FL",
-            "Caliper_FR",
-            "Caliper_RL",
-            "Caliper_RR",
             "DustShield_FL",
             "DustShield_FR",
             "DustShield_RL",
@@ -210,18 +158,10 @@
             "BrakeHose_FR",
             "BrakeHose_RL",
             "BrakeHose_RR",
-            "HubRotor_FL",
-            "HubRotor_FR",
-            "HubRotor_RL",
-            "HubRotor_RR",
             "HubFlange_FL",
             "HubFlange_FR",
             "HubFlange_RL",
             "HubFlange_RR",
-            "BrakeDisc_FL",
-            "BrakeDisc_FR",
-            "BrakeDisc_RL",
-            "BrakeDisc_RR",
             "BrakeDrum_FL",
             "BrakeDrum_FR",
             "BrakeDrum_RL",
@@ -557,7 +497,7 @@
         },
         {
           "type": "string",
-          "description": "定稿分册中的标准资产名称可用作部件 ID。旧部件 ID 仍可用于绑定。",
+          "description": "定稿分册中的标准资产名称可用作部件 ID。",
           "pattern": "^(?:Door_(?:FL|FR|RL|RR)_(?:Shell|Weatherstrip|InteriorHandle|ExteriorHandle|(?:Glass|InteriorTrim|ExteriorTrim)_(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,}))|Wheel_(?:FL|FR|RL|RR)_(?:Wheel|Tire)|Brake_(?:FL|FR|RL|RR)(?:_(?:Disc|Caliper))?)$"
         }
       ]
@@ -2709,9 +2649,8 @@
       "type": "object",
       "properties": {
         "file": {
-          "description": "相对于车型目录的 USD 整车入口。标准路径为 USD/Vehicle.usda。",
-          "type": "string",
-          "enum": ["USD/Vehicle.usda", "usd/Vehicle.usda"]
+          "description": "相对于车型目录的 USD 整车入口。",
+          "const": "USD/Vehicle.usda"
         },
         "root": {
           "const": "Vehicle"
@@ -2860,7 +2799,7 @@
                   "const": "separate"
                 },
                 "path": {
-                  "const": "Vehicle/Wheel visuals"
+                  "const": "Vehicle/WheelVisuals"
                 }
               }
             }
@@ -2889,7 +2828,7 @@
           "description": "Verified deployed model geometry at the lower end of a side-window Slide joint.",
           "type": "object",
           "patternProperties": {
-            "^Glass_(FL|FR|RL|RR)$": {
+            "^Door_(FL|FR|RL|RR)_Glass_001$": {
               "type": "object",
               "properties": {
                 "loweredPosition": {
@@ -3223,7 +3162,7 @@
                         "const": "separate"
                       },
                       "path": {
-                        "const": "Vehicle/Wheel visuals/Wheel_FL"
+                        "const": "Vehicle/WheelVisuals/Wheel_FL"
                       }
                     }
                   },
@@ -3233,7 +3172,7 @@
                         "const": "separate"
                       },
                       "path": {
-                        "const": "Vehicle/Wheel visuals/Wheel_FR"
+                        "const": "Vehicle/WheelVisuals/Wheel_FR"
                       }
                     }
                   },
@@ -3243,7 +3182,7 @@
                         "const": "separate"
                       },
                       "path": {
-                        "const": "Vehicle/Wheel visuals/Wheel_RL"
+                        "const": "Vehicle/WheelVisuals/Wheel_RL"
                       }
                     }
                   },
@@ -3253,7 +3192,7 @@
                         "const": "separate"
                       },
                       "path": {
-                        "const": "Vehicle/Wheel visuals/Wheel_RR"
+                        "const": "Vehicle/WheelVisuals/Wheel_RR"
                       }
                     }
                   }
