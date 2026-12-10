@@ -2,12 +2,12 @@
 
 **版本：1.0**
 
-| 资产名称 | 中文名称 | 说明 | 数量 |
+| 资产路径 | 中文名称 | 说明 | 数量 |
 |---|---|---|---|
-| `Suspension_FL` | 左前悬挂 | 左前悬挂资产。 | 0-1 |
-| `Suspension_FR` | 右前悬挂 | 右前悬挂资产。 | 0-1 |
-| `Suspension_RL` | 左后悬挂 | 左后悬挂资产。 | 0-1 |
-| `Suspension_RR` | 右后悬挂 | 右后悬挂资产。 | 0-1 |
+| Parts/Suspension_FL.usda | 左前悬挂 | 左前悬挂资产。 | 0-1 |
+| Parts/Suspension_FR.usda | 右前悬挂 | 右前悬挂资产。 | 0-1 |
+| Parts/Suspension_RL.usda | 左后悬挂 | 左后悬挂资产。 | 0-1 |
+| Parts/Suspension_RR.usda | 右后悬挂 | 右后悬挂资产。 | 0-1 |
 
 ## 悬挂资产说明
 
