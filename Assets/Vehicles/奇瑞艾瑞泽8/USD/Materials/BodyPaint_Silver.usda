@@ -1,0 +1,79 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "BodyPaint_Silver" (
+        customData = {
+            string showroomMaterial = "cheqi"
+        }
+        displayName = "BodyPaint_Silver"
+    )
+    {
+        token outputs:surface.connect = </Materials/BodyPaint_Silver/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "BodyPaint_Silver"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.2746773, 0.2746773, 0.2746773)
+            float inputs:metallic = 0.1
+            normal3f inputs:normal.connect = </Materials/BodyPaint_Silver/Normal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/BodyPaint_Silver/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.25
+            token outputs:surface
+        }
+
+        def Shader "Normal"
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/BodyPaint_Normal.jpg@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/BodyPaint_Silver/NormalTransform.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "NormalUV"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "NormalTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/BodyPaint_Silver/NormalUV.outputs:result>
+            float2 inputs:scale = (24, 24)
+            float2 outputs:result
+        }
+
+        def Shader "Occlusion"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/BodyPaint_Occlusion.jpg@
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/BodyPaint_Silver/OcclusionUV.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+
+        def Shader "OcclusionUV"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st1"
+            float2 outputs:result
+        }
+    }
+}
+

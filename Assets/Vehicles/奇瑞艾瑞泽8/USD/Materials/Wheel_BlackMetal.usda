@@ -1,0 +1,31 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Wheel_BlackMetal" (
+        customData = {
+            string showroomMaterial = "hub_black_metal"
+        }
+        displayName = "Wheel_BlackMetal"
+    )
+    {
+        token outputs:surface.connect = </Materials/Wheel_BlackMetal/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Wheel_BlackMetal"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.00699541, 0.00699541, 0.00699541)
+            float inputs:metallic = 0.33
+            float inputs:opacity = 1
+            float inputs:roughness = 0.15
+            token outputs:surface
+        }
+    }
+}
+

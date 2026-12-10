@@ -1,0 +1,111 @@
+#usda 1.0
+(
+    defaultPrim = "BodyShell"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "BodyShell"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.00020657103, 0.006309021, -0.07011791)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "FrontPlate" (
+        prepend references = @./FrontPlate.usda@
+    )
+    {
+    }
+
+    over "BodyShell_PaintSurfaces" (
+        prepend references = @./BodyShell_PaintSurfaces.usda@
+    )
+    {
+    }
+
+    over "BodyShell_ExteriorDetail" (
+        prepend references = @./BodyShell_ExteriorDetail.usda@
+    )
+    {
+    }
+
+    over "FrontBumper" (
+        prepend references = @./FrontBumper.usda@
+    )
+    {
+    }
+
+    over "RearBumper" (
+        prepend references = @./RearBumper.usda@
+    )
+    {
+    }
+
+    over "Roof" (
+        prepend references = @./Roof.usda@
+    )
+    {
+    }
+
+    over "Glass_Windshield" (
+        prepend references = @./Glass_Windshield.usda@
+    )
+    {
+    }
+
+    over "Glass_Rear" (
+        prepend references = @./Glass_Rear.usda@
+    )
+    {
+    }
+
+    over "X_QuarterGlass_R" (
+        prepend references = @./X_QuarterGlass_R.usda@
+    )
+    {
+    }
+
+    over "X_QuarterGlass_L" (
+        prepend references = @./X_QuarterGlass_L.usda@
+    )
+    {
+    }
+
+    over "HeadLamp_L" (
+        prepend references = @./HeadLamp_L.usda@
+    )
+    {
+    }
+
+    over "TailOuter_L" (
+        prepend references = @./TailOuter_L.usda@
+    )
+    {
+    }
+
+    over "HeadLamp_R" (
+        prepend references = @./HeadLamp_R.usda@
+    )
+    {
+    }
+
+    over "TailOuter_R" (
+        prepend references = @./TailOuter_R.usda@
+    )
+    {
+    }
+
+    over "X_RearReflectors" (
+        prepend references = @./X_RearReflectors.usda@
+    )
+    {
+    }
+
+    over "Glass_Sunroof" (
+        prepend references = @./Glass_Sunroof.usda@
+    )
+    {
+    }
+}
+

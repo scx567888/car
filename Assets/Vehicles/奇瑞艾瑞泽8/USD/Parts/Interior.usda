@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    defaultPrim = "Interior"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Interior"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.00020657103, 0.006309021, -0.07011791)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "X_TrunkLiner" (
+        prepend references = @./X_TrunkLiner.usda@
+    )
+    {
+    }
+
+    over "X_TrunkLuggageTrim" (
+        prepend references = @./X_TrunkLuggageTrim.usda@
+    )
+    {
+    }
+
+    over "Dashboard" (
+        prepend references = @./Dashboard.usda@
+    )
+    {
+    }
+
+    over "X_SeatAssembly" (
+        prepend references = @./X_SeatAssembly.usda@
+    )
+    {
+    }
+
+    over "X_SeatPlastics" (
+        prepend references = @./X_SeatPlastics.usda@
+    )
+    {
+    }
+}
+

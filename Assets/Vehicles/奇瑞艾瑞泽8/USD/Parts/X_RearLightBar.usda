@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    defaultPrim = "X_RearLightBar"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "X_RearLightBar"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "RearLightBar_Lens" (
+        prepend references = @./RearLightBar_Lens.usda@
+    )
+    {
+    }
+
+    over "RearLightBar_Housing" (
+        prepend references = @./RearLightBar_Housing.usda@
+    )
+    {
+    }
+
+    over "RearLightBar_Optics" (
+        prepend references = @./RearLightBar_Optics.usda@
+    )
+    {
+    }
+
+    over "RearLightBar_Emitter" (
+        prepend references = @./RearLightBar_Emitter.usda@
+    )
+    {
+    }
+}
+
