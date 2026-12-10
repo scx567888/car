@@ -12,12 +12,6 @@ def Xform "BodyShell"
     float3 xformOp:translate = (-0.00020657103, 0.006309021, -0.07011791)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-    over "FrontPlate" (
-        prepend references = @./FrontPlate.usda@
-    )
-    {
-    }
-
     over "BodyShell_PaintSurfaces" (
         prepend references = @./BodyShell_PaintSurfaces.usda@
     )
@@ -96,14 +90,56 @@ def Xform "BodyShell"
     {
     }
 
-    over "X_RearReflectors" (
-        prepend references = @./X_RearReflectors.usda@
+    over "Glass_Sunroof" (
+        prepend references = @./Glass_Sunroof.usda@
     )
     {
     }
 
-    over "Glass_Sunroof" (
-        prepend references = @./Glass_Sunroof.usda@
+    over "Hood" (
+        prepend references = @./Hood.usda@
+    )
+    {
+    }
+
+    over "X_FrontNosePanel" (
+        prepend references = @./X_FrontNosePanel.usda@
+    )
+    {
+    }
+
+    over "FrontFender_L" (
+        prepend references = @./FrontFender_L.usda@
+    )
+    {
+    }
+
+    over "SideSkirt_L" (
+        prepend references = @./SideSkirt_L.usda@
+    )
+    {
+    }
+
+    over "FrontFender_R" (
+        prepend references = @./FrontFender_R.usda@
+    )
+    {
+    }
+
+    over "SideSkirt_R" (
+        prepend references = @./SideSkirt_R.usda@
+    )
+    {
+    }
+
+    over "FrontWipers" (
+        prepend references = @./FrontWipers.usda@
+    )
+    {
+    }
+
+    over "HighStopLamp" (
+        prepend references = @./HighStopLamp.usda@
     )
     {
     }

@@ -36,8 +36,44 @@ def Xform "Interior"
     {
     }
 
-    over "X_SeatPlastics" (
-        prepend references = @./X_SeatPlastics.usda@
+    over "X_FrontSeatBeltDetails" (
+        prepend references = @./X_FrontSeatBeltDetails.usda@
+    )
+    {
+    }
+
+    over "SteeringColumn" (
+        prepend references = @./SteeringColumn.usda@
+    )
+    {
+    }
+
+    over "InteriorMirror" (
+        prepend references = @./InteriorMirror.usda@
+    )
+    {
+    }
+
+    over "X_InteriorMirrorMount" (
+        prepend references = @./X_InteriorMirrorMount.usda@
+    )
+    {
+    }
+
+    over "Headliner" (
+        prepend references = @./Headliner.usda@
+    )
+    {
+    }
+
+    over "CabinFloor" (
+        prepend references = @./CabinFloor.usda@
+    )
+    {
+    }
+
+    over "CargoFloor" (
+        prepend references = @./CargoFloor.usda@
     )
     {
     }

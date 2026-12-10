@@ -29,5 +29,41 @@ def Xform "HeadLamp_R"
     )
     {
     }
+
+    over "HeadLamp_R_LowEmitter" (
+        prepend references = @./HeadLamp_R_LowEmitter.usda@
+    )
+    {
+    }
+
+    over "HeadLamp_R_HighEmitter" (
+        prepend references = @./HeadLamp_R_HighEmitter.usda@
+    )
+    {
+    }
+
+    over "FrontDayLamp_R" (
+        prepend references = @./FrontDayLamp_R.usda@
+    )
+    {
+    }
+
+    over "FrontTurnLamp_R" (
+        prepend references = @./FrontTurnLamp_R.usda@
+    )
+    {
+    }
+
+    over "Mount_LowBeam_R" (
+        prepend references = @./Mount_LowBeam_R.usda@
+    )
+    {
+    }
+
+    over "Mount_HighBeam_R" (
+        prepend references = @./Mount_HighBeam_R.usda@
+    )
+    {
+    }
 }
 

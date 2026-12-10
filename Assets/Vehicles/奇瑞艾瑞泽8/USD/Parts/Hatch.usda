@@ -47,5 +47,17 @@ def Xform "Hatch"
     )
     {
     }
+
+    over "PlateLamp_L" (
+        prepend references = @./PlateLamp_L.usda@
+    )
+    {
+    }
+
+    over "PlateLamp_R" (
+        prepend references = @./PlateLamp_R.usda@
+    )
+    {
+    }
 }
 
