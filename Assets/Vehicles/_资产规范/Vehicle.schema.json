@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "车辆模型与参数协议 v3",
-  "description": "车型目录中 Vehicle.json 使用的 v3 协议。USD 文件名和资产拆分规则见同目录下的汽车资产规范及 USD 分册。",
+  "title": "车辆模型与参数协议 1.0",
+  "description": "车型目录中 Vehicle.json 使用的 1.0 协议。车门、制动、悬挂和车轮的 USD 命名及拆分以各自的定稿分册为准。",
   "type": "object",
   "additionalProperties": false,
   "$defs": {
@@ -554,6 +554,11 @@
         {
           "type": "string",
           "pattern": "^(?:Mount_[A-Za-z0-9_]+|X_[A-Za-z0-9_]+)$"
+        },
+        {
+          "type": "string",
+          "description": "定稿分册中的标准资产名称可用作部件 ID。旧部件 ID 仍可用于绑定。",
+          "pattern": "^(?:Door_(?:FL|FR|RL|RR)_(?:Shell|Weatherstrip|InteriorHandle|ExteriorHandle|(?:Glass|InteriorTrim|ExteriorTrim)_(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,}))|Wheel_(?:FL|FR|RL|RR)_(?:Wheel|Tire)|Brake_(?:FL|FR|RL|RR)(?:_(?:Disc|Caliper))?)$"
         }
       ]
     },
@@ -1142,7 +1147,7 @@
   },
   "properties": {
     "schemaVersion": {
-      "const": 3
+      "const": 1.0
     },
     "id": {
       "type": "string",
