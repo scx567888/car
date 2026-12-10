@@ -17,7 +17,6 @@ USD/
   Materials/
   Textures/
   Animations/
-  Unused/（可选）
 ```
 
 | 路径 | 放什么 |
@@ -27,7 +26,6 @@ USD/
 | Materials/ | 平铺材质。一份 USDA 对应一种配方，可被多个零件引用。 |
 | Textures/ | 平铺图片。由材质使用相对路径引用。 |
 | Animations/ | 一段具名动作一份 USDA。一个动作可以记录多个部件的轨迹。 |
-| Unused/ | 当前整车装配未引用、仍需留存的来源网格。 |
 
 文件目录保持平铺，机械层级由装配树表达。独立动作统一由 Vehicle.usda 引入组合后的 /Vehicle/Animations。
 

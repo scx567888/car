@@ -2709,13 +2709,9 @@
       "type": "object",
       "properties": {
         "file": {
-          "description": "相对于车型目录的模型入口。新 USD 资产使用 USD/Vehicle.usda，旧车型可使用 usd/Vehicle.usda 或车型根目录的 GLB。",
+          "description": "相对于车型目录的 USD 整车入口。标准路径为 USD/Vehicle.usda。",
           "type": "string",
-          "anyOf": [
-            { "const": "USD/Vehicle.usda" },
-            { "const": "usd/Vehicle.usda" },
-            { "pattern": "^[^/\\\\:*?\"<>|]+\\.glb$" }
-          ]
+          "enum": ["USD/Vehicle.usda", "usd/Vehicle.usda"]
         },
         "root": {
           "const": "Vehicle"
