@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    defaultPrim = "FrontBumper"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "FrontBumper"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "FrontBumper_Skin" (
+        prepend references = @./FrontBumper_Skin.usda@
+    )
+    {
+    }
+
+    over "Grille" (
+        prepend references = @./Grille.usda@
+    )
+    {
+    }
+
+    over "FrontBumper_Trim" (
+        prepend references = @./FrontBumper_Trim.usda@
+    )
+    {
+    }
+
+    over "FrontPlate" (
+        prepend references = @./FrontPlate.usda@
+    )
+    {
+    }
+
+    over "FrontBadge" (
+        prepend references = @./FrontBadge.usda@
+    )
+    {
+    }
+}
+

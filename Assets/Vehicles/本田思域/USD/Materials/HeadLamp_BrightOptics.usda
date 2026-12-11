@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "HeadLamp_BrightOptics" (
+        customData = {
+            string gltfMaterialName = "MAX13"
+        }
+        displayName = "HeadLamp_BrightOptics"
+    )
+    {
+        token outputs:surface.connect = </Materials/HeadLamp_BrightOptics/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "HeadLamp_BrightOptics"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.2158605, 0.30054379, 0.38132602)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.4
+            float inputs:opacity = 1
+            float inputs:roughness = 0.70710677
+            token outputs:surface
+        }
+    }
+}
+

@@ -1,0 +1,105 @@
+#usda 1.0
+(
+    defaultPrim = "Interior"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Interior"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "LuggageCompartment" (
+        prepend references = @./LuggageCompartment.usda@
+    )
+    {
+    }
+
+    over "LuggageCompartmentSeal" (
+        prepend references = @./LuggageCompartmentSeal.usda@
+    )
+    {
+    }
+
+    over "RearParcelShelf" (
+        prepend references = @./RearParcelShelf.usda@
+    )
+    {
+    }
+
+    over "CabinLowerTrim" (
+        prepend references = @./CabinLowerTrim.usda@
+    )
+    {
+    }
+
+    over "CabinUpperTrim" (
+        prepend references = @./CabinUpperTrim.usda@
+    )
+    {
+    }
+
+    over "CabinRoofControls" (
+        prepend references = @./CabinRoofControls.usda@
+    )
+    {
+    }
+
+    over "CabinHeadliner" (
+        prepend references = @./CabinHeadliner.usda@
+    )
+    {
+    }
+
+    over "SteeringColumn" (
+        prepend references = @./SteeringColumn.usda@
+    )
+    {
+    }
+
+    over "DashboardDisplays" (
+        prepend references = @./DashboardDisplays.usda@
+    )
+    {
+    }
+
+    over "CabinShell" (
+        prepend references = @./CabinShell.usda@
+    )
+    {
+    }
+
+    over "CabinBrightwork" (
+        prepend references = @./CabinBrightwork.usda@
+    )
+    {
+    }
+
+    over "DashboardGlossTrim" (
+        prepend references = @./DashboardGlossTrim.usda@
+    )
+    {
+    }
+
+    over "SeatBench_R2" (
+        prepend references = @./SeatBench_R2.usda@
+    )
+    {
+    }
+
+    over "Seat_R1L" (
+        prepend references = @./Seat_R1L.usda@
+    )
+    {
+    }
+
+    over "Seat_R1R" (
+        prepend references = @./Seat_R1R.usda@
+    )
+    {
+    }
+}
+

@@ -1,0 +1,69 @@
+#usda 1.0
+(
+    defaultPrim = "Hatch"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Hatch"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.018780624, 1.1114007, -1.7351096)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Hatch_Skin" (
+        prepend references = @./Hatch_Skin.usda@
+    )
+    {
+    }
+
+    over "Hatch_InnerTrim" (
+        prepend references = @./Hatch_InnerTrim.usda@
+    )
+    {
+    }
+
+    over "HatchHinges" (
+        prepend references = @./HatchHinges.usda@
+    )
+    {
+    }
+
+    over "HatchBadge" (
+        prepend references = @./HatchBadge.usda@
+    )
+    {
+    }
+
+    over "HatchPlateTrim" (
+        prepend references = @./HatchPlateTrim.usda@
+    )
+    {
+    }
+
+    over "HatchSpoilerTrim" (
+        prepend references = @./HatchSpoilerTrim.usda@
+    )
+    {
+    }
+
+    over "TailInner_L" (
+        prepend references = @./TailInner_L.usda@
+    )
+    {
+    }
+
+    over "HatchLamp_Housing" (
+        prepend references = @./HatchLamp_Housing.usda@
+    )
+    {
+    }
+
+    over "TailInner_R" (
+        prepend references = @./TailInner_R.usda@
+    )
+    {
+    }
+}
+

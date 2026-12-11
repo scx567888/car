@@ -1,0 +1,73 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "TailPosition_EmitterOff" (
+        customData = {
+            string gltfMaterialName = "MAX9_Tail"
+        }
+        displayName = "TailPosition_EmitterOff"
+    )
+    {
+        token outputs:surface.connect = </Materials/TailPosition_EmitterOff/PreviewSurface.outputs:surface>
+        custom bool vehicle:dynamicEmission = 1
+        custom string vehicle:materialId = "TailPosition_EmitterOff"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            color3f inputs:diffuseColor.connect = </Materials/TailPosition_EmitterOff/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            color3f inputs:emissiveColor.connect = </Materials/TailPosition_EmitterOff/Emission.outputs:rgb>
+            float inputs:metallic = 0.4
+            float inputs:opacity = 1
+            float inputs:roughness = 0.70710677
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "LampAtlas_BaseColor"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/LampAtlas_BaseColor.jpg@
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/TailPosition_EmitterOff/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Emission" (
+            customData = {
+                string gltfImageName = "LampAtlas_BaseColor"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/LampAtlas_BaseColor.jpg@
+            float4 inputs:scale = (0, 0, 0, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/TailPosition_EmitterOff/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

@@ -1,0 +1,79 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Grille_Dark" (
+        customData = {
+            string gltfMaterialName = "zhongwang"
+        }
+        displayName = "Grille_Dark"
+    )
+    {
+        token outputs:surface.connect = </Materials/Grille_Dark/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Grille_Dark"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.010329823, 0.010329823, 0.010329823)
+            color3f inputs:diffuseColor.connect = </Materials/Grille_Dark/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:occlusion.connect = </Materials/Grille_Dark/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.49
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "Controls_BaseColor"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/Controls_BaseColor.png@
+            float4 inputs:scale = (0.010329823, 0.010329823, 0.010329823, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/Grille_Dark/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "UV1"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st1"
+            float2 outputs:result
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "Controls_BaseColor"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/Controls_BaseColor.png@
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/Grille_Dark/UV1.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+
