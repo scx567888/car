@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "SeatBench_R2"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "SeatBench_R2"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "SeatBenchUpholstery_R2" (
+        prepend references = @./SeatBenchUpholstery_R2.usda@
+    )
+    {
+    }
+
+    over "SeatBenchTrim_R2" (
+        prepend references = @./SeatBenchTrim_R2.usda@
+    )
+    {
+    }
+
+    over "SeatBenchHinge_R2" (
+        prepend references = @./SeatBenchHinge_R2.usda@
+    )
+    {
+    }
+}
+

@@ -1,0 +1,56 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "P155_Mu_293720487" (
+        customData = {
+            string gltfMaterialName = "P155_Mu_293720487"
+        }
+        displayName = "P155_Mu_293720487"
+    )
+    {
+        token outputs:surface.connect = </Materials/P155_Mu_293720487/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "P155_Mu_293720487"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.9046612, 0.9046612, 0.9046612)
+            color3f inputs:diffuseColor.connect = </Materials/P155_Mu_293720487/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.4
+            float inputs:opacity = 1
+            float inputs:roughness = 0.8
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "P155_mu"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/P155_mu.png@
+            float4 inputs:scale = (0.9046612, 0.9046612, 0.9046612, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/P155_Mu_293720487/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

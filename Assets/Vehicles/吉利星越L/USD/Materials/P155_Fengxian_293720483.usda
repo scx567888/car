@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "P155_Fengxian_293720483" (
+        customData = {
+            string gltfMaterialName = "P155_Fengxian_293720483"
+        }
+        displayName = "P155_Fengxian_293720483"
+    )
+    {
+        token outputs:surface.connect = </Materials/P155_Fengxian_293720483/PreviewSurface.outputs:surface>
+        custom bool vehicle:doubleSided = 1
+        custom string vehicle:materialId = "P155_Fengxian_293720483"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 0.5
+            float inputs:roughness = 0.45
+            token outputs:surface
+        }
+    }
+}
+

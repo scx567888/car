@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Brown_Leather_apricot_294615501" (
+        customData = {
+            string gltfMaterialName = "Brown_Leather_apricot_294615501"
+        }
+        displayName = "Brown_Leather_apricot_294615501"
+    )
+    {
+        token outputs:surface.connect = </Materials/Brown_Leather_apricot_294615501/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Brown_Leather_apricot_294615501"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.16202937, 0.13286832, 0.11953843)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            normal3f inputs:normal.connect = </Materials/Brown_Leather_apricot_294615501/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.45
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "Leather_N"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/Leather_N.png@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/Brown_Leather_apricot_294615501/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "BodyPaint_Blue_293936439" (
+        customData = {
+            string gltfMaterialName = "BodyPaint_Blue_293936439"
+        }
+        displayName = "BodyPaint_Blue_293936439"
+    )
+    {
+        token outputs:surface.connect = </Materials/BodyPaint_Blue_293936439/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "BodyPaint_Blue_293936439"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.2704978, 0.3712377, 0.462077)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.55
+            float inputs:occlusion.connect = </Materials/BodyPaint_Blue_293936439/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.28
+            token outputs:surface
+        }
+
+        def Shader "UV1"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st1"
+            float2 outputs:result
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "P155_AO"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (0.3, 0, 0, 0)
+            asset inputs:file = @../Textures/P155_AO.png@
+            float4 inputs:scale = (0.7, 1, 1, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/BodyPaint_Blue_293936439/UV1.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

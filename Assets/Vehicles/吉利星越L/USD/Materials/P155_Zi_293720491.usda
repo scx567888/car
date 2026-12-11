@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "P155_Zi_293720491" (
+        customData = {
+            string gltfMaterialName = "P155_Zi_293720491"
+        }
+        displayName = "P155_Zi_293720491"
+    )
+    {
+        token outputs:surface.connect = </Materials/P155_Zi_293720491/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "P155_Zi_293720491"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            color3f inputs:emissiveColor = (0.8039216, 0.8039216, 0.8039216)
+            float inputs:metallic = 1
+            float inputs:opacity = 1
+            float inputs:roughness = 0.663636
+            token outputs:surface
+        }
+    }
+}
+

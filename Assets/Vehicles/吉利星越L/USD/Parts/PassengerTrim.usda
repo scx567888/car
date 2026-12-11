@@ -1,0 +1,42 @@
+#usda 1.0
+(
+    defaultPrim = "PassengerTrim"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Mesh "PassengerTrim" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        string gltfMeshName = "PassengerTrim"
+    }
+)
+{
+    uniform bool doubleSided = 0
+    float3[] extent = [(-0.6139223, 1.0190461, 0.6297776), (-0.17672794, 1.1213182, 0.6667263)]
+    int[] faceVertexCounts = [3, 3, 3, 3, 3, 3]
+    int[] faceVertexIndices = [0, 1, 2, 1, 3, 2, 4, 2, 6, 6, 2, 7, 2, 3, 7, 7, 3, 5]
+    custom rel material:binding = </PassengerTrim/Materials/P155_Shan_293965897>
+    normal3f[] normals = [(-0.003978219, 0.35141262, -0.93621224), (-0.003978219, 0.35141262, -0.93621224), (-0.0038591754, 0.31513247, -0.9490399), (-0.003867221, 0.32448727, -0.94588214), (-0.003929007, 0.29786584, -0.9545997), (-0.003936838, 0.29590312, -0.95520985), (-0.003929007, 0.29786584, -0.9545997), (-0.003929007, 0.29786584, -0.9545997)] (
+        interpolation = "vertex"
+    )
+    point3f[] points = [(-0.5701513, 1.1213133, 0.6667263), (-0.17673117, 1.1213182, 0.66507375), (-0.5701496, 1.0701845, 0.6476096), (-0.17672943, 1.0701894, 0.64595705), (-0.6139223, 1.0701494, 0.6480444), (-0.17672794, 1.019086, 0.6297776), (-0.6139208, 1.0190461, 0.631865), (-0.5701481, 1.0190461, 0.63186896)]
+    texCoord2f[] primvars:st = [(0.8999389, 1.1293626), (-0.00007635355, 1.1227682), (0.90018314, 0.6276987), (-0.00007635355, 0.6230582), (1.0000763, 0.62843144), (-0.00007635355, 0.1294542), (1.0000763, 0.13556015), (0.8999389, 0.13482744)] (
+        interpolation = "vertex"
+    )
+    uniform token subdivisionScheme = "none"
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Scope "Materials"
+    {
+        over "P155_Shan_293965897" (
+            prepend references = @../Materials/P155_Shan_293965897.usda@</Materials/P155_Shan_293965897>
+        )
+        {
+        }
+    }
+}
+

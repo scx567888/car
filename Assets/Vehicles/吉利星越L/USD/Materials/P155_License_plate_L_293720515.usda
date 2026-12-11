@@ -1,0 +1,73 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "P155_License_plate_L_293720515" (
+        customData = {
+            string gltfMaterialName = "P155_License_plate_L_293720515"
+        }
+        displayName = "P155_License_plate_L_293720515"
+    )
+    {
+        token outputs:surface.connect = </Materials/P155_License_plate_L_293720515/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "P155_License_plate_L_293720515"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.57961774, 0.57961774, 0.57961774)
+            color3f inputs:diffuseColor.connect = </Materials/P155_License_plate_L_293720515/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0.7294118, 0.7294118, 0.7294118)
+            color3f inputs:emissiveColor.connect = </Materials/P155_License_plate_L_293720515/Emission.outputs:rgb>
+            float inputs:metallic = 1
+            float inputs:opacity = 1
+            float inputs:roughness = 0.9090909
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "P155_paizhao"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/P155_paizhao.png@
+            float4 inputs:scale = (0.57961774, 0.57961774, 0.57961774, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/P155_License_plate_L_293720515/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Emission" (
+            customData = {
+                string gltfImageName = "P155_paizhao"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/P155_paizhao.png@
+            float4 inputs:scale = (0.7294118, 0.7294118, 0.7294118, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/P155_License_plate_L_293720515/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

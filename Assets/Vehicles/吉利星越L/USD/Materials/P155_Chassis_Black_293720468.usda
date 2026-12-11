@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "P155_Chassis_Black_293720468" (
+        customData = {
+            string gltfMaterialName = "P155_Chassis_Black_293720468"
+        }
+        displayName = "P155_Chassis_Black_293720468"
+    )
+    {
+        token outputs:surface.connect = </Materials/P155_Chassis_Black_293720468/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "P155_Chassis_Black_293720468"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 1
+            float inputs:opacity = 1
+            float inputs:roughness = 1
+            token outputs:surface
+        }
+    }
+}
+

@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "TailCenter"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "TailCenter"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "TailCenter_Lens" (
+        prepend references = @./TailCenter_Lens.usda@
+    )
+    {
+    }
+
+    over "TailCenter_Emitter" (
+        prepend references = @./TailCenter_Emitter.usda@
+    )
+    {
+    }
+
+    over "TailCenter_Housing" (
+        prepend references = @./TailCenter_Housing.usda@
+    )
+    {
+    }
+}
+

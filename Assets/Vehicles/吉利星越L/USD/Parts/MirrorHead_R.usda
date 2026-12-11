@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "MirrorHead_R"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "MirrorHead_R"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "SideTurnLamp_R" (
+        prepend references = @./SideTurnLamp_R.usda@
+    )
+    {
+    }
+
+    over "MirrorHousing_R" (
+        prepend references = @./MirrorHousing_R.usda@
+    )
+    {
+    }
+}
+
