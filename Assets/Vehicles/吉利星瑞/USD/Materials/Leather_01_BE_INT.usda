@@ -43,14 +43,23 @@ def Scope "Materials"
         )
         {
             uniform token info:id = "UsdUVTexture"
-            float4 inputs:bias = (-1, -1, -1, 0)
+            float4 inputs:bias = (-1.5, -1.5, -1, 0)
             asset inputs:file = @../Textures/Leather_N.jpg@
-            float4 inputs:scale = (2, 2, 2, 1)
+            float4 inputs:scale = (3, 3, 2, 1)
             token inputs:sourceColorSpace = "raw"
-            float2 inputs:st.connect = </Materials/Leather_01_BE_INT/UV0.outputs:result>
+            float2 inputs:st.connect = </Materials/Leather_01_BE_INT/NormalUVTransform.outputs:result>
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float3 outputs:rgb
+        }
+
+        def Shader "NormalUVTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/Leather_01_BE_INT/UV0.outputs:result>
+            float2 inputs:scale = (40, 40)
+            float2 inputs:translation = (0, -39)
+            float2 outputs:result
         }
     }
 }

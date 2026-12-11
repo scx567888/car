@@ -48,7 +48,7 @@ def Scope "Materials"
             asset inputs:file = @../Textures/PlasticS_N_256x256.jpg@
             float4 inputs:scale = (2, 2, 2, 1)
             token inputs:sourceColorSpace = "raw"
-            float2 inputs:st.connect = </Materials/Plastic_06_BK_INT/UV0.outputs:result>
+            float2 inputs:st.connect = </Materials/Plastic_06_BK_INT/NormalUVTransform.outputs:result>
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float3 outputs:rgb
@@ -69,6 +69,15 @@ def Scope "Materials"
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float outputs:r
+        }
+
+        def Shader "NormalUVTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/Plastic_06_BK_INT/UV0.outputs:result>
+            float2 inputs:scale = (30, 30)
+            float2 inputs:translation = (0, -29)
+            float2 outputs:result
         }
     }
 }

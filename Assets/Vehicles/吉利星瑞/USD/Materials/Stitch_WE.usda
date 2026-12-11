@@ -21,11 +21,13 @@ def Scope "Materials"
         {
             uniform token info:id = "UsdPreviewSurface"
             color3f inputs:diffuseColor = (0.1746474, 0.34670407, 0.4286905)
+            color3f inputs:diffuseColor.connect = </Materials/Stitch_WE/ThreadColorAndOpacity.outputs:rgb>
             color3f inputs:emissiveColor = (0, 0, 0)
             float inputs:metallic = 1
             normal3f inputs:normal.connect = </Materials/Stitch_WE/Normal.outputs:rgb>
             float inputs:occlusion.connect = </Materials/Stitch_WE/Occlusion.outputs:r>
             float inputs:opacity = 1
+            float inputs:opacity.connect = </Materials/Stitch_WE/ThreadColorAndOpacity.outputs:a>
             float inputs:roughness = 0.9
             token outputs:surface
         }
@@ -44,9 +46,9 @@ def Scope "Materials"
         )
         {
             uniform token info:id = "UsdUVTexture"
-            float4 inputs:bias = (-1, -1, -1, 0)
+            float4 inputs:bias = (-2, -2, -1, 0)
             asset inputs:file = @../Textures/FX_N.png@
-            float4 inputs:scale = (2, 2, 2, 1)
+            float4 inputs:scale = (4, 4, 2, 1)
             token inputs:sourceColorSpace = "raw"
             float2 inputs:st.connect = </Materials/Stitch_WE/UV0.outputs:result>
             token inputs:wrapS = "repeat"
@@ -76,6 +78,19 @@ def Scope "Materials"
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float outputs:r
+        }
+
+        def Shader "ThreadColorAndOpacity"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/Stitch_Opacity.png@
+            float4 inputs:scale = (0.1746474, 0.34670407, 0.4286905, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/Stitch_WE/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:a
+            float3 outputs:rgb
         }
     }
 }

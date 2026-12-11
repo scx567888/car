@@ -48,7 +48,7 @@ def Scope "Materials"
             asset inputs:file = @../Textures/Carpet_D.jpg@
             float4 inputs:scale = (0.031896032, 0.0409152, 0.059511237, 1)
             token inputs:sourceColorSpace = "sRGB"
-            float2 inputs:st.connect = </Materials/Carpet/UV0.outputs:result>
+            float2 inputs:st.connect = </Materials/Carpet/BaseColorUVTransform.outputs:result>
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float3 outputs:rgb
@@ -61,11 +61,11 @@ def Scope "Materials"
         )
         {
             uniform token info:id = "UsdUVTexture"
-            float4 inputs:bias = (-1, -1, -1, 0)
+            float4 inputs:bias = (-0.5, -0.5, -1, 0)
             asset inputs:file = @../Textures/Carpet_N.jpg@
-            float4 inputs:scale = (2, 2, 2, 1)
+            float4 inputs:scale = (1, 1, 2, 1)
             token inputs:sourceColorSpace = "raw"
-            float2 inputs:st.connect = </Materials/Carpet/UV0.outputs:result>
+            float2 inputs:st.connect = </Materials/Carpet/NormalUVTransform.outputs:result>
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float3 outputs:rgb
@@ -93,6 +93,24 @@ def Scope "Materials"
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float outputs:r
+        }
+
+        def Shader "NormalUVTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/Carpet/UV0.outputs:result>
+            float2 inputs:scale = (15, 15)
+            float2 inputs:translation = (0, -14)
+            float2 outputs:result
+        }
+
+        def Shader "BaseColorUVTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/Carpet/UV0.outputs:result>
+            float2 inputs:scale = (15, 15)
+            float2 inputs:translation = (0, -14)
+            float2 outputs:result
         }
     }
 }

@@ -47,10 +47,19 @@ def Scope "Materials"
             asset inputs:file = @../Textures/Seatbell_N.jpg@
             float4 inputs:scale = (2, 2, 2, 1)
             token inputs:sourceColorSpace = "raw"
-            float2 inputs:st.connect = </Materials/Special_03/UV0.outputs:result>
+            float2 inputs:st.connect = </Materials/Special_03/NormalUVTransform.outputs:result>
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float3 outputs:rgb
+        }
+
+        def Shader "NormalUVTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/Special_03/UV0.outputs:result>
+            float2 inputs:scale = (1, 80)
+            float2 inputs:translation = (0, -79)
+            float2 outputs:result
         }
     }
 }

@@ -48,7 +48,7 @@ def Scope "Materials"
             asset inputs:file = @../Textures/Carpet_D.jpg@
             float4 inputs:scale = (0.22696587, 0.22696587, 0.22696587, 1)
             token inputs:sourceColorSpace = "sRGB"
-            float2 inputs:st.connect = </Materials/Special_01/UV0.outputs:result>
+            float2 inputs:st.connect = </Materials/Special_01/BaseColorUVTransform.outputs:result>
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float3 outputs:rgb
@@ -65,7 +65,7 @@ def Scope "Materials"
             asset inputs:file = @../Textures/Carpet_N.jpg@
             float4 inputs:scale = (2, 2, 2, 1)
             token inputs:sourceColorSpace = "raw"
-            float2 inputs:st.connect = </Materials/Special_01/UV0.outputs:result>
+            float2 inputs:st.connect = </Materials/Special_01/NormalUVTransform.outputs:result>
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float3 outputs:rgb
@@ -86,6 +86,24 @@ def Scope "Materials"
             token inputs:wrapS = "repeat"
             token inputs:wrapT = "repeat"
             float outputs:r
+        }
+
+        def Shader "NormalUVTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/Special_01/UV0.outputs:result>
+            float2 inputs:scale = (15, 15)
+            float2 inputs:translation = (0, -14)
+            float2 outputs:result
+        }
+
+        def Shader "BaseColorUVTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/Special_01/UV0.outputs:result>
+            float2 inputs:scale = (15, 15)
+            float2 inputs:translation = (0, -14)
+            float2 outputs:result
         }
     }
 }
