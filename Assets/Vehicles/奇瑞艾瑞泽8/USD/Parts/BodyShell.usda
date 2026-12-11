@@ -132,14 +132,14 @@ def Xform "BodyShell"
     {
     }
 
-    over "FrontWipers" (
-        prepend references = @./FrontWipers.usda@
+    over "X_HighStopLens" (
+        prepend references = @./X_HighStopLens.usda@
     )
     {
     }
 
-    over "HighStopLamp" (
-        prepend references = @./HighStopLamp.usda@
+    over "FrontWipers" (
+        prepend references = @./FrontWipers.usda@
     )
     {
     }

@@ -72,8 +72,8 @@ def Mesh "RearBumper" (
     {
     }
 
-    over "RearFogLamp_C" (
-        prepend references = @./RearFogLamp_C.usda@
+    over "X_RearCenterReflector" (
+        prepend references = @./X_RearCenterReflector.usda@
     )
     {
     }

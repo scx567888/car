@@ -35,17 +35,5 @@ def Xform "TailOuter_L"
     )
     {
     }
-
-    over "TailOuter_L_StopEmitter" (
-        prepend references = @./TailOuter_L_StopEmitter.usda@
-    )
-    {
-    }
-
-    over "TailOuter_L_TurnEmitter" (
-        prepend references = @./TailOuter_L_TurnEmitter.usda@
-    )
-    {
-    }
 }
 

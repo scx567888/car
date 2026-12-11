@@ -24,32 +24,14 @@ def Xform "X_RearLightBar"
     {
     }
 
+    over "RearLightBar_Optics" (
+        prepend references = @./RearLightBar_Optics.usda@
+    )
+    {
+    }
+
     over "RearLightBar_Emitter" (
         prepend references = @./RearLightBar_Emitter.usda@
-    )
-    {
-    }
-
-    over "X_RearTurnInnerEmitter_L" (
-        prepend references = @./X_RearTurnInnerEmitter_L.usda@
-    )
-    {
-    }
-
-    over "ReverseLamp_L" (
-        prepend references = @./ReverseLamp_L.usda@
-    )
-    {
-    }
-
-    over "X_RearTurnInnerEmitter_R" (
-        prepend references = @./X_RearTurnInnerEmitter_R.usda@
-    )
-    {
-    }
-
-    over "ReverseLamp_R" (
-        prepend references = @./ReverseLamp_R.usda@
     )
     {
     }

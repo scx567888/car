@@ -85,11 +85,5 @@ def Mesh "MirrorHead_L" (
     )
     {
     }
-
-    over "SideTurnLamp_L" (
-        prepend references = @./SideTurnLamp_L.usda@
-    )
-    {
-    }
 }
 

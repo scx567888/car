@@ -684,174 +684,6 @@
         "state": "separate",
         "path": "Vehicle/Bodywork/Interior/CargoFloor"
       },
-      "HeadLamp_L.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_LowEmitter"
-      },
-      "X_HighBeamEmitter_L": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_HighEmitter"
-      },
-      "FrontDayLamp_L": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontDayLamp_L"
-      },
-      "FrontDayLamp_L.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontDayLamp_L/FrontDayLamp_L_Emitter"
-      },
-      "FrontTurnLamp_L": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontTurnLamp_L"
-      },
-      "FrontTurnLamp_L.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontTurnLamp_L/FrontTurnLamp_L_Emitter"
-      },
-      "HeadLamp_L.LampReflector": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_Optics"
-      },
-      "Mount_LowBeam_L": {
-        "state": "anchor",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/Mount_LowBeam_L"
-      },
-      "Mount_HighBeam_L": {
-        "state": "anchor",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/Mount_HighBeam_L"
-      },
-      "SideTurnLamp_L": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/Mirror_L/MirrorHead_L/SideTurnLamp_L"
-      },
-      "SideTurnLamp_L.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FL/Mirror_L/MirrorHead_L/SideTurnLamp_L/SideTurnLamp_L_Emitter"
-      },
-      "X_StopEmitter_L": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_StopEmitter"
-      },
-      "X_RearTurnOuterEmitter_L": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_TurnEmitter"
-      },
-      "X_RearTurnInnerEmitter_L": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/X_RearLightBar/X_RearTurnInnerEmitter_L"
-      },
-      "ReverseLamp_L": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/X_RearLightBar/ReverseLamp_L"
-      },
-      "ReverseLamp_L.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/X_RearLightBar/ReverseLamp_L/ReverseLamp_L_Emitter"
-      },
-      "HeadLamp_R.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_LowEmitter"
-      },
-      "X_HighBeamEmitter_R": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_HighEmitter"
-      },
-      "FrontDayLamp_R": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontDayLamp_R"
-      },
-      "FrontDayLamp_R.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontDayLamp_R/FrontDayLamp_R_Emitter"
-      },
-      "FrontTurnLamp_R": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontTurnLamp_R"
-      },
-      "FrontTurnLamp_R.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontTurnLamp_R/FrontTurnLamp_R_Emitter"
-      },
-      "HeadLamp_R.LampReflector": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_Optics"
-      },
-      "Mount_LowBeam_R": {
-        "state": "anchor",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/Mount_LowBeam_R"
-      },
-      "Mount_HighBeam_R": {
-        "state": "anchor",
-        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/Mount_HighBeam_R"
-      },
-      "SideTurnLamp_R": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/Mirror_R/MirrorHead_R/SideTurnLamp_R"
-      },
-      "SideTurnLamp_R.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Door_FR/Mirror_R/MirrorHead_R/SideTurnLamp_R/SideTurnLamp_R_Emitter"
-      },
-      "X_StopEmitter_R": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_StopEmitter"
-      },
-      "X_RearTurnOuterEmitter_R": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_TurnEmitter"
-      },
-      "X_RearTurnInnerEmitter_R": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/X_RearLightBar/X_RearTurnInnerEmitter_R"
-      },
-      "ReverseLamp_R": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/X_RearLightBar/ReverseLamp_R"
-      },
-      "ReverseLamp_R.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/X_RearLightBar/ReverseLamp_R/ReverseLamp_R_Emitter"
-      },
-      "HighStopLamp": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HighStopLamp"
-      },
-      "HighStopLamp.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/HighStopLamp/HighStopLamp_Emitter"
-      },
-      "RearFogLamp_C": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/RearBumper/RearFogLamp_C"
-      },
-      "RearFogLamp_C.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/BodyShell/RearBumper/RearFogLamp_C/RearFogLamp_C_Emitter"
-      },
-      "PlateLamp_L": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/PlateLamp_L"
-      },
-      "PlateLamp_L.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/PlateLamp_L/PlateLamp_L_Emitter"
-      },
-      "Mount_PlateIllumination_L": {
-        "state": "anchor",
-        "path": "Vehicle/Bodywork/Hatch/PlateLamp_L/Mount_PlateIllumination_L"
-      },
-      "PlateLamp_R": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/PlateLamp_R"
-      },
-      "PlateLamp_R.LampEmitter": {
-        "state": "separate",
-        "path": "Vehicle/Bodywork/Hatch/PlateLamp_R/PlateLamp_R_Emitter"
-      },
-      "Mount_PlateIllumination_R": {
-        "state": "anchor",
-        "path": "Vehicle/Bodywork/Hatch/PlateLamp_R/Mount_PlateIllumination_R"
-      },
       "Suspension_FL": {
         "state": "absent",
         "note": "展厅底部没有可独立归属的悬挂几何。"
@@ -883,6 +715,14 @@
       "Door_RR_InteriorHandle": {
         "state": "unknown",
         "note": "源门内饰没有确认可独立驱动的把手几何。"
+      },
+      "X_RearCenterReflector": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/RearBumper/X_RearCenterReflector"
+      },
+      "X_HighStopLens": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/X_HighStopLens"
       }
     },
     "wheels": {
@@ -1086,144 +926,6 @@
       }
     },
     "lighting": {
-      "LowBeam_L": {
-        "fixtures": [
-          "HeadLamp_L"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_LowEmitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 3.1
-          }
-        ],
-        "projections": [
-          {
-            "anchor": "Mount_LowBeam_L",
-            "rangeM": 34,
-            "intensityCd": 10000,
-            "outerConeDeg": 42
-          }
-        ]
-      },
-      "HighBeam_L": {
-        "fixtures": [
-          "HeadLamp_L"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_HighEmitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 4.4
-          }
-        ],
-        "projections": [
-          {
-            "anchor": "Mount_HighBeam_L",
-            "rangeM": 55,
-            "intensityCd": 19000,
-            "outerConeDeg": 29
-          }
-        ]
-      },
-      "DaytimeRunning_L": {
-        "fixtures": [
-          "FrontDayLamp_L"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontDayLamp_L/FrontDayLamp_L_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 2.25
-          }
-        ],
-        "priority": 10
-      },
-      "FrontPosition_L": {
-        "fixtures": [
-          "FrontDayLamp_L"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontDayLamp_L/FrontDayLamp_L_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 0.95
-          }
-        ],
-        "priority": 5
-      },
-      "FrontIndicator_L": {
-        "fixtures": [
-          "FrontTurnLamp_L"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/FrontTurnLamp_L/FrontTurnLamp_L_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.12,
-              0.006
-            ],
-            "strength": 4.4
-          }
-        ]
-      },
-      "SideIndicator_L": {
-        "fixtures": [
-          "SideTurnLamp_L"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/Door_FL/Mirror_L/MirrorHead_L/SideTurnLamp_L/SideTurnLamp_L_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.12,
-              0.006
-            ],
-            "strength": 3.5
-          }
-        ]
-      },
       "RearPosition_L": {
         "fixtures": [
           "TailOuter_L"
@@ -1237,237 +939,10 @@
             ],
             "colorLinear": [
               1,
-              0.019,
-              0.012
+              0.02,
+              0.01
             ],
             "strength": 1.1
-          },
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_StopEmitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.019,
-              0.012
-            ],
-            "strength": 0.85
-          }
-        ],
-        "priority": 5
-      },
-      "Stop_L": {
-        "fixtures": [
-          "TailOuter_L"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_StopEmitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.019,
-              0.012
-            ],
-            "strength": 4.5
-          }
-        ],
-        "priority": 20
-      },
-      "RearIndicator_L": {
-        "fixtures": [
-          "TailOuter_L",
-          "X_RearLightBar"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_TurnEmitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.12,
-              0.006
-            ],
-            "strength": 3.25
-          },
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/X_RearLightBar/X_RearTurnInnerEmitter_L",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.12,
-              0.006
-            ],
-            "strength": 3.25
-          }
-        ]
-      },
-      "Reverse_L": {
-        "fixtures": [
-          "ReverseLamp_L"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/X_RearLightBar/ReverseLamp_L/ReverseLamp_L_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 17
-          }
-        ]
-      },
-      "LowBeam_R": {
-        "fixtures": [
-          "HeadLamp_R"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_LowEmitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 3.1
-          }
-        ],
-        "projections": [
-          {
-            "anchor": "Mount_LowBeam_R",
-            "rangeM": 34,
-            "intensityCd": 10000,
-            "outerConeDeg": 42
-          }
-        ]
-      },
-      "HighBeam_R": {
-        "fixtures": [
-          "HeadLamp_R"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_HighEmitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 4.4
-          }
-        ],
-        "projections": [
-          {
-            "anchor": "Mount_HighBeam_R",
-            "rangeM": 55,
-            "intensityCd": 19000,
-            "outerConeDeg": 29
-          }
-        ]
-      },
-      "DaytimeRunning_R": {
-        "fixtures": [
-          "FrontDayLamp_R"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontDayLamp_R/FrontDayLamp_R_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 2.25
-          }
-        ],
-        "priority": 10
-      },
-      "FrontPosition_R": {
-        "fixtures": [
-          "FrontDayLamp_R"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontDayLamp_R/FrontDayLamp_R_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 0.95
-          }
-        ],
-        "priority": 5
-      },
-      "FrontIndicator_R": {
-        "fixtures": [
-          "FrontTurnLamp_R"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/FrontTurnLamp_R/FrontTurnLamp_R_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.12,
-              0.006
-            ],
-            "strength": 4.4
-          }
-        ]
-      },
-      "SideIndicator_R": {
-        "fixtures": [
-          "SideTurnLamp_R"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/Door_FR/Mirror_R/MirrorHead_R/SideTurnLamp_R/SideTurnLamp_R_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.12,
-              0.006
-            ],
-            "strength": 3.5
           }
         ]
       },
@@ -1484,99 +959,10 @@
             ],
             "colorLinear": [
               1,
-              0.019,
-              0.012
+              0.02,
+              0.01
             ],
             "strength": 1.1
-          },
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_StopEmitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.019,
-              0.012
-            ],
-            "strength": 0.85
-          }
-        ],
-        "priority": 5
-      },
-      "Stop_R": {
-        "fixtures": [
-          "TailOuter_R"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_StopEmitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.019,
-              0.012
-            ],
-            "strength": 4.5
-          }
-        ],
-        "priority": 20
-      },
-      "RearIndicator_R": {
-        "fixtures": [
-          "TailOuter_R",
-          "X_RearLightBar"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_TurnEmitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.12,
-              0.006
-            ],
-            "strength": 3.25
-          },
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/X_RearLightBar/X_RearTurnInnerEmitter_R",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.12,
-              0.006
-            ],
-            "strength": 3.25
-          }
-        ]
-      },
-      "Reverse_R": {
-        "fixtures": [
-          "ReverseLamp_R"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/X_RearLightBar/ReverseLamp_R/ReverseLamp_R_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 17
           }
         ]
       },
@@ -1593,112 +979,16 @@
             ],
             "colorLinear": [
               1,
-              0.019,
-              0.012
+              0.02,
+              0.01
             ],
             "strength": 1.1
-          }
-        ]
-      },
-      "HighMountStop": {
-        "fixtures": [
-          "HighStopLamp"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/HighStopLamp/HighStopLamp_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.019,
-              0.012
-            ],
-            "strength": 10
-          }
-        ]
-      },
-      "RearFogCenter": {
-        "fixtures": [
-          "RearFogLamp_C"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/BodyShell/RearBumper/RearFogLamp_C/RearFogLamp_C_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              1,
-              0.019,
-              0.012
-            ],
-            "strength": 11
-          }
-        ]
-      },
-      "PlateIllumination_L": {
-        "fixtures": [
-          "PlateLamp_L"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/PlateLamp_L/PlateLamp_L_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 2.1
-          }
-        ],
-        "projections": [
-          {
-            "anchor": "Mount_PlateIllumination_L",
-            "rangeM": 0.36,
-            "intensityCd": 90,
-            "outerConeDeg": 110
-          }
-        ]
-      },
-      "PlateIllumination_R": {
-        "fixtures": [
-          "PlateLamp_R"
-        ],
-        "targets": [
-          {
-            "kind": "emissive",
-            "path": "Vehicle/Bodywork/Hatch/PlateLamp_R/PlateLamp_R_Emitter",
-            "primitiveIndices": [
-              0
-            ],
-            "colorLinear": [
-              0.88,
-              0.94,
-              1.0
-            ],
-            "strength": 2.1
-          }
-        ],
-        "projections": [
-          {
-            "anchor": "Mount_PlateIllumination_R",
-            "rangeM": 0.36,
-            "intensityCd": 90,
-            "outerConeDeg": 110
           }
         ]
       }
     },
     "inventory": {
-      "triangleCount": 334506,
+      "triangleCount": 334502,
       "embeddedImageCount": 0,
       "skinCount": 0,
       "morphMeshCount": 0,
@@ -1748,14 +1038,6 @@
       "roadRef3": {
         "title": "ZOL · 年款轮距",
         "url": "https://detail.zol.com.cn/car/index1984001.shtml"
-      },
-      "lightManual": {
-        "title": "奇瑞艾瑞泽 8 使用手册 · 外灯布局图",
-        "url": "https://elan-chery.ru/wp-content/uploads/2025/07/arrizo-8.pdf#page=3"
-      },
-      "lightTeardown": {
-        "title": "车灯研究院 · 艾瑞泽 8 前大灯拆解",
-        "url": "https://www.dengdengschool.com/article/dengjuchaijie/4136.html"
       }
     },
     "fields": {
@@ -1778,11 +1060,9 @@
       "/model/lighting": {
         "status": "inferred",
         "sources": [
-          "showroom",
-          "lightManual",
-          "lightTeardown"
+          "showroom"
         ],
-        "method": "保留展厅尾灯位置灯，按原车灯具排布、源网格和灯具图集划分其他功能区。倒车灯及转向灯子区为当前素材上的预览归属，近远光角度和光强为游戏预览值。仅后牌照灯补了两块小发光面。"
+        "method": "按展厅点灯时切换的红色灯段组织后位置灯预览。具体实车亮度和各类光区仍需核实。"
       }
     },
     "notes": [
