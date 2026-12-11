@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Blight_02_WE" (
+        customData = {
+            string gltfMaterialName = "Blight_02_WE"
+        }
+        displayName = "Blight_02_WE"
+    )
+    {
+        token outputs:surface.connect = </Materials/Blight_02_WE/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Blight_02_WE"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.107023105, 0.107023105, 0.107023105)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 1
+            float inputs:opacity = 1
+            float inputs:roughness = 0.16
+            token outputs:surface
+        }
+    }
+}
+

@@ -1,0 +1,63 @@
+#usda 1.0
+(
+    defaultPrim = "Door_FR"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Door_FR"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.9206455, 0.6185358, 0.92182136)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Mirror_R" (
+        prepend references = @./Mirror_R.usda@
+    )
+    {
+    }
+
+    over "Door_FR_ExteriorHandle" (
+        prepend references = @./Door_FR_ExteriorHandle.usda@
+    )
+    {
+    }
+
+    over "Door_FR_Shell" (
+        prepend references = @./Door_FR_Shell.usda@
+    )
+    {
+    }
+
+    over "Door_FR_Glass_001" (
+        prepend references = @./Door_FR_Glass_001.usda@
+    )
+    {
+    }
+
+    over "Door_FR_Weatherstrip" (
+        prepend references = @./Door_FR_Weatherstrip.usda@
+    )
+    {
+    }
+
+    over "Door_FR_InteriorHandle" (
+        prepend references = @./Door_FR_InteriorHandle.usda@
+    )
+    {
+    }
+
+    over "Door_FR_ExteriorTrim_001" (
+        prepend references = @./Door_FR_ExteriorTrim_001.usda@
+    )
+    {
+    }
+
+    over "Door_FR_InteriorTrim_001" (
+        prepend references = @./Door_FR_InteriorTrim_001.usda@
+    )
+    {
+    }
+}
+

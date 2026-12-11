@@ -1,0 +1,92 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Tire" (
+        customData = {
+            string gltfMaterialName = "Tire"
+        }
+        displayName = "Tire"
+    )
+    {
+        token outputs:surface.connect = </Materials/Tire/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Tire"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.027320892, 0.027320892, 0.027320892)
+            color3f inputs:diffuseColor.connect = </Materials/Tire/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            normal3f inputs:normal.connect = </Materials/Tire/Normal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/Tire/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.81
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "Hub_D"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/Hub_D.jpg@
+            float4 inputs:scale = (0.027320892, 0.027320892, 0.027320892, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/Tire/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "Hub_N"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/Hub_N.jpg@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/Tire/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "Hub_D"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (0.3, 0, 0, 0)
+            asset inputs:file = @../Textures/Hub_D.jpg@
+            float4 inputs:scale = (0.7, 1, 1, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/Tire/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Logo_03" (
+        customData = {
+            string gltfMaterialName = "Logo_03"
+        }
+        displayName = "Logo_03"
+    )
+    {
+        token outputs:surface.connect = </Materials/Logo_03/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Logo_03"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.8796224, 0.8796224, 0.8796224)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 1
+            float inputs:opacity = 1
+            float inputs:roughness = 0.68
+            token outputs:surface
+        }
+    }
+}
+

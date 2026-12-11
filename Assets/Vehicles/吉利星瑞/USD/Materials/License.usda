@@ -1,0 +1,72 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "License" (
+        customData = {
+            string gltfMaterialName = "License"
+        }
+        displayName = "License"
+    )
+    {
+        token outputs:surface.connect = </Materials/License/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "License"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0, 0, 0)
+            color3f inputs:diffuseColor.connect = </Materials/License/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (1, 1, 1)
+            color3f inputs:emissiveColor.connect = </Materials/License/Emission.outputs:rgb>
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:roughness = 0.16
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "CHEPAI_D"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/CHEPAI_D.png@
+            float4 inputs:scale = (0, 0, 0, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/License/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Emission" (
+            customData = {
+                string gltfImageName = "CHEPAI_D"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/CHEPAI_D.png@
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/License/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

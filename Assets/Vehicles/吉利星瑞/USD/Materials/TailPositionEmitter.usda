@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "TailPositionEmitter" (
+        customData = {
+            string gltfMaterialName = "TailPositionEmitter"
+        }
+        displayName = "TailPositionEmitter"
+    )
+    {
+        token outputs:surface.connect = </Materials/TailPositionEmitter/PreviewSurface.outputs:surface>
+        custom bool vehicle:dynamicEmission = 1
+        custom string vehicle:materialId = "TailPositionEmitter"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 0, 0)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.12
+            float inputs:opacity = 1
+            float inputs:roughness = 0.16
+            token outputs:surface
+        }
+    }
+}
+

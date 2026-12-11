@@ -1,0 +1,75 @@
+#usda 1.0
+(
+    defaultPrim = "Interior"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Interior"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Carpet" (
+        prepend references = @./Carpet.usda@
+    )
+    {
+    }
+
+    over "TrunkLiner" (
+        prepend references = @./TrunkLiner.usda@
+    )
+    {
+    }
+
+    over "Headliner" (
+        prepend references = @./Headliner.usda@
+    )
+    {
+    }
+
+    over "SunVisor_L" (
+        prepend references = @./SunVisor_L.usda@
+    )
+    {
+    }
+
+    over "SunVisor_R" (
+        prepend references = @./SunVisor_R.usda@
+    )
+    {
+    }
+
+    over "InteriorMirror" (
+        prepend references = @./InteriorMirror.usda@
+    )
+    {
+    }
+
+    over "Dashboard" (
+        prepend references = @./Dashboard.usda@
+    )
+    {
+    }
+
+    over "CenterConsole" (
+        prepend references = @./CenterConsole.usda@
+    )
+    {
+    }
+
+    over "PedalSet" (
+        prepend references = @./PedalSet.usda@
+    )
+    {
+    }
+
+    over "CabinShell" (
+        prepend references = @./CabinShell.usda@
+    )
+    {
+    }
+}
+

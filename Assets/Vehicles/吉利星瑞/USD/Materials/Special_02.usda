@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Special_02" (
+        customData = {
+            string gltfMaterialName = "Special_02"
+        }
+        displayName = "Special_02"
+    )
+    {
+        token outputs:surface.connect = </Materials/Special_02/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Special_02"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.19461784, 0.19461784, 0.19461784)
+            color3f inputs:emissiveColor = (0.07450981, 0.07450981, 0.07450981)
+            float inputs:metallic = 0.409
+            normal3f inputs:normal.connect = </Materials/Special_02/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.16
+            token outputs:surface
+        }
+
+        def Shader "UV1"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st1"
+            float2 outputs:result
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "Seatbell_N"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/Seatbell_N.jpg@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/Special_02/UV1.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    defaultPrim = "Wheel_RR"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Wheel_RR"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.79126793, 0.3541272, -1.4)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Wheel_RR_Wheel" (
+        prepend references = @./Wheel_RR_Wheel.usda@
+    )
+    {
+    }
+
+    over "Wheel_RR_LugNuts" (
+        prepend references = @./Wheel_RR_LugNuts.usda@
+    )
+    {
+    }
+
+    over "Wheel_RR_CenterCap" (
+        prepend references = @./Wheel_RR_CenterCap.usda@
+    )
+    {
+    }
+
+    over "Wheel_RR_Tire" (
+        prepend references = @./Wheel_RR_Tire.usda@
+    )
+    {
+    }
+}
+

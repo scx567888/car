@@ -1,0 +1,99 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "BrakeD" (
+        customData = {
+            string gltfMaterialName = "BrakeD"
+        }
+        displayName = "BrakeD"
+    )
+    {
+        token outputs:surface.connect = </Materials/BrakeD/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "BrakeD"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.11193243, 0.11193243, 0.11193243)
+            color3f inputs:diffuseColor.connect = </Materials/BrakeD/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 1
+            normal3f inputs:normal.connect = </Materials/BrakeD/Normal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/BrakeD/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.1804
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "BrakeDisc_D"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/BrakeDisc_D.jpg@
+            float4 inputs:scale = (0.11193243, 0.11193243, 0.11193243, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/BrakeD/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "BrakeDisc_N"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/BrakeDisc_N.jpg@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/BrakeD/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "UV1"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st1"
+            float2 outputs:result
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "Tire_AO"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (0.3, 0, 0, 0)
+            asset inputs:file = @../Textures/Tire_AO.jpg@
+            float4 inputs:scale = (0.7, 1, 1, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/BrakeD/UV1.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

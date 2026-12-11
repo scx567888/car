@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Chrome_03_WE_INT" (
+        customData = {
+            string gltfMaterialName = "Chrome_03_WE_INT"
+        }
+        displayName = "Chrome_03_WE_INT"
+    )
+    {
+        token outputs:surface.connect = </Materials/Chrome_03_WE_INT/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Chrome_03_WE_INT"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            color3f inputs:emissiveColor = (0.1882353, 0.1882353, 0.1882353)
+            float inputs:metallic = 0.618
+            float inputs:occlusion.connect = </Materials/Chrome_03_WE_INT/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.3
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "INT_AO"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (0.3, 0, 0, 0)
+            asset inputs:file = @../Textures/INT_AO.jpg@
+            float4 inputs:scale = (0.7, 1, 1, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/Chrome_03_WE_INT/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

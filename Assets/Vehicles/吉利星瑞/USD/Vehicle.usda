@@ -1,0 +1,164 @@
+#usda 1.0
+(
+    defaultPrim = "Vehicle"
+    framesPerSecond = 30
+    metersPerUnit = 1
+    timeCodesPerSecond = 1
+    upAxis = "Y"
+)
+
+def Xform "Vehicle"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Xform "Bodywork"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "BodyShell" (
+            prepend references = @./Parts/BodyShell.usda@
+        )
+        {
+        }
+
+        over "Hatch" (
+            prepend references = @./Parts/Hatch.usda@
+        )
+        {
+        }
+
+        over "Hood" (
+            prepend references = @./Parts/Hood.usda@
+        )
+        {
+        }
+
+        over "Door_FL" (
+            prepend references = @./Parts/Door_FL.usda@
+        )
+        {
+        }
+
+        over "Door_FR" (
+            prepend references = @./Parts/Door_FR.usda@
+        )
+        {
+        }
+
+        over "Door_RL" (
+            prepend references = @./Parts/Door_RL.usda@
+        )
+        {
+        }
+
+        over "Door_RR" (
+            prepend references = @./Parts/Door_RR.usda@
+        )
+        {
+        }
+
+        over "Interior" (
+            prepend references = @./Parts/Interior.usda@
+        )
+        {
+        }
+    }
+
+    def Xform "WheelVisuals"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Wheel_FL" (
+            prepend references = @./Parts/Wheel_FL.usda@
+        )
+        {
+        }
+
+        over "Wheel_FR" (
+            prepend references = @./Parts/Wheel_FR.usda@
+        )
+        {
+        }
+
+        over "Wheel_RL" (
+            prepend references = @./Parts/Wheel_RL.usda@
+        )
+        {
+        }
+
+        over "Wheel_RR" (
+            prepend references = @./Parts/Wheel_RR.usda@
+        )
+        {
+        }
+    }
+
+    def Xform "BrakeVisuals"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Brake_FL" (
+            prepend references = @./Parts/Brake_FL.usda@
+        )
+        {
+        }
+
+        over "Brake_FR" (
+            prepend references = @./Parts/Brake_FR.usda@
+        )
+        {
+        }
+
+        over "Brake_RL" (
+            prepend references = @./Parts/Brake_RL.usda@
+        )
+        {
+        }
+
+        over "Brake_RR" (
+            prepend references = @./Parts/Brake_RR.usda@
+        )
+        {
+        }
+    }
+
+    def Scope "Animations"
+    {
+        over "HatchClose" (
+            prepend references = @./Animations/HatchClose.usda@</HatchClose>
+        )
+        {
+        }
+
+        over "HatchOpen" (
+            prepend references = @./Animations/HatchOpen.usda@</HatchOpen>
+        )
+        {
+        }
+
+        over "SunroofClose" (
+            prepend references = @./Animations/SunroofClose.usda@</SunroofClose>
+        )
+        {
+        }
+
+        over "SunroofOpen" (
+            prepend references = @./Animations/SunroofOpen.usda@</SunroofOpen>
+        )
+        {
+        }
+    }
+}
+
