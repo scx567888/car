@@ -1321,7 +1321,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - baseColorTexture:
-        m_Texture: {fileID: -597577572708243976, guid: 163ee2ce6eae55f4fa695240db7737dd, type: 3}
+        m_Texture: {fileID: 2800000, guid: 26edfcc3df0211a4786e2aed2d607fa1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - clearcoatRoughnessTexture:
@@ -4012,7 +4012,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - baseColorTexture:
-        m_Texture: {fileID: -597577572708243976, guid: 163ee2ce6eae55f4fa695240db7737dd, type: 3}
+        m_Texture: {fileID: 2800000, guid: 26edfcc3df0211a4786e2aed2d607fa1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - clearcoatRoughnessTexture:
@@ -4923,7 +4923,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - baseColorTexture:
-        m_Texture: {fileID: -597577572708243976, guid: 163ee2ce6eae55f4fa695240db7737dd, type: 3}
+        m_Texture: {fileID: 2800000, guid: 26edfcc3df0211a4786e2aed2d607fa1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - clearcoatRoughnessTexture:

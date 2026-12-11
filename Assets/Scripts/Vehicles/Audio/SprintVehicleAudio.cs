@@ -272,7 +272,7 @@ public sealed class SprintVehicleAudio : MonoBehaviour
         bool vertical = Mathf.Abs(contact.normal.y) > .62f;
         if (speed < (vertical ? 3.65f : 1.7f) || delta < (vertical ? .63f : .22f)) return;
         var other = collision.rigidbody ? collision.rigidbody.GetComponent<SprintVehicleAudio>() : null;
-        if (other && other != this && (other.player && !player || other.player == player && GetInstanceID() > other.GetInstanceID()))
+        if (other && other != this && (other.player && !player || other.player == player && GetEntityId().CompareTo(other.GetEntityId()) > 0))
             return;
         float severity = Mathf.InverseLerp(.25f, 9f, delta) * .64f + Mathf.InverseLerp(2f, 32f, speed) * .36f;
         bool metal = collision.rigidbody || (collision.collider.sharedMaterial &&

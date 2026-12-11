@@ -656,8 +656,9 @@ MonoBehaviour:
   forestPreview: {fileID: 2800000, guid: 33f92f56604f4574abbe2afcdcd3b42f, type: 3}
   abyssalPreview: {fileID: 2800000, guid: afdd92e6c674e784db026d8c941f1442, type: 3}
   garage:
-  - {fileID: 11400000, guid: 36f8d93c7adac5947838d62915389332, type: 2}
-  - {fileID: 11400000, guid: 98febbada134de4468e5f3feefe4d9e9, type: 2}
+  - {fileID: 11400000, guid: b70a21a8281c9e74b94d4bb8f3e52029, type: 2}
+  - {fileID: 11400000, guid: 7955a31de7183de46b36ed020d60f760, type: 2}
+  - {fileID: 11400000, guid: 13ffadc1577125b4ca3825b51ad80b41, type: 2}
   previewCamera: {fileID: 1132808829}
   previewAnchor: {fileID: 747994048}
 --- !u!4 &1614235850

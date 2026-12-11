@@ -268,6 +268,7 @@ public sealed class SprintVehicleDamage : MonoBehaviour
 
         Deform(point,normal,Vector3.zero,reach,depth);
         chassis.Dent(contact.point,contact.normal,reach,depth);
+        vehicle.ApplyWheelImpact(point, normal, reach, depth, speed, delta, pressure);
         UpdateRoofRails();
         if(point.z>length*.24f || depth>.28f && Mathf.Abs(point.z)>length*.25f)
             powerLoss=Mathf.Clamp01(powerLoss+depth*.93f);

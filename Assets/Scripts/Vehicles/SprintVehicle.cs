@@ -7,6 +7,7 @@ public sealed class SprintVehicle : MonoBehaviour
     [SerializeField] private Transform[] wheelVisuals;
     [SerializeField] private SprintCarDefinition[] garage;
     [SerializeField] private SprintCarDefinition opponentDefinition;
+    [SerializeField] private bool useWheelColliderChassis;
 
     private const float DirectionShiftDelay = .20f;
     private const float IdleRpm = 950f;
@@ -18,7 +19,7 @@ public sealed class SprintVehicle : MonoBehaviour
     private SprintCarDefinition tuning;
     private SprintTireCompound compound;
     private SprintVehicleDamage damage;
-    private SprintMechanicalChassis mechanical;
+    private ISprintChassis mechanical;
     private Rigidbody body;
     private SprintVehicleLighting vehicleLighting;
     private SprintVehiclePresentation presentation;
@@ -54,7 +55,6 @@ public sealed class SprintVehicle : MonoBehaviour
     internal float RoughRoadAudio => mechanical?.RoughRoadAudio ?? 0f;
     internal int MechanicalFailedMountCount => mechanical?.FailedMountCount ?? 0;
     internal float MechanicalSeparatedMass => mechanical?.SeparatedMass ?? 0f;
-    internal bool HasPhysicalDriveline => mechanical?.HasPhysicalDriveline ?? false;
     internal bool HasPhysicalCarriers => mechanical?.HasPhysicalCarriers ?? false;
     internal bool DriveInterrupted => mechanical?.DriveInterrupted ?? false;
     internal Vector2? MechanicalRearTorque => mechanical?.RearOutputTorque;
@@ -71,22 +71,21 @@ public sealed class SprintVehicle : MonoBehaviour
         return result;
     }
 
-    public int WheelCondition(int index)
+    public int WheelCondition(int index) => mechanical?.WheelCondition(index) ?? 0;
+
+    internal void ApplyWheelImpact(Vector3 point, Vector3 normal, float reach, float depth, float speed, float deltaSpeed, bool pressure)
     {
-        if (mechanical == null) return 0;
-        if (!mechanical.WheelAttached(index)) return 3;
-        if (mechanical.WheelFlat(index)) return 2;
-        return mechanical.WheelSteeringConnected(index) && mechanical.WheelBrakeConnected(index) &&
-            mechanical.WheelDriveConnected(index) && !mechanical.AlignmentDamaged(index) ? 0 : 1;
+        if (mechanical is SprintWheelColliderChassis wheels)
+            wheels.ApplyImpact(point, normal, reach, depth, speed, deltaSpeed, pressure);
     }
 
     private void Awake()
     {
-        tuning = HasPlayerDriver ? garage[SprintCarDefinition.SelectedIndex(garage.Length)] : opponentDefinition;
+        int selection = HasPlayerDriver ? SprintCarDefinition.SelectedIndex(garage) : -1;
+        tuning = selection >= 0 ? garage[selection] : opponentDefinition;
         if (!tuning) tuning = ScriptableObject.CreateInstance<SprintCarDefinition>();
         compound = HasPlayerDriver ? SprintTireCompound.For(tuning) : SprintTireCompound.Options[1];
-        // Existing scene files still contain the former wheel components. The rigid-body
-        // wheels are the sole running wheels, so disable those serialized components.
+        // The active chassis creates wheels sized and positioned for the selected model.
         foreach (var collider in GetComponentsInChildren<WheelCollider>(true)) collider.enabled = false;
 
         var bodywork = tuning.model ? ConfigureModel(tuning) : transform.Find("Mid-engine Supercar");
@@ -125,7 +124,7 @@ public sealed class SprintVehicle : MonoBehaviour
     private Transform ConfigureModel(SprintCarDefinition selected)
     {
         var currentBodywork = transform.Find("Mid-engine Supercar");
-        var currentWheels = transform.Find("Wheel visuals");
+        var currentWheels = transform.Find("WheelVisuals") ?? transform.Find("Wheel visuals");
         // Older rival prefabs store their body panels directly under the vehicle.
         foreach (Transform child in transform)
             if (child.TryGetComponent<MeshRenderer>(out var legacyPanel))
@@ -135,7 +134,7 @@ public sealed class SprintVehicle : MonoBehaviour
         model.name = selected.displayName;
         vehicleLighting = model.GetComponent<SprintVehicleLighting>();
         presentation = model.GetComponent<SprintVehiclePresentation>();
-        var rotating = model.Find("Wheel visuals");
+        var rotating = model.Find("WheelVisuals") ?? model.Find("Wheel visuals");
         if (currentBodywork) currentBodywork.gameObject.SetActive(false);
         if (currentWheels) currentWheels.gameObject.SetActive(false);
         for (int i = 0; i < wheelVisuals.Length; i++)
@@ -173,7 +172,7 @@ public sealed class SprintVehicle : MonoBehaviour
     private void EnsureChassis()
     {
         if (mechanical != null) return;
-        if (!ownsPhysicsStep)
+        if (!useWheelColliderChassis && !ownsPhysicsStep)
         {
             if (activeChassis++ == 0)
             {
@@ -186,7 +185,9 @@ public sealed class SprintVehicle : MonoBehaviour
         for (int i = 0; i < wheelMounts.Length; i++)
             wheelVisuals[i].SetLocalPositionAndRotation(wheelVisualRest[i].position, wheelVisualRest[i].rotation);
         var setup = HasPlayerDriver ? SprintChassisSetup.Load(tuning) : SprintChassisSetup.Standard;
-        mechanical = new SprintMechanicalChassis(Body, tuning, compound, setup, wheelVisuals, wheelMounts, GetComponentsInChildren<Collider>());
+        mechanical = useWheelColliderChassis
+            ? new SprintWheelColliderChassis(this, tuning, compound, setup, wheelVisuals, wheelMounts)
+            : new SprintMechanicalChassis(Body, tuning, compound, setup, wheelVisuals, wheelMounts, GetComponentsInChildren<Collider>());
     }
 
     public void RepairDamage()

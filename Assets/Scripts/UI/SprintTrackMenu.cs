@@ -16,7 +16,7 @@ public sealed class SprintTrackMenu : MonoBehaviour
     [SerializeField] private Transform previewAnchor;
     private RenderTexture carPreview;
     private GameObject displayCar;
-    private int selectedCar;
+    private int selectedCar = -1;
     private GUIStyle title, heading, cardHeading, copy, badge;
     private bool loading;
 
@@ -27,7 +27,8 @@ public sealed class SprintTrackMenu : MonoBehaviour
         Time.timeScale = 1;
         if (garage != null && garage.Length > 0 && previewCamera && previewAnchor)
         {
-            selectedCar = SprintCarDefinition.SelectedIndex(garage.Length);
+            selectedCar = SprintCarDefinition.SelectedIndex(garage);
+            if (selectedCar < 0) return;
             carPreview = new RenderTexture(560, 312, 24);
             previewCamera.targetTexture = carPreview;
             ShowCar();
@@ -87,8 +88,10 @@ public sealed class SprintTrackMenu : MonoBehaviour
 
     private void ShiftCar(int step)
     {
-        if (loading || garage == null || garage.Length == 0) return;
-        selectedCar = (selectedCar + step + garage.Length) % garage.Length;
+        if (loading || selectedCar < 0) return;
+        int next = SprintCarDefinition.AvailableIndex(garage, selectedCar + step, step);
+        if (next < 0 || next == selectedCar) return;
+        selectedCar = next;
         SprintCarDefinition.Select(selectedCar);
         ShowCar();
     }
@@ -114,7 +117,7 @@ public sealed class SprintTrackMenu : MonoBehaviour
 
     private void GaragePanel()
     {
-        if (garage == null || garage.Length == 0) return;
+        if (selectedCar < 0) return;
         var car = garage[selectedCar];
         Fill(new Rect(48,478,944,152), new Color(.08f,.14f,.21f));
         var photo = new Rect(730,482,258,144);

@@ -30,12 +30,16 @@ public sealed class SprintVehicleLighting : MonoBehaviour
     private TurnMode turnMode;
     private float turnSince;
     private bool illuminateSurroundings;
+    private SprintVehicleAssetRig assetRig;
+    private bool assetBrakeOn;
+    private bool assetRearFogOn;
     public BeamMode Headlamps { get; private set; }
     public bool LeftFlashing => leftState;
     public bool RightFlashing => rightState;
 
     private void Awake()
     {
+        assetRig = GetComponent<SprintVehicleAssetRig>();
         properties = new MaterialPropertyBlock();
         beamProfiles = new BeamProfile[headBeams?.Length ?? 0];
         brokenBeams = new bool[beamProfiles.Length];
@@ -66,6 +70,7 @@ public sealed class SprintVehicleLighting : MonoBehaviour
     {
         if (mode == Headlamps) return;
         Headlamps = mode;
+        if (mode == BeamMode.Off) assetRearFogOn = false;
         lastBrake = -1f;
         RefreshBeams();
     }
@@ -96,6 +101,7 @@ public sealed class SprintVehicleLighting : MonoBehaviour
             lamp.intensity = profile.Intensity * (high ? 1.8f : 1f);
             lamp.enabled = on && illuminateSurroundings && !brokenBeams[i];
         }
+        RefreshAssetLamps();
     }
 
     public void ReadDrivingControls(Keyboard keys)
@@ -106,6 +112,13 @@ public sealed class SprintVehicleLighting : MonoBehaviour
         if (keys.hKey.wasPressedThisFrame) ToggleTurn(TurnMode.Hazard);
         if (keys.lKey.wasPressedThisFrame) SetBeamMode(Headlamps == BeamMode.Low ? BeamMode.Off : BeamMode.Low);
         if (keys.kKey.wasPressedThisFrame) SetBeamMode(Headlamps == BeamMode.High ? BeamMode.Low : BeamMode.High);
+        if (keys.jKey.wasPressedThisFrame) SetRearFog(!assetRearFogOn);
+    }
+
+    public void SetRearFog(bool enabled)
+    {
+        assetRearFogOn = enabled && Headlamps != BeamMode.Off;
+        RefreshAssetLamps();
     }
 
     public void UpdateDrivingIndicators()
@@ -157,10 +170,12 @@ public sealed class SprintVehicleLighting : MonoBehaviour
             SetOutput(rightOptics,right ? 3.3f : 0);
             SetLightState(rightSpill,right && illuminateSurroundings);
         }
+        RefreshAssetLamps();
     }
 
     public void UpdateLamps(float brakeLoad, bool reversing)
     {
+        assetBrakeOn = brakeLoad > .035f;
         if (Mathf.Abs(lastBrake - brakeLoad) > .035f)
         {
             lastBrake = brakeLoad;
@@ -179,6 +194,13 @@ public sealed class SprintVehicleLighting : MonoBehaviour
             lastReverse = reversing;
             SetOutput(reverseOptics, reversing ? 2.8f : .07f);
         }
+        RefreshAssetLamps();
+    }
+
+    private void RefreshAssetLamps()
+    {
+        if (assetRig) assetRig.SetLamps(Headlamps, assetBrakeOn, lastReverse, leftState, rightState,
+            daytime: Headlamps == BeamMode.Off, rearFog: assetRearFogOn);
     }
 
     private static void SetLightState(Light[] lights, bool enabled)

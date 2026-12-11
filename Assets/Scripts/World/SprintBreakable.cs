@@ -110,7 +110,7 @@ public sealed class SprintBreakable : MonoBehaviour
         IsBroken = true;
         if (impactAudio)
         {
-            if (soundVariant < 0) soundVariant = (GetInstanceID() & int.MaxValue) % breakSamples.Length;
+            if (soundVariant < 0) soundVariant = (int)((EntityId.ToULong(GetEntityId()) & int.MaxValue) % (ulong)breakSamples.Length);
             var clip = breakSamples[soundVariant];
             soundVariant = (soundVariant + 1) % breakSamples.Length;
             float strength = Mathf.InverseLerp(impactSpeed, 19f, speed);

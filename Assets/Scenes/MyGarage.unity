@@ -2373,8 +2373,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SprintGarage
   garage:
-  - {fileID: 11400000, guid: 36f8d93c7adac5947838d62915389332, type: 2}
-  - {fileID: 11400000, guid: 98febbada134de4468e5f3feefe4d9e9, type: 2}
+  - {fileID: 11400000, guid: b70a21a8281c9e74b94d4bb8f3e52029, type: 2}
+  - {fileID: 11400000, guid: 7955a31de7183de46b36ed020d60f760, type: 2}
+  - {fileID: 11400000, guid: 13ffadc1577125b4ca3825b51ad80b41, type: 2}
   view: {fileID: 1945894042}
   display: {fileID: 462737238}
   inspectionLift: {fileID: 63992821}

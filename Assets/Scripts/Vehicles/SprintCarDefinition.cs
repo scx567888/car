@@ -54,7 +54,18 @@ public sealed class SprintCarDefinition : ScriptableObject
     public float collisionWidth = 1.74f;
     public float SpringFrequency(bool front) => (front ? frontSpringHz : rearSpringHz) * suspensionFrequency;
 
-    public static int SelectedIndex(int count) => Mathf.Clamp(PlayerPrefs.GetInt("Sprint.SelectedVehicle", 0), 0, count - 1);
+    public static int SelectedIndex(SprintCarDefinition[] roster) =>
+        AvailableIndex(roster, Mathf.Clamp(PlayerPrefs.GetInt("Sprint.SelectedVehicle", 0), 0, roster.Length - 1), 1);
+
+    public static int AvailableIndex(SprintCarDefinition[] roster, int index, int step)
+    {
+        for (int i = 0; i < roster.Length; i++, index += step)
+        {
+            int candidate = (index % roster.Length + roster.Length) % roster.Length;
+            if (roster[candidate] && roster[candidate].model) return candidate;
+        }
+        return -1;
+    }
 
     public static void Select(int index)
     {

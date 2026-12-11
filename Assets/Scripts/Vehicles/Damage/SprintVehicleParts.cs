@@ -162,7 +162,6 @@ internal sealed class SprintVehicleParts
             part.PlasticStep=0f;
             if(part.Detached || !part.Model.gameObject.activeInHierarchy) continue;
             if(part.Type is (SprintBreakawayPart.Kind.Wheel or SprintBreakawayPart.Kind.Suspension)) continue;
-            if(vehicle.HasPhysicalDriveline && part.Type == SprintBreakawayPart.Kind.DriveUnit) continue;
             if(vehicle.HasPhysicalCarriers && part.Type == SprintBreakawayPart.Kind.Reinforcement &&
                 part.Model.TryGetComponent<SprintAssemblyPart>(out var axle) && axle.DisplayName.EndsWith("桥副车架")) continue;
             bool direct=System.Array.IndexOf(part.Colliders,contact.thisCollider)>=0;

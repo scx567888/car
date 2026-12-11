@@ -10,7 +10,6 @@ internal sealed class SprintMechanicalMounts
     internal Transform Root { get; }
     internal Transform FrontAxle { get; }
     internal Transform RearAxle { get; }
-    internal Transform Drivetrain { get; }
     internal Transform Steering { get; }
     internal Transform[] Corners { get; } = new Transform[4];
     internal IReadOnlyList<Collider> Shapes => shapes;
@@ -25,7 +24,6 @@ internal sealed class SprintMechanicalMounts
         SceneManager.MoveGameObjectToScene(Root.gameObject, chassis.gameObject.scene);
         FrontAxle = Group(Root, "Front axle");
         RearAxle = Group(Root, "Rear axle");
-        Drivetrain = Group(Root, "Powertrain");
         Steering = Group(FrontAxle, "Steering");
         Corners[0] = Group(FrontAxle, "Front left");
         Corners[1] = Group(FrontAxle, "Front right");

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-internal sealed class SprintMechanicalChassis : IDisposable
+internal sealed class SprintMechanicalChassis : ISprintChassis
 {
     internal readonly struct GroundContact
     {
@@ -22,11 +22,10 @@ internal sealed class SprintMechanicalChassis : IDisposable
 
     private sealed class Corner
     {
-        public Rigidbody Hub, Wheel, DriveFlange;
+        public Rigidbody Hub, Wheel;
         public ConfigurableJoint Suspension;
         public SprintMechanicalSuspension PhysicalSuspension;
         public HingeJoint Bearing;
-        public FixedJoint DriveFlangeMount;
         public SprintMechanicalContact Contact;
         public Collider Shape;
         public Transform Visual;
@@ -50,9 +49,6 @@ internal sealed class SprintMechanicalChassis : IDisposable
 
     private const float HubMass = 18f;
     private const float WheelMass = 22f;
-    private const float EngineInertia = .38f;
-    private const float IdleRpm = 915f;
-    private const float ToRpm = 60f/(Mathf.PI*2f);
     private readonly Corner[] corners = new Corner[4];
     private readonly Rigidbody body;
     private readonly SprintMechanicalMounts mounts;
@@ -70,17 +66,15 @@ internal sealed class SprintMechanicalChassis : IDisposable
     private readonly SprintMechanicalPedals pedals = new();
     private readonly RaycastHit[] groundHits = new RaycastHit[12];
     private readonly float[] drive = new float[4];
-    private float clutchEngagement;
-    private bool reverseSelected;
-    private float engineSpeed=IdleRpm/ToRpm, shiftTime, clutchTorque;
+    private float frontDriveIntegrity = 1f, rearDriveIntegrity = 1f;
     private float tractionScale = 1f;
     private float stabilityBrake, filteredYawError;
-    internal int Gear { get; private set; } = 1;
-    internal float EngineRpm => engineSpeed*ToRpm;
-    internal float Torque { get; private set; }
-    internal float Slip { get; private set; }
-    internal float RoughRoadAudio { get; private set; }
-    internal bool HasFlat
+    public int Gear => driveline.Gear;
+    public float EngineRpm => driveline.EngineRpm;
+    public float Torque => driveline.Torque;
+    public float Slip { get; private set; }
+    public float RoughRoadAudio { get; private set; }
+    public bool HasFlat
     {
         get
         {
@@ -90,28 +84,27 @@ internal sealed class SprintMechanicalChassis : IDisposable
     }
 
     internal bool WheelFlat(int index) => corners[index].Tire.Flat;
-    internal bool TryGetGround(int index, out GroundContact contact)
+    public bool TryGetGround(int index, out GroundContact contact)
     {
         contact = corners[index].Ground;
         return contact.Surface;
     }
     private int groundedContacts, roughContacts;
-    internal bool Grounded { get; private set; }
-    internal float Throttle => pedals.Throttle;
-    internal float BrakePressure => pedals.Pressure;
-    internal float BrakePedalTravel => pedals.BrakeTravel;
-    internal float AcceleratorTravel => pedals.AcceleratorTravel;
-    internal float ColumnDegrees => steering.ColumnDegrees;
-    internal int FailedMountCount
+    public bool Grounded { get; private set; }
+    public float Throttle => pedals.Throttle;
+    public float BrakePressure => pedals.Pressure;
+    public float BrakePedalTravel => pedals.BrakeTravel;
+    public float AcceleratorTravel => pedals.AcceleratorTravel;
+    public float ColumnDegrees => steering.ColumnDegrees;
+    public int FailedMountCount
     {
         get
         {
-            int count = steering.FailedMountCount + (driveline?.FailedMounts ?? 0) +
+            int count = steering.FailedMountCount +
                 (frontFrame?.Failed ?? 0) + (rearFrame?.Failed ?? 0);
             foreach (var corner in corners)
             {
                 if (!corner.Bearing) count++;
-                if (corner.DriveFlange && !corner.DriveFlangeMount) count++;
                 count += corner.PhysicalSuspension?.FailedMounts ?? (corner.Suspension ? 0 : 1);
                 count += corner.Brake?.FailedMountCount ?? 0;
             }
@@ -128,6 +121,14 @@ internal sealed class SprintMechanicalChassis : IDisposable
             return count;
         }
     }
+    public int WheelCondition(int index)
+    {
+        if (!WheelAttached(index)) return 3;
+        if (WheelFlat(index)) return 2;
+        return WheelSteeringConnected(index) && WheelBrakeConnected(index) &&
+            WheelDriveConnected(index) && !AlignmentDamaged(index) ? 0 : 1;
+    }
+
     internal bool WheelAttached(int index)
     {
         var corner = corners[index];
@@ -137,12 +138,9 @@ internal sealed class SprintMechanicalChassis : IDisposable
         (index < 2 ? frontFrame : rearFrame)?.Failed > 0;
     internal bool WheelSteeringConnected(int index) => index >= 2 || steering.Connected(index);
     internal bool WheelBrakeConnected(int index) => corners[index].Brake?.Connected ?? true;
-    internal bool WheelDriveConnected(int index)
-    {
-        if (!IsDriven(index)) return true;
-        return corners[index].DriveFlangeMount && (driveline == null || driveline.SideConnected(index));
-    }
-    internal bool DriveInterrupted
+    private float DriveIntegrity(int index) => index < 2 ? frontDriveIntegrity : rearDriveIntegrity;
+    internal bool WheelDriveConnected(int index) => !IsDriven(index) || DriveIntegrity(index) > 0f;
+    public bool DriveInterrupted
     {
         get
         {
@@ -151,9 +149,8 @@ internal sealed class SprintMechanicalChassis : IDisposable
             return true;
         }
     }
-    internal bool HasPhysicalDriveline => driveline != null;
-    internal Vector2 RearOutputTorque => new(drive[2], drive[3]);
-    internal bool HasPhysicalCarriers => frontFrame != null && rearFrame != null;
+    public Vector2 RearOutputTorque => new(drive[2], drive[3]);
+    public bool HasPhysicalCarriers => frontFrame != null && rearFrame != null;
 
     internal SprintMechanicalChassis(Rigidbody chassis,SprintCarDefinition car,SprintTireCompound tyresSetting,SprintChassisSetup setup,
         Transform[] visualWheels,Vector3[] mounts,Collider[] originalColliders)
@@ -162,6 +159,7 @@ internal sealed class SprintMechanicalChassis : IDisposable
         tuning=car;
         this.setup=setup;
         compound=tyresSetting;
+        driveline = new SprintMechanicalDriveline(car);
         body.mass-=4f*(HubMass+WheelMass);
         material=new PhysicsMaterial("Mechanical tyre contact")
         {
@@ -243,51 +241,38 @@ internal sealed class SprintMechanicalChassis : IDisposable
             else
                 suspensionMass += corner.PhysicalSuspension.Mass;
         }
-        driveline = SprintMechanicalDriveline.TryBuild(body, frontCarrier, rearCarrier, corners[2].Hub, corners[3].Hub, mountBuilder, car);
-        for (int i = 0; i < corners.Length; i++)
-        {
-            if (!IsDriven(i)) continue;
-            var corner = corners[i];
-            corner.DriveFlange = CreateBody(this.mounts.Corners[i], "Axle drive flange " + i, corner.Wheel.position, 2.5f);
-            corner.DriveFlange.inertiaTensor = new Vector3(.041f, .027f, .027f);
-            corner.DriveFlange.linearVelocity = corner.Wheel.linearVelocity;
-            corner.DriveFlange.angularVelocity = corner.Wheel.angularVelocity;
-            corner.Wheel.mass -= corner.DriveFlange.mass;
-            corner.Wheel.inertiaTensor -= corner.DriveFlange.inertiaTensor;
-            corner.DriveFlangeMount = Bolt(corner.DriveFlange, corner.Wheel, 124000f, 19600f);
-        }
         steering = new SprintMechanicalSteering(body, frontCarrier, corners[0].Hub, corners[1].Hub, visualWheels, this.mounts);
         body.mass -= PhysicalMass;
     }
 
-    private float PhysicalMass => SprintMechanicalSteering.Mass + suspensionMass + (driveline?.Mass ?? 0f) +
+    private float PhysicalMass => SprintMechanicalSteering.Mass + suspensionMass +
         (frontFrame?.Mass ?? 0f) + (rearFrame?.Mass ?? 0f);
-    internal float SeparatedMass => 4f * (HubMass + WheelMass) + PhysicalMass;
-    private bool IsDriven(int index) => driveline != null ? index >= 2 :
-        index < 2 ? tuning.frontDrive > .001f : tuning.frontDrive < .999f;
+    public float SeparatedMass => 4f * (HubMass + WheelMass) + PhysicalMass;
+    private bool IsDriven(int index) => DriveShare(index) > .001f;
+    private float DriveShare(int index) => index < 2 ? tuning.frontDrive : 1f - tuning.frontDrive;
 
     private float DrivenAxleSpeed
     {
         get
         {
-            float rear = .5f * (WheelSpeed(corners[2]) + WheelSpeed(corners[3]));
-            if (driveline != null) return rear;
-            float front = .5f * (WheelSpeed(corners[0]) + WheelSpeed(corners[1]));
-            return Mathf.Lerp(rear, front, tuning.frontDrive);
+            float sum = 0f, weightSum = 0f;
+            for (int index = 0; index < corners.Length; index++)
+            {
+                if (!IsDriven(index) || !WheelAttached(index) || !WheelDriveConnected(index)) continue;
+                float weight = DriveShare(index);
+                sum += WheelSpeed(corners[index]) * weight;
+                weightSum += weight;
+            }
+            return weightSum > 0f ? sum / weightSum : 0f;
         }
     }
 
-    internal bool CanSelectDirection
-    {
-        get
-        {
-            float axleSpeed = driveline != null ? driveline.GearboxOutputSpeed / tuning.finalDrive : DrivenAxleSpeed;
-            // About 32 rpm at the axle. Body speed can differ when the driven wheels lock or spin.
-            return Mathf.Abs(axleSpeed) < 3.4f;
-        }
-    }
+    private float LongitudinalSpeed => Vector3.Dot(body.linearVelocity, body.rotation * Vector3.forward);
 
-    internal float IndicatedSpeed
+    // Locked wheels can report zero while the car is still moving.
+    public bool CanSelectDirection => Mathf.Abs(DrivenAxleSpeed) < 3.4f && Mathf.Abs(LongitudinalSpeed) < 1.2f;
+
+    public float IndicatedSpeed
     {
         get
         {
@@ -309,7 +294,7 @@ internal sealed class SprintMechanicalChassis : IDisposable
         }
     }
 
-    internal System.Collections.Generic.IReadOnlyList<Collider> ContactShapes => mounts.Shapes;
+    public System.Collections.Generic.IReadOnlyList<Collider> ContactShapes => mounts.Shapes;
 
     private Brake CreateBrake(Corner corner, SprintBmwHubVisual visual, int index)
     {
@@ -404,7 +389,7 @@ internal sealed class SprintMechanicalChassis : IDisposable
         return bearing;
     }
 
-    internal void Step(float dt, float accelerator, bool brake, bool reverse, bool clutchPedal, bool lineLock, float steer, float maximum,
+    public void Step(float dt, float accelerator, bool brake, bool reverse, bool clutchPedal, bool lineLock, float steer, float maximum,
         float engineIntegrity, float frontIntegrity, float rearIntegrity)
     {
         pedals.Step(accelerator, brake, dt);
@@ -412,19 +397,7 @@ internal sealed class SprintMechanicalChassis : IDisposable
         int stabilityWheel = UpdateStabilityControl(dt, reverse, lineLock);
         ApplyAntiRoll(0, 11000f);
         ApplyAntiRoll(2, 8500f);
-        float rearLeft=WheelSpeed(corners[2]),rearRight=WheelSpeed(corners[3]);
-        Array.Clear(drive, 0, drive.Length);
-        if (driveline != null)
-        {
-            StepCrank(dt, reverse, clutchPedal, lineLock, engineIntegrity, new Vector2(rearLeft, rearRight));
-            drive[2] = driveline.OutputLeft;
-            drive[3] = driveline.OutputRight;
-        }
-        else
-        {
-            StepAxleDrive(dt, reverse, brake, clutchPedal, engineIntegrity, frontIntegrity, rearIntegrity,
-                (rearLeft + rearRight) * .5f);
-        }
+        StepAxleDrive(dt, reverse, clutchPedal, lineLock, engineIntegrity, frontIntegrity, rearIntegrity);
         Grounded=false;
         Slip=0f;
         groundedContacts = roughContacts = 0;
@@ -532,89 +505,47 @@ internal sealed class SprintMechanicalChassis : IDisposable
         body.AddForceAtPosition(force, rightPickup);
     }
 
-    private void StepAxleDrive(float dt, bool reverse, bool brake, bool clutchPedal, float integrity, float frontIntegrity,
-        float rearIntegrity, float rearSpeed)
+    private void StepAxleDrive(float dt, bool reverse, bool clutchPedal, bool lineLock, float integrity,
+        float frontIntegrity, float rearIntegrity)
     {
-        float frontSpeed = (WheelSpeed(corners[0]) + WheelSpeed(corners[1])) * .5f;
-        float axleSpeed = Mathf.Lerp(rearSpeed, frontSpeed, tuning.frontDrive);
-        float torque;
-        if (tuning.electricDrive)
+        frontDriveIntegrity = frontIntegrity;
+        rearDriveIntegrity = rearIntegrity;
+        float roadAxleSpeed = LongitudinalSpeed / Mathf.Lerp(tuning.rearWheelRadius, tuning.frontWheelRadius, tuning.frontDrive);
+        float torque = driveline.Step(dt, pedals.Throttle * tractionScale, reverse, clutchPedal || DriveInterrupted, lineLock,
+            DrivenAxleSpeed, roadAxleSpeed, integrity);
+        for (int index = 0; index < corners.Length; index++)
         {
-            Gear = 1;
-            engineSpeed = Mathf.Abs(axleSpeed) * tuning.finalDrive;
-            float available = 1f - Mathf.InverseLerp(tuning.redlineRpm * .90f, tuning.redlineRpm, EngineRpm);
-            Torque = clutchPedal ? 0f : tuning.EngineTorque(EngineRpm) * pedals.Throttle * tractionScale * available * integrity;
-            torque = Torque * tuning.finalDrive * tuning.transmissionEfficiency * (reverse ? -1f : 1f);
-        }
-        else
-        {
-            float road = Vector3.Dot(body.linearVelocity, body.rotation * Vector3.forward) / tuning.rearWheelRadius;
-            torque = UpdateAxleEngine(dt, clutchPedal ? 0f : pedals.Throttle * tractionScale, reverse, brake, axleSpeed, road) * integrity;
-        }
-
-        for (int i = 0; i < corners.Length; i++)
-        {
-            var flange = DrivingFlange(i);
-            if (!flange) continue;
-            float share = i < 2 ? tuning.frontDrive * frontIntegrity : (1f - tuning.frontDrive) * rearIntegrity;
-            float output = torque * share * .5f;
-            drive[i] = output;
-            Vector3 axis = flange.rotation * Vector3.right;
-            flange.AddTorque(axis * output);
+            drive[index] = 0f;
+            if (!IsDriven(index) || !WheelAttached(index) || !WheelDriveConnected(index)) continue;
+            var corner = corners[index];
+            float output = torque * DriveShare(index) * DriveIntegrity(index) * .5f;
+            if (!lineLock && output * (reverse ? -1f : 1f) > 0f)
+            {
+                float limit = DriveTorqueLimit(corner);
+                output = Mathf.Clamp(output, -limit, limit);
+            }
+            drive[index] = output;
+            Vector3 axis = corner.Hub.rotation * Vector3.right;
+            corner.Wheel.AddTorque(axis * output);
             body.AddTorque(-axis * output);
         }
     }
 
-    private void StepCrank(float dt, bool reverse, bool clutchPedal, bool lineLock, float engineIntegrity, Vector2 wheelSpeed)
+    private float DriveTorqueLimit(Corner corner)
     {
-        shiftTime = Mathf.Max(0f, shiftTime - dt);
-        float idle = IdleRpm / ToRpm;
-        if (reverse != reverseSelected)
-        {
-            reverseSelected = reverse;
-            Gear = 1;
-            shiftTime = .15f;
-            clutchEngagement = 0f;
-        }
-        float inputSpeed = Mathf.Max(0f, driveline.InputSpeed);
-        float propSpeed = Mathf.Min(Mathf.Max(0f, driveline.GearboxOutputSpeed),
-            Mathf.Max(0f, (wheelSpeed.x + wheelSpeed.y) * .5f * tuning.finalDrive) + 8f);
-        if (!reverse && !lineLock && shiftTime == 0f && driveline.MainConnected)
-        {
-            float gearRpm = propSpeed * tuning.gearRatios[Gear - 1] * ToRpm;
-            float upshift = Mathf.Clamp(tuning.ratedPowerRpm * 1.10f, tuning.redlineRpm * .82f, tuning.redlineRpm * .93f);
-            if (pedals.Throttle > .32f && gearRpm > upshift && Gear < tuning.gearRatios.Length)
-            {
-                Gear++;
-                shiftTime = .17f;
-            }
-            else if (Gear > 1 && gearRpm < 2800f)
-            {
-                Gear--;
-                shiftTime = .13f;
-            }
-        }
+        float radius = corner.Tire.PressureLoss >= .72f ? corner.Radius * .90f : corner.Radius;
+        var contact = corner.Ground;
+        if (!contact.Surface) return corner.StaticLoad * radius * .25f;
 
-        float limiter = 1f - Mathf.InverseLerp(tuning.redlineRpm * .963f, tuning.redlineRpm, EngineRpm);
-        float shiftTorque = shiftTime > 0f ? .12f : 1f;
-        Torque = tuning.EngineTorque(EngineRpm) * pedals.Throttle * tractionScale * limiter * shiftTorque * engineIntegrity;
-        float idleControl = Mathf.Clamp((idle - engineSpeed) * 10f, 0f, 140f);
-        float friction = 15f + engineSpeed * .103f;
-        float engagement = Mathf.Max(Mathf.InverseLerp(idle * .85f, idle * 1.72f, inputSpeed),
-            pedals.Throttle * Mathf.Lerp(.08f, 1f, Mathf.InverseLerp(idle, idle * 1.95f, engineSpeed)));
-        bool disengaged = clutchPedal || shiftTime > 0f || pedals.Pressure > .12f && pedals.Throttle < .12f;
-        clutchEngagement = disengaged ? 0f :
-            Mathf.MoveTowards(clutchEngagement, engagement, dt * (engagement < clutchEngagement ? 22f : 6f));
-        float gearRatio = reverse ? -tuning.reverseRatio : tuning.gearRatios[Gear-1];
-        var left = DrivingFlange(2);
-        var right = DrivingFlange(3);
-        engineSpeed = Mathf.Min(tuning.redlineRpm * 1.10f / ToRpm, driveline.Step(engineSpeed, EngineInertia,
-            Torque + idleControl - friction, clutchEngagement * tuning.peakTorqueNm * 1.25f, gearRatio, shiftTime == 0f, left, right,
-            new Vector2(corners[2].SpinInertia, corners[3].SpinInertia), wheelSpeed, dt));
+        // Leave some grip for cornering when pedal demand exceeds the tyre's capacity.
+        return TyreGripLimit(corner, SurfaceKind(contact.Surface), contact.Load) * radius * .90f;
     }
 
-    private Rigidbody DrivingFlange(int index) => WheelAttached(index) && corners[index].DriveFlangeMount ?
-        corners[index].DriveFlange : null;
+    private static SprintRoadSurface.Kind SurfaceKind(Collider surface) =>
+        surface.TryGetComponent<SprintRoadSurface>(out var roadSurface) ? roadSurface.Surface : SprintRoadSurface.Kind.Asphalt;
+
+    private float TyreGripLimit(Corner corner, SprintRoadSurface.Kind surface, float normalForce) =>
+        normalForce * compound.Friction(surface) * 1.19f * tuning.grip * Mathf.Lerp(1f, .45f, corner.Tire.PressureLoss);
 
     private void ApplySpring(Corner corner)
     {
@@ -627,42 +558,6 @@ internal sealed class SprintMechanicalChassis : IDisposable
         load=Mathf.Clamp(load,-corner.StaticLoad*.75f,corner.StaticLoad*4.5f);
         body.AddForceAtPosition(axis*load,anchor);
         corner.Hub.AddForce(-axis*load);
-    }
-
-    private float UpdateAxleEngine(float dt,float throttle,bool reverse,bool brake,float rearSpeed,float roadSpeed)
-    {
-        shiftTime=Mathf.Max(0f,shiftTime-dt);
-        float ratio=tuning.finalDrive*(reverse?-tuning.reverseRatio:tuning.gearRatios[Gear-1]);
-        float shaftSpeed=Mathf.Max(0f,rearSpeed*ratio);
-        if(!reverse&&shiftTime==0f)
-        {
-            float rpm=shaftSpeed*ToRpm;
-            if(throttle>.5f&&rpm>tuning.redlineRpm-450f&&roadSpeed*ratio*ToRpm>tuning.redlineRpm*.73f&&Gear<tuning.gearRatios.Length)
-            {
-                Gear++;
-                shiftTime=.18f;
-            }
-            else if(Gear>1&&rpm<2900f)
-            {
-                Gear--;
-                shiftTime=.14f;
-            }
-        }
-
-        float idle=IdleRpm/ToRpm;
-        float max=tuning.redlineRpm/ToRpm;
-        float limiter=1f-Mathf.InverseLerp(tuning.redlineRpm-700f,tuning.redlineRpm,EngineRpm);
-        float idleAssist=Mathf.Clamp((idle-engineSpeed)*10f,0f,130f);
-        float shaftTolerance=Mathf.Lerp(.30f,1f,Mathf.InverseLerp(idle*.55f,idle*1.48f,shaftSpeed));
-        float capacity=tuning.peakTorqueNm*(throttle>.5f?shaftTolerance:.32f);
-        if(brake&&shaftSpeed<idle*1.08f||shiftTime>0f)capacity=0f;
-        float coupled=Mathf.Clamp((engineSpeed-shaftSpeed)*4.8f,-capacity,capacity);
-        if(throttle<.5f&&shaftSpeed<idle)coupled=0f;
-        clutchTorque=Mathf.MoveTowards(clutchTorque,coupled,tuning.peakTorqueNm*8f*dt);
-        Torque=tuning.EngineTorque(EngineRpm)*throttle*limiter;
-        float friction=15f+engineSpeed*.103f;
-        engineSpeed=Mathf.Clamp(engineSpeed+(Torque+idleAssist-friction-clutchTorque)*dt/EngineInertia,idle*.70f,max);
-        return clutchTorque*ratio*tuning.transmissionEfficiency;
     }
 
     private void ApplyTyre(Corner corner,Vector3 axis,float wheelSpeed,float dt)
@@ -684,15 +579,14 @@ internal sealed class SprintMechanicalChassis : IDisposable
         float lateral=Vector3.Dot(relative,right);
         float rolling=Vector3.Dot(relative,forward);
         float longitudinal=effectiveRadius*wheelSpeed-rolling;
-        var surface=contact.Surface.TryGetComponent<SprintRoadSurface>(out var roadSurface)?
-            roadSurface.Surface:SprintRoadSurface.Kind.Asphalt;
+        var surface = SurfaceKind(contact.Surface);
         groundedContacts++;
         if (surface != SprintRoadSurface.Kind.Asphalt) roughContacts++;
         float sample=Mathf.Clamp(contact.Load,nominal*.45f,nominal*1.72f);
         if(corner.FilteredLoad<=0f)corner.FilteredLoad=nominal;
         corner.FilteredLoad=Mathf.Lerp(corner.FilteredLoad,sample,1f-Mathf.Exp(-18f*dt));
         float normalForce=corner.FilteredLoad;
-        float limit=normalForce*compound.Friction(surface)*1.19f*tuning.grip * Mathf.Lerp(1f, .45f, corner.Tire.PressureLoss);
+        float limit = TyreGripLimit(corner, surface, normalForce);
         // Bound the explicit friction step by the impulse that cancels slip.
         float inertiaInverse=effectiveRadius*effectiveRadius/corner.SpinInertia+1f/(body.mass*.25f+WheelMass);
         float forceLimit=Mathf.Abs(longitudinal)/Mathf.Max(.0001f,dt*inertiaInverse);
@@ -760,7 +654,7 @@ internal sealed class SprintMechanicalChassis : IDisposable
     private static float WheelSpeed(Corner corner) => corner.Bearing?
         Vector3.Dot(corner.Wheel.angularVelocity-corner.Hub.angularVelocity,corner.Hub.rotation * Vector3.right):0f;
 
-    internal void UpdateVisuals()
+    public void UpdateVisuals()
     {
         foreach(var corner in corners)
         {
@@ -771,15 +665,15 @@ internal sealed class SprintMechanicalChassis : IDisposable
         steering.UpdateVisuals();
         frontFrame?.UpdateVisuals();
         rearFrame?.UpdateVisuals();
-        driveline?.UpdateVisuals();
     }
 
-    internal void ResetPose()
+    public void ResetPose()
     {
         steering.ResetPose();
         frontFrame?.ResetPose();
         rearFrame?.ResetPose();
-        driveline?.ResetPose();
+        driveline.Reset();
+        Array.Clear(drive, 0, drive.Length);
         pedals.Reset();
         foreach(var corner in corners)
         {
@@ -797,19 +691,15 @@ internal sealed class SprintMechanicalChassis : IDisposable
                 ResetBrake(corner.Brake.Disc, center, corner.Brake.DiscOffset);
                 ResetBrake(corner.Brake.Caliper, center, corner.Brake.CaliperOffset);
             }
-            if (corner.DriveFlangeMount) ResetBrake(corner.DriveFlange, center, Vector3.zero);
             corner.Contact.Clear();
             corner.Ground = default;
             corner.FilteredLoad=0f;
             corner.BrakePressureScale=1f;
             corner.PhysicalSuspension?.ResetPose();
         }
-        Gear=1;
         tractionScale=1f;
         stabilityBrake=filteredYawError=0f;
-        shiftTime=clutchEngagement=clutchTorque=Torque=Slip=0f;
-        reverseSelected = false;
-        engineSpeed = tuning.electricDrive ? 0f : IdleRpm/ToRpm;
+        Slip=0f;
         Grounded=false;
         UpdateVisuals();
     }
@@ -826,7 +716,6 @@ internal sealed class SprintMechanicalChassis : IDisposable
     {
         if(body) body.mass+=SeparatedMass;
         steering.Dispose();
-        driveline?.Dispose();
         frontFrame?.Dispose();
         rearFrame?.Dispose();
         foreach(var corner in corners)
@@ -839,7 +728,6 @@ internal sealed class SprintMechanicalChassis : IDisposable
                 DestroyBody(corner.Brake.Disc);
                 DestroyBody(corner.Brake.Caliper);
             }
-            DestroyBody(corner.DriveFlange);
             DestroyBody(corner.Wheel);
             DestroyBody(corner.Hub);
         }

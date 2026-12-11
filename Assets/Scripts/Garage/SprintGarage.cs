@@ -39,13 +39,19 @@ public sealed class SprintGarage : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        SelectCar(SprintCarDefinition.SelectedIndex(garage.Length));
+        int selected = SprintCarDefinition.SelectedIndex(garage);
+        if (selected < 0)
+        {
+            enabled = false;
+            return;
+        }
+        SelectCar(selected);
         SetExterior(139f,18f,5.65f);
     }
 
     private void SelectCar(int index)
     {
-        carIndex = (index + garage.Length) % garage.Length;
+        carIndex = index;
         SprintCarDefinition.Select(carIndex);
         if (visual)
         {
@@ -61,7 +67,7 @@ public sealed class SprintGarage : MonoBehaviour
         isolateService=false;
         inspectStrut = false;
         suspensionTest = 0;
-        wheelGroup = visual.transform.Find("Wheel visuals");
+        wheelGroup = visual.transform.Find("WheelVisuals") ?? visual.transform.Find("Wheel visuals");
         restWheels = new Vector3[wheelGroup.childCount];
         for (int i = 0; i < restWheels.Length; i++) restWheels[i] = wheelGroup.GetChild(i).localPosition;
         steering = 0;
@@ -79,10 +85,14 @@ public sealed class SprintGarage : MonoBehaviour
         {
             if (keys.f1Key.wasPressedThisFrame || keys.escapeKey.wasPressedThisFrame) Open(SprintTrackMenu.MenuScene);
             if (keys.tKey.wasPressedThisFrame) Open(SprintTrackMenu.ProvingGroundScene);
-            if (keys.qKey.wasPressedThisFrame) SelectCar(carIndex-1);
-            if (keys.eKey.wasPressedThisFrame) SelectCar(carIndex+1);
-            if (keys.vKey.wasPressedThisFrame) assembly.Windows[0]?.Toggle();
-            if (keys.bKey.wasPressedThisFrame) assembly.Windows[1]?.Toggle();
+            int step = (keys.eKey.wasPressedThisFrame ? 1 : 0) - (keys.qKey.wasPressedThisFrame ? 1 : 0);
+            if (step != 0)
+            {
+                int next = SprintCarDefinition.AvailableIndex(garage, carIndex + step, step);
+                if (next >= 0 && next != carIndex) SelectCar(next);
+            }
+            if (keys.vKey.wasPressedThisFrame) assembly.ToggleWindow(0);
+            if (keys.bKey.wasPressedThisFrame) assembly.ToggleWindow(1);
             if (keys.cKey.wasPressedThisFrame && spreadTarget <= .01f) SetCabin(!cockpit);
             if (keys.zKey.wasPressedThisFrame) Signal(-1);
             if (keys.xKey.wasPressedThisFrame) Signal(1);
@@ -265,8 +275,8 @@ public sealed class SprintGarage : MonoBehaviour
             if (Control(x,y+285,138,"车头视角")) SetExterior(139,18,5.65f);
             if (Control(x+146,y+285,138,"车尾视角")) SetExterior(-28,13,5.65f);
         }
-        if (assembly.Windows[0] != null && Control(x,y+618,138,"左车窗 [V]", assembly.Windows[0].Lowered)) assembly.Windows[0].Toggle();
-        if (assembly.Windows[1] != null && Control(x+146,y+618,138,"右车窗 [B]", assembly.Windows[1].Lowered)) assembly.Windows[1].Toggle();
+        if (assembly.HasWindow(0) && Control(x,y+618,138,"左车窗 [V]", assembly.WindowLowered(0))) assembly.ToggleWindow(0);
+        if (assembly.HasWindow(1) && Control(x+146,y+618,138,"右车窗 [B]", assembly.WindowLowered(1))) assembly.ToggleWindow(1);
         if (spreadTarget <= .01f && Control(x,y+323,284,cockpit ? "返回车外 [C]" : "进入座舱 [C]",cockpit)) SetCabin(!cockpit);
 
         GUI.Label(new Rect(x,y+371,286,23),"灯光与转向",section);

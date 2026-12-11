@@ -72,7 +72,7 @@ internal sealed class SprintGarageExplodedView
             Add(item.transform,SprintAssemblyPart.System.Bodywork,offset);
         }
 
-        var wheels = model.Find("Wheel visuals");
+        var wheels = model.Find("WheelVisuals") ?? model.Find("Wheel visuals");
         foreach (Transform wheel in wheels)
         {
             if (!identified.Add(wheel)) continue;

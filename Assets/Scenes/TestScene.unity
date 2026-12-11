@@ -145,7 +145,7 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 13645825}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 0.55
@@ -197,7 +197,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -400,7 +400,7 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1010145346}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 1.4
@@ -452,7 +452,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -535,6 +535,9 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: d5f9ef254f8c70341be3b0b3bf1eb68a, type: 2}
+  m_SceneObjectReference:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
 --- !u!4 &1126169674
 Transform:
   m_ObjectHideFlags: 0
@@ -560,7 +563,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 695598353218338749, guid: 2eb7467af16797e4093e55e7c11f7313, type: 3}
       propertyPath: m_Name
-      value: Xingyuan v3
+      value: "\u5409\u5229\u661F\u613F"
       objectReference: {fileID: 0}
     - target: {fileID: 1406382788296470725, guid: 2eb7467af16797e4093e55e7c11f7313, type: 3}
       propertyPath: m_LocalPosition.x
@@ -629,7 +632,7 @@ GameObject:
   - component: {fileID: 1744659529}
   - component: {fileID: 1744659528}
   m_Layer: 0
-  m_Name: v3 Inspection Controls
+  m_Name: "\u8F66\u8F86\u8D44\u4EA7\u9A8C\u6536"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
