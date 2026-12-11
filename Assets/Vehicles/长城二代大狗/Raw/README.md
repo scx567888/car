@@ -1,7 +1,7 @@
 # 长城二代大狗原始资料
 
-来源为[哈弗二代大狗 PHEV 展厅存档](https://web.archive.org/web/20240312015105/https://havalvr.gwm.com.cn/hdogphev/index.html)。从 2024-03-12 的快照重新下载了[模型](https://web.archive.org/web/20240312015128id_/https://havalvr.gwm.com.cn/hdogphev/20230922/dygl/hdogphev/model/models/H-dog-PHEV.dyb)、[材质配置](https://web.archive.org/web/20240312015128id_/https://havalvr.gwm.com.cn/hdogphev/20230922/dygl/hdogphev/model/dygl.cfg)及六张车用贴图，和原留档逐字节一致。其他源件地址在包内获取清单。
+来源为[哈弗二代大狗 PHEV 展厅存档](https://web.archive.org/web/20240312015105/https://havalvr.gwm.com.cn/hdogphev/index.html)。包内源件来自展厅 `20230922` 版，包括[模型](https://web.archive.org/web/20240312015128id_/https://havalvr.gwm.com.cn/hdogphev/20230922/dygl/hdogphev/model/models/H-dog-PHEV.dyb)、[材质配置](https://web.archive.org/web/20240312015128id_/https://havalvr.gwm.com.cn/hdogphev/20230922/dygl/hdogphev/model/dygl.cfg)、车用贴图、交互配置和灯光配置。各文件的存档地址见包内获取清单。
 
-从 DYB 的 glTF 标记起，按 GLB 文件头中的长度提取整车模型。包内另有灯光与交互配置、灯光遮罩和可追回的车用反射贴图。轮胎颜色与法线、灯壳和点亮图集四张贴图缺失，部分反射贴图组也不全。
+从 DYB 的 glTF 标记起，按 GLB 文件头中的长度提取整车模型。包内含灯光遮罩和部分车用反射贴图。完整外观缺少轮胎颜色 `tire_map_color.jpg`、轮胎法线 `tire_map_c.jpg`、灯壳 `11_headlight_plastic.jpg`、点亮图集 `car_map_open.jpg` 和部分反射贴图。
 
 [下载留档](长城二代大狗.zip)
