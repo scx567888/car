@@ -4,6 +4,8 @@
 
 扬声器 AO 贴图采用官网 Basis 格式。Blender 读原 GLB 的中文 JSON 时会报 UTF-8 错误。将副本的 JSON chunk 用 ASCII 转义重写、按 4 字节对齐并更新 GLB 长度，保留 BIN chunk，可导入车身、尾门及动作。
 
+`2021085.json` 中 `TURNK` 是与 `H6` 车身同级的分支。按 `TURNK → Trunk_all → Trunk` 的场景层级组装 `Trunk_01`、`Trunk_Glass0` 和 `Trunk_Glass`，并按场景配置绑定各自材质。
+
 前门按键附近的小面及前、后门文字网格使用展厅原始模板中同槽位的材质。对应关系见包内获取清单的 `materialBindings`，这三种材质均无需表面贴图。
 
 [下载留档](长城H6.zip)

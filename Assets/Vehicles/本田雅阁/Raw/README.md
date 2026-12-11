@@ -6,4 +6,6 @@
 
 按 PlayCanvas 材质配置还原贴图的 UV 通道、平铺倍率和偏移。`useMetalness` 控制是否应用 `metalness`。
 
+PlayCanvas JSON 自带逐顶点法线。转 Blender 时，先按原索引建三角面并启用平滑着色，再按面角写入对应顶点的源法线。平滑后应检查面角法线与源数据一致。
+
 [下载留档](本田雅阁.zip)
