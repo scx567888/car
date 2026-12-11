@@ -4,4 +4,6 @@
 
 其中 27 张贴图采用官网的 Basis 格式。配置中的 `P155_CarPaint_Yin` 对应材质 `XX-P155_CarPaint_Yin`。
 
+场景使用的蓝色车漆 `P155_CarPaint_Lan` 引用 `HDR01` 环境反射图和 `P155_AO.basis`。AO 贴图读红通道，用第二套 UV，强度为 0.7。
+
 [下载留档](吉利星越L.zip)
