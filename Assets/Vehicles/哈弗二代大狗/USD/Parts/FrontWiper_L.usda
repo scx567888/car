@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "FrontWiper_L"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "FrontWiper_L"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.57700646, 1.0879565, 1.1134105)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "FrontWiperArm_L" (
+        prepend references = @./FrontWiperArm_L.usda@
+    )
+    {
+    }
+
+    over "FrontWiperBlade_L" (
+        prepend references = @./FrontWiperBlade_L.usda@
+    )
+    {
+    }
+}
+

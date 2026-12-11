@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    defaultPrim = "Glass_SunroofOpen"
+    metersPerUnit = 1
+    timeCodesPerSecond = 1
+    upAxis = "Y"
+)
+
+def Scope "Glass_SunroofOpen"
+{
+    def Scope "Glass_Sunroof_translate_00"
+    {
+        custom token property = "xformOp:translate"
+        custom string target = "Bodywork/BodyShell/Roof/Glass_Sunroof"
+        custom float3 values
+        float3 values.timeSamples = {
+            0: (0.000006456375, 1.6910508, -0.13884601),
+            0.20999999344348907: (0.000006456375, 1.7200507, -0.13884601),
+            0.4000000059604645: (0.000006456375, 1.7430507, -0.15084602),
+            0.75: (0.000006456375, 1.7500508, -0.34884602),
+            1.1799999475479126: (0.000006456375, 1.7560507, -0.568846),
+        }
+    }
+
+    def Scope "Glass_Sunroof_orient_01"
+    {
+        custom token property = "xformOp:orient"
+        custom string target = "Bodywork/BodyShell/Roof/Glass_Sunroof"
+        custom quatf values
+        quatf values.timeSamples = {
+            0: (1, 0, 0, 0),
+            0.20999999344348907: (0.99965733, 0.026176948, 0, 0),
+            0.4000000059604645: (0.99965733, 0.026176948, 0, 0),
+            0.75: (0.9998477, 0.017452406, 0, 0),
+            1.1799999475479126: (0.99991435, 0.013089595, 0, 0),
+        }
+    }
+}
+

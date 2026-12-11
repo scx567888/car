@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "HatchStrut_L"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "HatchStrut_L"
+{
+    quatf xformOp:orient = (0.33265224, -0.9252387, 0, -0.1824164)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.56791645, 1.4938465, -1.7889595)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "StrutRod_L" (
+        prepend references = @./StrutRod_L.usda@
+    )
+    {
+    }
+}
+

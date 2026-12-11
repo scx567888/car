@@ -1,0 +1,87 @@
+#usda 1.0
+(
+    defaultPrim = "Hatch"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Hatch"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.000006456375, 1.5929565, -1.8155894)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Hatch_Skin" (
+        prepend references = @./Hatch_Skin.usda@
+    )
+    {
+    }
+
+    over "Glass_Rear" (
+        prepend references = @./Glass_Rear.usda@
+    )
+    {
+    }
+
+    over "Hatch_InnerTrim" (
+        prepend references = @./Hatch_InnerTrim.usda@
+    )
+    {
+    }
+
+    over "RearWiper" (
+        prepend references = @./RearWiper.usda@
+    )
+    {
+    }
+
+    over "TailInner_L" (
+        prepend references = @./TailInner_L.usda@
+    )
+    {
+    }
+
+    over "TailInner_R" (
+        prepend references = @./TailInner_R.usda@
+    )
+    {
+    }
+
+    over "HighStopLamp" (
+        prepend references = @./HighStopLamp.usda@
+    )
+    {
+    }
+
+    over "StrutBracket_L" (
+        prepend references = @./StrutBracket_L.usda@
+    )
+    {
+    }
+
+    over "StrutBracket_R" (
+        prepend references = @./StrutBracket_R.usda@
+    )
+    {
+    }
+
+    over "HatchBrightwork" (
+        prepend references = @./HatchBrightwork.usda@
+    )
+    {
+    }
+
+    over "HatchPlastic" (
+        prepend references = @./HatchPlastic.usda@
+    )
+    {
+    }
+
+    over "HatchMappedDetails" (
+        prepend references = @./HatchMappedDetails.usda@
+    )
+    {
+    }
+}
+

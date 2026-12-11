@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "RearWiper"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "RearWiper"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-0.006, -0.296, -0.35)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "RearWiperArm" (
+        prepend references = @./RearWiperArm.usda@
+    )
+    {
+    }
+
+    over "RearWiperBlade" (
+        prepend references = @./RearWiperBlade.usda@
+    )
+    {
+    }
+}
+

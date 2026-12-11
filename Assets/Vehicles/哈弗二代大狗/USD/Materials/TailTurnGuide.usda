@@ -1,0 +1,74 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "TailTurnGuide" (
+        customData = {
+            string gltfMaterialName = "TailOuter_L.LampReflector off"
+        }
+        displayName = "TailTurnGuide"
+    )
+    {
+        token outputs:surface.connect = </Materials/TailTurnGuide/PreviewSurface.outputs:surface>
+        custom bool vehicle:dynamicEmission = 1
+        custom string vehicle:materialId = "TailTurnGuide"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.6444797, 0.6444797, 0.6444797)
+            color3f inputs:diffuseColor.connect = </Materials/TailTurnGuide/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            color3f inputs:emissiveColor.connect = </Materials/TailTurnGuide/Emission.outputs:rgb>
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:roughness = 0.53
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "BodyAtlas_BaseColor"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/BodyAtlas_BaseColor.jpg@
+            float4 inputs:scale = (0.6444797, 0.6444797, 0.6444797, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/TailTurnGuide/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Emission" (
+            customData = {
+                string gltfImageName = "RearIndicator_Mask"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/RearIndicator_Mask.png@
+            float4 inputs:scale = (0, 0, 0, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/TailTurnGuide/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

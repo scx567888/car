@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Mirror_L"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Mirror_L"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.049, 0.319, -0.196)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "MirrorHead_L" (
+        prepend references = @./MirrorHead_L.usda@
+    )
+    {
+    }
+
+    over "MirrorBase_L" (
+        prepend references = @./MirrorBase_L.usda@
+    )
+    {
+    }
+}
+

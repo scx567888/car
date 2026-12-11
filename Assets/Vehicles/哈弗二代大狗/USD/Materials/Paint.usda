@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Paint" (
+        customData = {
+            string gltfMaterialName = "car_paint_gray"
+        }
+        displayName = "Paint"
+    )
+    {
+        token outputs:surface.connect = </Materials/Paint/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Paint"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.038204372, 0.064803265, 0.07818742)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.05
+            float inputs:occlusion.connect = </Materials/Paint/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.95
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "Cabin_Occlusion"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (0.8, 0, 0, 0)
+            asset inputs:file = @../Textures/Cabin_Occlusion.jpg@
+            float4 inputs:scale = (0.2, 1, 1, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/Paint/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

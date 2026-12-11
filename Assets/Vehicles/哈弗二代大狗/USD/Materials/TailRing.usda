@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "TailRing" (
+        customData = {
+            string gltfMaterialName = "TailOuter_L.LampEmitter off"
+        }
+        displayName = "TailRing"
+    )
+    {
+        token outputs:surface.connect = </Materials/TailRing/PreviewSurface.outputs:surface>
+        custom bool vehicle:dynamicEmission = 1
+        custom string vehicle:materialId = "TailRing"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 0, 0)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:roughness = 0.53
+            token outputs:surface
+        }
+    }
+}
+

@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    defaultPrim = "Seat_R1L"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Seat_R1L"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Headrest_R1L" (
+        prepend references = @./Headrest_R1L.usda@
+    )
+    {
+    }
+
+    over "FrontSeatUpholstery_L" (
+        prepend references = @./FrontSeatUpholstery_L.usda@
+    )
+    {
+    }
+
+    over "Seat_R1L_SeatPlastic" (
+        prepend references = @./Seat_R1L_SeatPlastic.usda@
+    )
+    {
+    }
+
+    over "Seat_R1L_SeatHardware" (
+        prepend references = @./Seat_R1L_SeatHardware.usda@
+    )
+    {
+    }
+}
+
