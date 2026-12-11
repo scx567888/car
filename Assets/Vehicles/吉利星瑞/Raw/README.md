@@ -10,4 +10,6 @@
 
 天窗玻璃与边框使用包内的 `New Cubemap.dds` 和 `White.jpg`。天窗下方的 `Sunproof_03` 引用材质 `96914363`，源配置缺少该定义，无法确定这块网格是否使用独立贴图。[吉利展厅原始配置存档](https://web.archive.org/web/20240513020545id_/https://hall.geely.com/playcanvas/1.4.4/config.json)
 
+整车用 `1406511.json` 的 `XingRui` 分支装配，材质参数读 `config02.json`。从外观和座舱确认四门位置、座椅纹理和天窗材质。
+
 [下载留档](吉利星瑞.zip)

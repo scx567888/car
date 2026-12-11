@@ -4,4 +4,6 @@
 
 从 DYB 的 glTF 标记起，按 GLB 文件头中的长度提取整车模型。包内含灯光遮罩和部分车用反射贴图。完整外观缺少轮胎颜色 `tire_map_color.jpg`、轮胎法线 `tire_map_c.jpg`、灯壳 `11_headlight_plastic.jpg`、点亮图集 `car_map_open.jpg` 和部分反射贴图。
 
+导入 Blender 后按 `dygl.cfg` 的原网格名绑定材质和贴图。检查车本体时隐藏展厅地面及背景，光照和点亮效果以包内现存贴图为限。
+
 [下载留档](长城二代大狗.zip)

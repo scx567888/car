@@ -8,4 +8,6 @@
 
 前门按键附近的小面及前、后门文字网格使用展厅原始模板中同槽位的材质。对应关系见包内获取清单的 `materialBindings`，这三种材质均无需表面贴图。
 
+车身模型为 `原始主模型.glb`，尾门模型为 `TURNK.glb`。Basis 贴图先用 `basisu -unpack -file <文件.basis> -no_ktx` 解码为 PNG，优先取 RGBA32 输出并保留所需通道。法线、AO 和遮罩在 Blender 中按 Non-Color 载入。
+
 [下载留档](长城H6.zip)
