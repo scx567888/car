@@ -8,7 +8,7 @@
     "modelName": "Accord",
     "modelYear": 2019,
     "market": "新加坡",
-    "trim": "十代右舵官方展厅版，销售配置待核实",
+    "trim": "十代官方展厅模型，座舱已转换为左舵，销售配置待核实",
     "aliases": [
       "雅阁",
       "Honda Accord"
@@ -807,7 +807,7 @@
       "heightDifferenceFromRoadMm": null
     },
     "inventory": {
-      "triangleCount": 490193,
+      "triangleCount": 490225,
       "embeddedImageCount": 0,
       "skinCount": 0,
       "morphMeshCount": 0,
@@ -836,6 +836,14 @@
       "official": {
         "title": "新加坡本田雅阁官方展厅入口存档",
         "url": "https://web.archive.org/web/20191119174653/https://www.honda.com.sg/new-cars/sedan/accord/caritem/carmodelitem/10.html"
+      },
+      "leftConsole": {
+        "title": "本田官方 2019 雅阁 Hybrid 左舵电子换挡扶手台照片",
+        "url": "https://hondanews.com/en-US/releases/release-3cd1219f648f4be3976b48b610418f00/photos/98"
+      },
+      "leftManual": {
+        "title": "2019 Honda Accord Sedan 左舵车主手册",
+        "url": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATVA1919OM/enu/ATVA1919OM.pdf"
       }
     },
     "fields": {
@@ -852,11 +860,20 @@
           "showroom"
         ],
         "method": "采用原展厅四门枢轴和开合角。"
+      },
+      "/identity/trim": {
+        "status": "inferred",
+        "sources": [
+          "showroom"
+        ],
+        "method": "基于右舵展厅网格调整为左舵外观。左舵车的量产配置尚未核定。"
       }
     },
     "notes": [
-      "采用新加坡右舵展厅版 Lunar Silver Metallic。",
-      "保留原高模座舱和四门。按轮轴校正制动盘圆心，灯具保留静态外观。"
+      "源模型为新加坡右舵展厅版 Lunar Silver Metallic，项目模型为左舵改制。",
+      "方向盘、仪表和踏板保留零件朝向与排列并平移换侧。灯光和转向灯拨杆在左。雨刷拨杆的杆体、拨环和标识共同定位在右侧。",
+      "参照同代北美左舵电子换挡车型，扶手台换挡与驻车控制布置在左，杯架在右。启动键移至方向盘内侧，原开孔按边界补面。",
+      "保留原高模座舱、四门和外饰。按轮轴校正制动盘圆心，灯具保留静态外观。"
     ]
   }
 }
