@@ -1,0 +1,48 @@
+#usda 1.0
+(
+    defaultPrim = "HighStopLamp_Emitter"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Mesh "HighStopLamp_Emitter" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        dictionary gltfExtras = {
+            string showroomSourceNodes = "trunk_map_c"
+        }
+        string gltfMeshName = "HighStopLamp_Emitter"
+    }
+)
+{
+    uniform bool doubleSided = 0
+    float3[] extent = [(-0.10472406, -0.058159348, -0.33758792), (0.10361002, -0.04656372, -0.3287383)]
+    int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3]
+    int[] faceVertexIndices = [0, 1, 2, 1, 3, 2, 3, 4, 2, 2, 4, 5, 5, 4, 6, 4, 7, 6, 7, 8, 6, 6, 8, 9]
+    custom rel material:binding = </HighStopLamp_Emitter/Materials/HighStopEmitter>
+    normal3f[] normals = [(0.019179711, -0.51301515, -0.85816526), (0.019263685, -0.5126521, -0.8583803), (0.011904223, -0.5128941, -0.85836935), (0.012841538, -0.5128995, -0.8583526), (-0.0024315922, -0.51264346, -0.8585982), (-0.0020956816, -0.51259494, -0.858628), (-0.028370043, -0.5146781, -0.856914), (-0.02950557, -0.5148502, -0.85677224), (-0.047739804, -0.5171672, -0.8545519), (-0.047739804, -0.5171672, -0.8545519)] (
+        interpolation = "vertex"
+    )
+    point3f[] points = [(0.10361002, -0.046820343, -0.33581367), (0.1022179, -0.058159348, -0.32907686), (0.046772774, -0.046804015, -0.33710203), (0.048061173, -0.058110263, -0.33031052), (-0.011189092, -0.057973832, -0.33079642), (-0.010746904, -0.04656372, -0.33758792), (-0.0777549, -0.04667841, -0.33675265), (-0.07815342, -0.05806118, -0.3299393), (-0.09903547, -0.057957407, -0.3287383), (-0.10472406, -0.046749327, -0.33530042)]
+    texCoord2f[] primvars:st = [(0.032841027, 0.7060784), (0.035126366, 0.685361), (0.12216354, 0.7075714), (0.12023884, 0.68683404), (0.2133469, 0.6878576), (0.21255611, 0.70872295), (0.31785735, 0.7084038), (0.31858647, 0.6875578), (0.35144904, 0.68688905), (0.3602858, 0.70734406)] (
+        interpolation = "vertex"
+    )
+    texCoord2f[] primvars:st1 = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] (
+        interpolation = "vertex"
+    )
+    uniform token subdivisionScheme = "none"
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Scope "Materials"
+    {
+        over "HighStopEmitter" (
+            prepend references = @../Materials/HighStopEmitter.usda@</Materials/HighStopEmitter>
+        )
+        {
+        }
+    }
+}
+

@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    defaultPrim = "Underbody"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Underbody"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Undertray" (
+        prepend references = @./Undertray.usda@
+    )
+    {
+    }
+
+    over "HatchStrut_L_01" (
+        prepend references = @./HatchStrut_L_01.usda@
+    )
+    {
+    }
+
+    over "HatchStrut_L_02" (
+        prepend references = @./HatchStrut_L_02.usda@
+    )
+    {
+    }
+
+    over "HatchStrut_R_01" (
+        prepend references = @./HatchStrut_R_01.usda@
+    )
+    {
+    }
+
+    over "HatchStrut_R_02" (
+        prepend references = @./HatchStrut_R_02.usda@
+    )
+    {
+    }
+}
+

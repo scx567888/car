@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Brake_FL"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Brake_FL"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.8201792, 0.36198193, 1.3988444)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Brake_FL_Disc" (
+        prepend references = @./Brake_FL_Disc.usda@
+    )
+    {
+    }
+
+    over "Brake_FL_Caliper" (
+        prepend references = @./Brake_FL_Caliper.usda@
+    )
+    {
+    }
+}
+

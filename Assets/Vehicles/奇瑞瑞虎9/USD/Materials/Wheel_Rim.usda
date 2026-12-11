@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Wheel_Rim" (
+        customData = {
+            string gltfMaterialName = "Wheel_Rim"
+        }
+        displayName = "Wheel_Rim"
+    )
+    {
+        token outputs:surface.connect = </Materials/Wheel_Rim/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Wheel_Rim"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.00699541, 0.00699541, 0.00699541)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.33
+            float inputs:opacity = 1
+            float inputs:roughness = 0.15
+            token outputs:surface
+        }
+    }
+}
+
