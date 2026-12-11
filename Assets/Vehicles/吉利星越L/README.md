@@ -1,14 +1,6 @@
 # 吉利星越L
 
-原始模型来自吉利全球官方 3D 展厅，车型为海外插电混动版 Monjaro EM-i（P155）。
-
-- [吉利官方 3D 展厅](https://global.geely.com/digital/3d/en/p155)
-- [吉利官方车型页](https://global.geely.com/models/monjaro-em-i)
-- [官方整车模型 P155_0605.glb](https://global.geely.com/digital/3d/files/assets/293720516/1/P155_0605.glb)
-
-原始资源归档在 Raw/吉利星越L.zip。包内保留原始资源路径，包含整车、轮端和车标模型，天窗与尾门动画，贴图以及展厅场景配置。P155_SourceManifest.json 记载各资源的下载地址和校验值。
-
-官网有 27 张贴图通过 Basis 压缩版本提供，对应的 PNG 或 JPEG 地址返回 404。归档保留了这些官方压缩版本。原始车漆配置引用的 P155_CarPaint_Yin 在展厅配置中登记为 XX-P155_CarPaint_Yin，归档保留了两处原始名称。
+[原始资料与获取说明](Raw/README.md)
 
 ## 模型整理
 

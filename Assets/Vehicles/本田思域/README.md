@@ -1,22 +1,10 @@
 # 本田思域 e:HEV
 
-车型：东风本田 思域
-来源：https://www.dongfeng-honda.com/3d/civic-eHEV/
-原始资源：
-https://www.dongfeng-honda.com/3d/civic-eHEV/fontre/project/id3/assets/model/model.ftrm
-https://www.dongfeng-honda.com/3d/civic-eHEV/fontre/project/id3/assets/model.ftrn
-
-源为 Fontre FTRM 容器，内含 Draco GLB，FTRN 定义网页材质。内嵌车用贴图，拆分合并车轮，保留 10 条四门和行李厢动画及原轴心。三处重复或内饰网格沿用 GLB 自带材质。
-
-Unity 版保留车身、内饰、四轮和独立门盖，剔除了展厅背景、选装界面等内容。车漆、玻璃、环境反射使用 Unity 兼容的材质表达。Visual prefab 已在 Unity 通过导入、车轮方向和车门标记检查；当前为外观资产。
-
-raw/本田思域 eHEV.glb 是网页主模型或其解包、解码版。保留完整场景节点和层级、网格数据、嵌入贴图和动画；几何、贴图字节、节点变换与动画采样已与源 GLB 解码结果逐项比对。独立的车型附件、已取得的外置贴图和网页配置在 raw/原始资源.zip，需按网页材质映射独立装配。
-预制体/ 内是游戏用的拆分版，参数/本田思域 eHEV.json 记录实车参数、对应配置和来源。
-
+[原始资料与获取说明](Raw/README.md)
 
 东风本田第十一代思域三厢混动展厅模型。实车参数采用 2023 款劲速版底稿。展厅资产的具体销售配置待核实。[东风本田第十一代思域 e:HEV 上市资料](https://www.dfmc.com.cn/news/company/news_20220829_1129.html)
 
-- 整车入口为 USD/Vehicle.usda，车型描述为 Vehicle.json，Unity 外观预制体为 Unity/Vehicle.prefab。Raw 保留原始下载包、来源说明和实车参数底稿。
+- 整车入口为 USD/Vehicle.usda，车型描述为 Vehicle.json，Unity 外观预制体为 Unity/Vehicle.prefab。
 - 正常外观共有 137 个网格和 579,079 个三角面。保留展厅车身、内外饰及贴图，选用展厅橙色并调整 PBR 光泽。展厅地台、剖切替代网格以及同位置的点灯替代网格保存在原始包中。
 - 四门按结构本体、玻璃、内外饰、密封条和内外把手拆分。四门与行李厢盖沿用展厅的十条开闭轨迹，四门最大开启 60°，行李厢盖最大开启 65°。方向盘从座舱网格拆出，按原轮圈拟合轴心，预览行程为 ±120°。
 - 四个车轮拆成轮辋总成和轮胎，制动盘与卡钳各自独立。源盘面圆心相对轮轴，前轮偏约 35 毫米，后轮偏约 29 毫米。盘与卡钳成组校正，保留沿轮轴的安装深度。

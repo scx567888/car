@@ -1,10 +1,7 @@
 吉利星愿 EX2 · 资产规范 1.0 验收样板
 2026-12-04
 
-来源
-吉利全球数字展厅 https://global.geely.com/digital/3d/en/ex2
-原件归档 Raw/吉利星愿.zip。主模型 E22H.glb、尾门附件 E22H_Trunk_parts.glb、
-网页 config.json、scene.json 与贴图。Animations/ 中的四份官方动画覆盖前盖、尾门和可见撑杆。
+[原始资料与获取说明](Raw/README.md)
 规范见 [汽车资产规范](../_资产规范/汽车资产规范.md)。
 
 重建和动作证据

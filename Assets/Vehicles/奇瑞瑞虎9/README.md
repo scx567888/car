@@ -1,20 +1,10 @@
 # 奇瑞瑞虎9
 
-车型：奇瑞瑞虎 9
-来源：https://digital.chery.cn/vehicles/tiggo9/vr/index.html
-模型：https://digital.chery.cn/vehicles/tiggo9/vr/fontre/project/id3/assets/model/model.ftrm
-材质配置：https://digital.chery.cn/vehicles/tiggo9/vr/fontre/project/id3/assets/model.ftrn
-
-整理为可直接导入 Unity 的 GLB，已拆出四个独立轮组，贴图已内嵌。
-外观预制体已验证导入和渲染，车门和尾门已有掉件标记。
-
-raw/奇瑞瑞虎9.glb 是网页主模型或其解包、解码版。保留完整场景节点和层级、网格数据、嵌入贴图和动画；几何、贴图字节、节点变换与动画采样已与源 GLB 解码结果逐项比对。独立的车型附件、已取得的外置贴图和网页配置在 raw/原始资源.zip，需按网页材质映射独立装配。
-预制体/ 内是游戏用的拆分版，参数/奇瑞瑞虎9.json 记录实车参数、对应配置和来源。
-
+[原始资料与获取说明](Raw/README.md)
 
 采用奇瑞官方展厅的五座两驱外观，使用第一套轮辋、蓝色车身和棕色内饰。实车参数沿用 2023 款 400T 双离合两驱领先版五座底稿。展厅模型的具体销售配置待核实。[奇瑞官方全景看车](https://digital.chery.cn/vehicles/tiggo9/vr/index.html)
 
-- 整车 USD 入口为 USD/Vehicle.usda，描述文件为 Vehicle.json，Unity 外观预制体为 Unity/Vehicle.prefab。Raw/奇瑞瑞虎9.zip 保留原始模型、动作、展厅配置和贴图。原始资源包的 SHA-256 保持一致。
+- 整车 USD 入口为 USD/Vehicle.usda，描述文件为 Vehicle.json，Unity 外观预制体为 Unity/Vehicle.prefab。
 - 四门按 1.0 组织结构本体、内外饰、内外把手、密封条和玻璃。前门主玻璃与固定三角窗分件，后视镜跟随前门。保留展厅四门开合动作，侧窗保持原闭合姿态。
 - 尾门沿用展厅轨迹，四段撑杆网格按两侧的门侧活动段和车身侧基段装配。后挡、后雨刷、牌照、尾门灯带和高位制动灯随尾门运动。前半片天窗沿原轨迹后滑和倾转，后半片固定。
 - 四角的轮胎、轮辋、制动盘和卡钳各自成件。沿用模型约 2.799 米的轴距。原盘面圆心与轮轴分离约 4.7、5.3、41.2、39.9 毫米，按角校正盘和卡钳，保留两者的相对位置及轴向安装深度。

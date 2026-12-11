@@ -1,14 +1,6 @@
 # 吉利星瑞
 
-原始资源来自吉利中国官网曾链接的「吉利线上展厅」。2023 年 1 月的车型页存档中，「全景看车」链接指定车型为星瑞（car_code=xr）。展厅场景中的车型根节点为 XingRui。现有资源无法确认对应的具体配置款。
-
-- [吉利星瑞车型页存档](https://web.archive.org/web/20230130215452/https://preface.geely.com/preface)
-- [吉利线上展厅存档](https://web.archive.org/web/20230515182944/https://hall.geely.com/)
-- [展厅资源副本](https://demo.gempoll.com/Geely/test/)
-
-展厅原域名未能建立连接。本包从 Gempoll 域名公开托管的展厅副本取得，副本的 PlayCanvas 启动配置与吉利域名下的存档逐字节相同。车型资源路径和校验值见包内 XingRui_SourceManifest.json。
-
-Raw/吉利星瑞.zip 保留原始目录，包含车身、内饰、四门、尾厢盖、轮胎和天窗共 9 个 GLB，以及展厅引用的贴图、动画和场景配置。内饰保留展厅配置实际指向的 XingRui_INT_d.glb，使用 Draco 压缩。
+[原始资料与获取说明](Raw/README.md)
 
 ## 模型整理
 

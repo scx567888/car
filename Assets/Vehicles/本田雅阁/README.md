@@ -1,12 +1,12 @@
 # 本田雅阁
 
-## 车型与来源
+## 车型与项目资产
 
-本车基于新加坡本田 2019 年第十代雅阁官方展厅模型，采用 Lunar Silver Metallic 银色车身。原始展厅模型为右舵。项目中的左舵座舱是由原网格改制的外观版本，具体量产销售配置尚未核定。 [新加坡本田展厅入口存档](https://web.archive.org/web/20191119174653/https://www.honda.com.sg/new-cars/sedan/accord/caritem/carmodelitem/10.html) · [原始 3D 展厅](https://honda.3dconfiguration.com/)
+项目模型为第十代雅阁，采用 Lunar Silver Metallic 银色车身。当前左舵座舱以右舵展厅网格改制，具体量产销售配置尚未核定。
 
 - [USD/Vehicle.usda](USD/Vehicle.usda) 是整车入口，[Vehicle.json](Vehicle.json) 记录部件路径、关节参数及来源。
 - [Unity/Vehicle.prefab](Unity/Vehicle.prefab) 是 TestScene 使用的外观预制体，[Unity/VehicleDefinition.asset](Unity/VehicleDefinition.asset) 记录车辆显示名称和预制体引用。
-- [Raw/本田雅阁.zip](Raw/本田雅阁.zip) 保留原始右舵模型、场景和材质配置及模型所用贴图。精简后约 35.9 MB，用于复原模型资产。
+- [原始资料与获取说明](Raw/README.md)
 
 ## 左舵座舱
 

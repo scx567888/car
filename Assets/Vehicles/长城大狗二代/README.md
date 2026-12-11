@@ -1,15 +1,12 @@
 # 长城大狗二代
 
 展厅车型：哈弗二代大狗 PHEV
-原展厅：https://havalvr.gwm.com.cn/hdog/index.html
-网页存档：https://web.archive.org/web/20231207211555/https://havalvr.gwm.com.cn/hdog/index.html
-模型存档：https://web.archive.org/web/20240312015128id_/https://havalvr.gwm.com.cn/hdog/20230922/dygl/hdog/model/models/H-dog-.dyb
-材质配置存档：https://web.archive.org/web/20240312015128id_/https://havalvr.gwm.com.cn/hdog/20230922/dygl/hdog/model/dygl.cfg
+[原始资料与获取说明](Raw/README.md)
 
 外观验证车。资产配置参照 2023 款 DHT-PHEV 105 km 潮电版 Plus 的参数底稿，展厅模型的具体销售配置待核实。
 
 - 整车入口为 USD/Vehicle.usda，描述文件为 Vehicle.json，Unity 预览预制体为 Unity/Vehicle.prefab。
-- Raw/长城大狗二代.zip 保留原始下载包。原展厅可用的六张贴图已迁入 USD，原档缺少的轮胎和灯壳贴图继续使用基础材质。
+- 轮胎和灯壳贴图缺失的区域使用基础材质。
 - 整车保留 129 个网格、223,955 个三角面。四门、轮组和制动按 1.0 规范分层。后制动盘和卡钳成组校正，原后盘圆心分别偏离轮轴约 77 毫米，保留原安装深度。
 - 四门玻璃按可收纳范围设置部分行程。尾门及左右撑杆联动，天窗可单独打开。机盖外皮独立，机舱内部及独立悬挂几何在原模型中未能确认，机盖保持关闭。
 - 已绑定车身侧尾灯的示宽、制动、左右转向和尾门顶部高位制动灯。骨形导光区共用红色示宽和琥珀色转向，转向时覆盖同侧示宽。前灯、倒车灯、雾灯及尾门内侧灯具保持静态。[尾灯总成拆解](https://dengdengschool.com/article/dengjuchaijie/2813.html)
