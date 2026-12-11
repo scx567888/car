@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "LampLens_Clear" (
+        customData = {
+            string gltfMaterialName = "LampLens_Clear"
+        }
+        displayName = "LampLens_Clear"
+    )
+    {
+        token outputs:surface.connect = </Materials/LampLens_Clear/PreviewSurface.outputs:surface>
+        custom bool vehicle:doubleSided = 1
+        custom string vehicle:materialId = "LampLens_Clear"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.014443844, 0.014443844, 0.014443844)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.06
+            float inputs:opacity = 0.26
+            float inputs:roughness = 0.17
+            token outputs:surface
+        }
+    }
+}
+

@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "RearGlass_Tinted" (
+        customData = {
+            string gltfMaterialName = "RearGlass_Tinted"
+        }
+        displayName = "RearGlass_Tinted"
+    )
+    {
+        token outputs:surface.connect = </Materials/RearGlass_Tinted/PreviewSurface.outputs:surface>
+        custom bool vehicle:doubleSided = 1
+        custom string vehicle:materialId = "RearGlass_Tinted"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.14126329, 0.14126329, 0.14126329)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.06
+            float inputs:opacity = 0.42
+            float inputs:roughness = 0.17
+            token outputs:surface
+        }
+    }
+}
+

@@ -1,0 +1,201 @@
+#usda 1.0
+(
+    defaultPrim = "BodyShell"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "BodyShell"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "RoofAntenna" (
+        prepend references = @./RoofAntenna.usda@
+    )
+    {
+    }
+
+    over "FrontFender_L" (
+        prepend references = @./FrontFender_L.usda@
+    )
+    {
+    }
+
+    over "FrontFender_R" (
+        prepend references = @./FrontFender_R.usda@
+    )
+    {
+    }
+
+    over "BodyShell_PaintSurfaces" (
+        prepend references = @./BodyShell_PaintSurfaces.usda@
+    )
+    {
+    }
+
+    over "Roof" (
+        prepend references = @./Roof.usda@
+    )
+    {
+    }
+
+    over "Glass_Windshield" (
+        prepend references = @./Glass_Windshield.usda@
+    )
+    {
+    }
+
+    over "QuarterGlass_L" (
+        prepend references = @./QuarterGlass_L.usda@
+    )
+    {
+    }
+
+    over "QuarterGlass_R" (
+        prepend references = @./QuarterGlass_R.usda@
+    )
+    {
+    }
+
+    over "FrontBumper" (
+        prepend references = @./FrontBumper.usda@
+    )
+    {
+    }
+
+    over "RearBumper" (
+        prepend references = @./RearBumper.usda@
+    )
+    {
+    }
+
+    over "WheelArchTrim_FL" (
+        prepend references = @./WheelArchTrim_FL.usda@
+    )
+    {
+    }
+
+    over "WheelArchTrim_FR" (
+        prepend references = @./WheelArchTrim_FR.usda@
+    )
+    {
+    }
+
+    over "WheelArchTrim_RL" (
+        prepend references = @./WheelArchTrim_RL.usda@
+    )
+    {
+    }
+
+    over "WheelArchTrim_RR" (
+        prepend references = @./WheelArchTrim_RR.usda@
+    )
+    {
+    }
+
+    over "RoofRail_L" (
+        prepend references = @./RoofRail_L.usda@
+    )
+    {
+    }
+
+    over "SideSkirt_L" (
+        prepend references = @./SideSkirt_L.usda@
+    )
+    {
+    }
+
+    over "HeadLamp_L" (
+        prepend references = @./HeadLamp_L.usda@
+    )
+    {
+    }
+
+    over "TailOuter_L" (
+        prepend references = @./TailOuter_L.usda@
+    )
+    {
+    }
+
+    over "RoofRail_R" (
+        prepend references = @./RoofRail_R.usda@
+    )
+    {
+    }
+
+    over "SideSkirt_R" (
+        prepend references = @./SideSkirt_R.usda@
+    )
+    {
+    }
+
+    over "HeadLamp_R" (
+        prepend references = @./HeadLamp_R.usda@
+    )
+    {
+    }
+
+    over "TailOuter_R" (
+        prepend references = @./TailOuter_R.usda@
+    )
+    {
+    }
+
+    over "Grille" (
+        prepend references = @./Grille.usda@
+    )
+    {
+    }
+
+    over "FrontBadge" (
+        prepend references = @./FrontBadge.usda@
+    )
+    {
+    }
+
+    over "FrontPlate" (
+        prepend references = @./FrontPlate.usda@
+    )
+    {
+    }
+
+    over "RearPlate" (
+        prepend references = @./RearPlate.usda@
+    )
+    {
+    }
+
+    over "BodyShell_LightAndReflectorDetail" (
+        prepend references = @./BodyShell_LightAndReflectorDetail.usda@
+    )
+    {
+    }
+
+    over "WindshieldWiperAssembly" (
+        prepend references = @./WindshieldWiperAssembly.usda@
+    )
+    {
+    }
+
+    over "ParkingSensors" (
+        prepend references = @./ParkingSensors.usda@
+    )
+    {
+    }
+
+    over "BodyShell_ExteriorDetail" (
+        prepend references = @./BodyShell_ExteriorDetail.usda@
+    )
+    {
+    }
+
+    over "Sunroof" (
+        prepend references = @./Sunroof.usda@
+    )
+    {
+    }
+}
+

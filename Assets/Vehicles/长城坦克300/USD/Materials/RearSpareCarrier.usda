@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "RearSpareCarrier" (
+        customData = {
+            string gltfMaterialName = "RearSpareCarrier"
+        }
+        displayName = "RearSpareCarrier"
+    )
+    {
+        token outputs:surface.connect = </Materials/RearSpareCarrier/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "RearSpareCarrier"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.026241222, 0.026241222, 0.026241222)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:roughness = 0.55
+            token outputs:surface
+        }
+    }
+}
+

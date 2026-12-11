@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "SpareWheel"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "SpareWheel"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.53427875, 0.06933822, -0.15565936)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "SpareWheel_Tire" (
+        prepend references = @./SpareWheel_Tire.usda@
+    )
+    {
+    }
+
+    over "SpareWheel_Cover" (
+        prepend references = @./SpareWheel_Cover.usda@
+    )
+    {
+    }
+}
+
