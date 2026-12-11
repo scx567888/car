@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "id": "Zeekr001",
+  "identity": {
+    "nameZh": "极氪001",
+    "brandZh": "极氪",
+    "manufacturerZh": "极氪汽车",
+    "modelName": "Zeekr 001",
+    "modelYear": 2021,
+    "market": "中国大陆",
+    "trim": "超长续航双电机 YOU 版"
+  },
+  "body": {
+    "class": "中大型猎装车",
+    "doorCount": 5,
+    "seatCount": 5,
+    "lengthMm": 4970,
+    "widthMm": 1999,
+    "heightMm": 1560,
+    "wheelbaseMm": 3005,
+    "frontTrackMm": null,
+    "rearTrackMm": null,
+    "groundClearanceMm": null,
+    "turningRadiusM": null,
+    "curbWeightKg": 2350,
+    "grossWeightKg": null,
+    "fuelTankLitres": null,
+    "trunkLitres": null,
+    "trunkFoldedLitres": 2144,
+    "frunkLitres": null
+  },
+  "powertrain": {
+    "energyType": "纯电动",
+    "drive": "AWD",
+    "transmission": "单级减速器",
+    "fixedGearCount": 1,
+    "engineCode": null,
+    "displacementCc": null,
+    "cylinders": null,
+    "aspiration": null,
+    "layout": "前后双电机",
+    "engineMaxPowerKw": null,
+    "engineMaxPowerRpmMin": null,
+    "engineMaxPowerRpmMax": null,
+    "engineMaxTorqueNm": null,
+    "engineMaxTorqueRpmMin": null,
+    "engineMaxTorqueRpmMax": null,
+    "motorCount": 2,
+    "motorType": "永磁同步电机",
+    "motorMaxPowerKw": 400,
+    "motorMaxTorqueNm": 768,
+    "systemMaxPowerKw": null,
+    "systemMaxTorqueNm": null
+  },
+  "chassis": {
+    "bodyConstruction": "承载式",
+    "steering": "电动助力",
+    "frontSuspension": "双叉臂独立",
+    "rearSuspension": "多连杆独立",
+    "frontBrake": "通风盘",
+    "rearBrake": "盘式",
+    "adaptiveSuspension": "空气悬架及可变阻尼",
+    "frontTire": {
+      "code": "255/45 R21",
+      "widthMm": 255,
+      "aspectRatioPct": 45,
+      "rimDiameterIn": 21,
+      "nominalUnloadedRadiusMm": 381.45
+    },
+    "rearTire": {
+      "code": "255/45 R21",
+      "widthMm": 255,
+      "aspectRatioPct": 45,
+      "rimDiameterIn": 21,
+      "nominalUnloadedRadiusMm": 381.45
+    },
+    "optionalTireSizes": [
+      {
+        "code": "265/40 R22",
+        "widthMm": 265,
+        "aspectRatioPct": 40,
+        "rimDiameterIn": 22,
+        "nominalUnloadedRadiusMm": 385.4
+      }
+    ]
+  },
+  "performance": {
+    "topSpeedKmh": 200,
+    "zeroTo100KmhSeconds": 3.8,
+    "fuelConsumption": null,
+    "energyConsumption": null,
+    "electricRanges": [
+      {
+        "km": 606,
+        "cycle": "NEDC"
+      }
+    ]
+  },
+  "battery": {
+    "capacityKwh": 100,
+    "chemistry": "三元锂",
+    "dcMaxPowerKw": null,
+    "dcChargeFromPercent": null,
+    "dcChargeToPercent": null,
+    "dcChargeMinutes": null
+  },
+  "assets": {
+    "rawModel": "极氪001.glb",
+    "originalArchive": "Raw/极氪001.zip",
+    "sourceNotes": "Raw/README.md",
+    "prefab": "预制体/极氪001.prefab",
+    "gameplayTuning": null
+  },
+  "prefabMeasurements": {
+    "coordinateConvention": "Unity local: +X right, +Y up, +Z forward; metres",
+    "boundsIncludeAllActiveRenderers": true,
+    "renderedBoundsM": {
+      "width": 2.1416,
+      "height": 1.6315,
+      "length": 4.8836
+    },
+    "wheelbaseM": 2.846,
+    "frontTrackM": 1.6156,
+    "rearTrackM": 1.6156,
+    "wheelbaseDifferenceFromRoadSpecMm": -159,
+    "wheelLocations": [
+      {
+        "name": "Wheel_FL",
+        "x": -0.8078,
+        "y": 0.34,
+        "z": 1.423,
+        "visualRadiusM": 0.34
+      },
+      {
+        "name": "Wheel_FR",
+        "x": 0.8078,
+        "y": 0.34,
+        "z": 1.423,
+        "visualRadiusM": 0.34
+      },
+      {
+        "name": "Wheel_RL",
+        "x": -0.8078,
+        "y": 0.34,
+        "z": -1.423,
+        "visualRadiusM": 0.34
+      },
+      {
+        "name": "Wheel_RR",
+        "x": 0.8078,
+        "y": 0.34,
+        "z": -1.423,
+        "visualRadiusM": 0.34
+      }
+    ],
+    "rendererCount": 383,
+    "animationClipCount": 12,
+    "breakawayParts": [
+      "Door_FL",
+      "Door_FR",
+      "Door_RL",
+      "Door_RR",
+      "Hatch"
+    ]
+  },
+  "provenance": {
+    "verifiedOn": "2026-12-02",
+    "missingValueMeaning": "null 表示未确认或不适用，不得当作零值。",
+    "sourceDocuments": [
+      {
+        "title": "汽车之家 · 2021 上市与 YOU 版",
+        "url": "https://www.autohome.com.cn/news/202104/1139360.html"
+      },
+      {
+        "title": "太平洋汽车 · 2021 款配置表",
+        "url": "https://price.pcauto.com.cn/s41860/config.html"
+      },
+      {
+        "title": "汽车之家 · 极氪 001 轮胎配置对照",
+        "url": "https://car.autohome.com.cn/config/series/6091-20309.html"
+      },
+      {
+        "title": "百车 · 2021 YOU 版重量、电池与电机",
+        "url": "https://www.baiche.com.cn/car/configure/50437"
+      }
+    ],
+    "notes": [
+      "采用展厅对应的 2021 款双电机 YOU 版规格。预制体实际装的是展厅的 22 英寸选装轮圈，轴距保留源模型比例。"
+    ]
+  }
+}

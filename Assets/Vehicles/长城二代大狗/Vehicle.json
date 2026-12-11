@@ -2,7 +2,7 @@
   "schemaVersion": 1.0,
   "id": "HavalDargo2",
   "identity": {
-    "nameZh": "长城大狗二代",
+    "nameZh": "长城二代大狗",
     "brandZh": "哈弗",
     "manufacturerZh": "长城汽车",
     "modelName": "Haval Second-generation Big Dog PHEV",
@@ -1454,15 +1454,15 @@
     "wheelFriction": null,
     "suspension": null,
     "breakaway": null,
-    "prefab": "Assets/Vehicles/长城大狗二代/Unity/Vehicle.prefab"
+    "prefab": "Assets/Vehicles/长城二代大狗/Unity/Vehicle.prefab"
   },
   "provenance": {
     "verifiedOn": "2026-12-11",
     "sourceDocuments": {
       "originalModel": {
         "title": "哈弗数字展厅原始模型及配置",
-        "archive": "Raw/长城大狗二代.zip",
-      "url": "https://web.archive.org/web/20231207211555/https://havalvr.gwm.com.cn/hdogphev/index.html"
+        "archive": "Raw/长城二代大狗.zip",
+        "url": "https://web.archive.org/web/20240312015105/https://havalvr.gwm.com.cn/hdogphev/index.html"
       },
       "lampTeardown": {
         "title": "哈弗二代大狗尾灯总成拆解",
