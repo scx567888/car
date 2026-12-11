@@ -1,0 +1,58 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "GridMat_28310755" (
+        customData = {
+            string gltfMaterialName = "GridMat_28310755"
+        }
+        displayName = "GridMat_28310755"
+    )
+    {
+        token outputs:surface.connect = </Materials/GridMat_28310755/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "GridMat_28310755"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.36862746, 0.36862746, 0.36862746)
+            color3f inputs:diffuseColor.connect = </Materials/GridMat_28310755/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:opacity.connect = </Materials/GridMat_28310755/BaseColor.outputs:a>
+            float inputs:roughness = 0.2843
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "Opacity_28311024_25"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/Opacity_28311024_25.png@
+            float4 inputs:scale = (0.36862746, 0.36862746, 0.36862746, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/GridMat_28310755/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:a
+            float3 outputs:rgb
+        }
+    }
+}
+

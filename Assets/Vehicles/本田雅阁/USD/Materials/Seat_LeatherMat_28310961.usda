@@ -1,0 +1,90 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Seat_LeatherMat_28310961" (
+        customData = {
+            string gltfMaterialName = "Seat_LeatherMat_28310961"
+        }
+        displayName = "Seat_LeatherMat_28310961"
+    )
+    {
+        token outputs:surface.connect = </Materials/Seat_LeatherMat_28310961/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Seat_LeatherMat_28310961"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.1254902, 0.1254902, 0.13333334)
+            color3f inputs:diffuseColor.connect = </Materials/Seat_LeatherMat_28310961/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            normal3f inputs:normal.connect = </Materials/Seat_LeatherMat_28310961/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.481
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "Fabric_with_point_seat_Rough_28310984"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/Fabric_with_point_seat_Rough_28310984.jpg@
+            float4 inputs:scale = (0.1254902, 0.1254902, 0.13333334, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/Seat_LeatherMat_28310961/BaseColorUV.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "BaseColorUV"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/Seat_LeatherMat_28310961/UV0.outputs:result>
+            float2 inputs:scale = (35, 35)
+            float2 outputs:result
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "Fabric_with_point_seat_Normal_28311026"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/Fabric_with_point_seat_Normal_28311026.jpg@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/Seat_LeatherMat_28310961/NormalUV.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "NormalUV"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/Seat_LeatherMat_28310961/UV0.outputs:result>
+            float2 inputs:scale = (35, 35)
+            float2 outputs:result
+        }
+    }
+}
+

@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "WhiteTopPlasticMat_28310951" (
+        customData = {
+            string gltfMaterialName = "WhiteTopPlasticMat_28310951"
+        }
+        displayName = "WhiteTopPlasticMat_28310951"
+    )
+    {
+        token outputs:surface.connect = </Materials/WhiteTopPlasticMat_28310951/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "WhiteTopPlasticMat_28310951"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.6509804, 0.6666667, 0.63529414)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:roughness = 0.607097
+            token outputs:surface
+        }
+    }
+}
+

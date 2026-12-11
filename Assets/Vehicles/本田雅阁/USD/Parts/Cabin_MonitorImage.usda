@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    defaultPrim = "Cabin_MonitorImage"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Mesh "Cabin_MonitorImage" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        string gltfMeshName = "Cabin_MonitorImage"
+    }
+)
+{
+    uniform bool doubleSided = 0
+    float3[] extent = [(-0.08630075, 0.9110252, 0.5788468), (0.08626575, 0.99620324, 0.6185648)]
+    int[] faceVertexCounts = [3, 3]
+    int[] faceVertexIndices = [0, 1, 2, 3, 2, 1]
+    custom rel material:binding = </Cabin_MonitorImage/Materials/MonitorImageMat_28310952>
+    normal3f[] normals = [(7.7956685e-7, 0.42261392, -0.90630984), (-7.932612e-7, 0.4226151, -0.90630925), (-5.125701e-7, 0.4226151, -0.90630925), (6.748212e-7, 0.4226151, -0.90630925)] (
+        interpolation = "vertex"
+    )
+    point3f[] points = [(-0.08630075, 0.99620324, 0.6185648), (0.08626575, 0.9961432, 0.6185408), (-0.08612825, 0.9110782, 0.5788718), (0.08619615, 0.9110252, 0.5788468)]
+    texCoord2f[] primvars:st = [(0.957506, 0.913223), (0.0392305, 0.91331), (0.95633, 0.395078), (0.0393901, 0.39516503)] (
+        interpolation = "vertex"
+    )
+    texCoord2f[] primvars:st1 = [(0.212537, 0.960739), (0.212537, 0.947698), (0.206892, 0.960728), (0.206892, 0.94770503)] (
+        interpolation = "vertex"
+    )
+    uniform token subdivisionScheme = "none"
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Scope "Materials"
+    {
+        over "MonitorImageMat_28310952" (
+            prepend references = @../Materials/MonitorImageMat_28310952.usda@</Materials/MonitorImageMat_28310952>
+        )
+        {
+        }
+    }
+}
+

@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Black_plastic_exteriorMat_28310787" (
+        customData = {
+            string gltfMaterialName = "Black_plastic_exteriorMat_28310787"
+        }
+        displayName = "Black_plastic_exteriorMat_28310787"
+    )
+    {
+        token outputs:surface.connect = </Materials/Black_plastic_exteriorMat_28310787/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Black_plastic_exteriorMat_28310787"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0883117, 0.0883117, 0.0883117)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:roughness = 0.607097
+            token outputs:surface
+        }
+    }
+}
+

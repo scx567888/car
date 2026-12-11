@@ -1,0 +1,55 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "SpeedometrMat_28310955" (
+        customData = {
+            string gltfMaterialName = "SpeedometrMat_28310955"
+        }
+        displayName = "SpeedometrMat_28310955"
+    )
+    {
+        token outputs:surface.connect = </Materials/SpeedometrMat_28310955/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "SpeedometrMat_28310955"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            color3f inputs:diffuseColor.connect = </Materials/SpeedometrMat_28310955/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "Honda_Accord_HQinterior_2018_lcd_28311013"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/Honda_Accord_HQinterior_2018_lcd_28311013.png@
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/SpeedometrMat_28310955/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

@@ -1,0 +1,75 @@
+#usda 1.0
+(
+    defaultPrim = "ExteriorLamps"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "ExteriorLamps"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "LampReflectors" (
+        prepend references = @./LampReflectors.usda@
+    )
+    {
+    }
+
+    over "FrontLampHousings" (
+        prepend references = @./FrontLampHousings.usda@
+    )
+    {
+    }
+
+    over "FrontLampOptics" (
+        prepend references = @./FrontLampOptics.usda@
+    )
+    {
+    }
+
+    over "FrontLampAmberOptics" (
+        prepend references = @./FrontLampAmberOptics.usda@
+    )
+    {
+    }
+
+    over "RearLampHousings" (
+        prepend references = @./RearLampHousings.usda@
+    )
+    {
+    }
+
+    over "RearLampClearLenses" (
+        prepend references = @./RearLampClearLenses.usda@
+    )
+    {
+    }
+
+    over "RearLampRedLenses" (
+        prepend references = @./RearLampRedLenses.usda@
+    )
+    {
+    }
+
+    over "RearBumperReflectorLenses" (
+        prepend references = @./RearBumperReflectorLenses.usda@
+    )
+    {
+    }
+
+    over "CabinStopLampLens" (
+        prepend references = @./CabinStopLampLens.usda@
+    )
+    {
+    }
+
+    over "FrontLampLenses" (
+        prepend references = @./FrontLampLenses.usda@
+    )
+    {
+    }
+}
+

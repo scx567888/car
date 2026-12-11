@@ -1,0 +1,225 @@
+#usda 1.0
+(
+    defaultPrim = "Interior"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Interior"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Cabin_SafetyFabric" (
+        prepend references = @./Cabin_SafetyFabric.usda@
+    )
+    {
+    }
+
+    over "Cabin_BottomFabric" (
+        prepend references = @./Cabin_BottomFabric.usda@
+    )
+    {
+    }
+
+    over "Cabin_BaseMetal" (
+        prepend references = @./Cabin_BaseMetal.usda@
+    )
+    {
+    }
+
+    over "Cabin_Wood" (
+        prepend references = @./Cabin_Wood.usda@
+    )
+    {
+    }
+
+    over "Cabin_SeatLeather" (
+        prepend references = @./Cabin_SeatLeather.usda@
+    )
+    {
+    }
+
+    over "SteeringWheel" (
+        prepend references = @./SteeringWheel.usda@
+    )
+    {
+    }
+
+    over "Cabin_Normal" (
+        prepend references = @./Cabin_Normal.usda@
+    )
+    {
+    }
+
+    over "Cabin_Glass" (
+        prepend references = @./Cabin_Glass.usda@
+    )
+    {
+    }
+
+    over "Cabin_BlackTopFabric" (
+        prepend references = @./Cabin_BlackTopFabric.usda@
+    )
+    {
+    }
+
+    over "Cabin_ChromeInterior" (
+        prepend references = @./Cabin_ChromeInterior.usda@
+    )
+    {
+    }
+
+    over "Cabin_BaseLeather" (
+        prepend references = @./Cabin_BaseLeather.usda@
+    )
+    {
+    }
+
+    over "Cabin_GlossyPlastic" (
+        prepend references = @./Cabin_GlossyPlastic.usda@
+    )
+    {
+    }
+
+    over "Cabin_Monitor" (
+        prepend references = @./Cabin_Monitor.usda@
+    )
+    {
+    }
+
+    over "Cabin_MirrorInterior" (
+        prepend references = @./Cabin_MirrorInterior.usda@
+    )
+    {
+    }
+
+    over "Cabin_MetalPedals" (
+        prepend references = @./Cabin_MetalPedals.usda@
+    )
+    {
+    }
+
+    over "Cabin_Grid" (
+        prepend references = @./Cabin_Grid.usda@
+    )
+    {
+    }
+
+    over "Cabin_WhitePlastic" (
+        prepend references = @./Cabin_WhitePlastic.usda@
+    )
+    {
+    }
+
+    over "Cabin_RedPlastic" (
+        prepend references = @./Cabin_RedPlastic.usda@
+    )
+    {
+    }
+
+    over "Cabin_Speedometr" (
+        prepend references = @./Cabin_Speedometr.usda@
+    )
+    {
+    }
+
+    over "Cabin_InteriorPlastic" (
+        prepend references = @./Cabin_InteriorPlastic.usda@
+    )
+    {
+    }
+
+    over "Cabin_BeigePlastic" (
+        prepend references = @./Cabin_BeigePlastic.usda@
+    )
+    {
+    }
+
+    over "Cabin_SeatSteaches" (
+        prepend references = @./Cabin_SeatSteaches.usda@
+    )
+    {
+    }
+
+    over "Cabin_Text" (
+        prepend references = @./Cabin_Text.usda@
+    )
+    {
+    }
+
+    over "Cabin_Black" (
+        prepend references = @./Cabin_Black.usda@
+    )
+    {
+    }
+
+    over "Cabin_EmissionGlass" (
+        prepend references = @./Cabin_EmissionGlass.usda@
+    )
+    {
+    }
+
+    over "Cabin_NormalGlass" (
+        prepend references = @./Cabin_NormalGlass.usda@
+    )
+    {
+    }
+
+    over "Cabin_Carpet" (
+        prepend references = @./Cabin_Carpet.usda@
+    )
+    {
+    }
+
+    over "Cabin_CarpetRubber" (
+        prepend references = @./Cabin_CarpetRubber.usda@
+    )
+    {
+    }
+
+    over "Cabin_HelmStitch" (
+        prepend references = @./Cabin_HelmStitch.usda@
+    )
+    {
+    }
+
+    over "Cabin_WhiteTopPlastic" (
+        prepend references = @./Cabin_WhiteTopPlastic.usda@
+    )
+    {
+    }
+
+    over "Cabin_AirBag" (
+        prepend references = @./Cabin_AirBag.usda@
+    )
+    {
+    }
+
+    over "Cabin_SRSText" (
+        prepend references = @./Cabin_SRSText.usda@
+    )
+    {
+    }
+
+    over "Cabin_MonitorImage" (
+        prepend references = @./Cabin_MonitorImage.usda@
+    )
+    {
+    }
+
+    over "Cabin_SideButton" (
+        prepend references = @./Cabin_SideButton.usda@
+    )
+    {
+    }
+
+    over "Cabin_MonitorText" (
+        prepend references = @./Cabin_MonitorText.usda@
+    )
+    {
+    }
+}
+

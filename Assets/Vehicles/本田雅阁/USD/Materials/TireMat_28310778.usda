@@ -1,0 +1,73 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "TireMat_28310778" (
+        customData = {
+            string gltfMaterialName = "TireMat_28310778"
+        }
+        displayName = "TireMat_28310778"
+    )
+    {
+        token outputs:surface.connect = </Materials/TireMat_28310778/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "TireMat_28310778"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.1, 0.1, 0.1)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            normal3f inputs:normal.connect = </Materials/TireMat_28310778/Normal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/TireMat_28310778/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.7
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "Tire_Normal_28311011"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/Tire_Normal_28311011.png@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/TireMat_28310778/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "Tire_AO_28310988"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/Tire_AO_28310988.jpg@
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/TireMat_28310778/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

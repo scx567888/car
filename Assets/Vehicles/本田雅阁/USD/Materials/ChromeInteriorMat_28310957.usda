@@ -1,0 +1,55 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "ChromeInteriorMat_28310957" (
+        customData = {
+            string gltfMaterialName = "ChromeInteriorMat_28310957"
+        }
+        displayName = "ChromeInteriorMat_28310957"
+    )
+    {
+        token outputs:surface.connect = </Materials/ChromeInteriorMat_28310957/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "ChromeInteriorMat_28310957"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.72156864, 0.78039217, 0.8117647)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.76
+            float inputs:occlusion.connect = </Materials/ChromeInteriorMat_28310957/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.16
+            token outputs:surface
+        }
+
+        def Shader "UV1"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st1"
+            float2 outputs:result
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "AO_28311012"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/AO_28311012.png@
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/ChromeInteriorMat_28310957/UV1.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

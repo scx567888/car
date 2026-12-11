@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "framework_plastic_insideMat_28310824" (
+        customData = {
+            string gltfMaterialName = "framework_plastic_insideMat_28310824"
+        }
+        displayName = "framework_plastic_insideMat_28310824"
+    )
+    {
+        token outputs:surface.connect = </Materials/framework_plastic_insideMat_28310824/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "framework_plastic_insideMat_28310824"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0883117, 0.0883117, 0.0883117)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            float inputs:roughness = 0.607097
+            token outputs:surface
+        }
+    }
+}
+

@@ -1,0 +1,81 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "BeigePlasticMat_28310965" (
+        customData = {
+            string gltfMaterialName = "BeigePlasticMat_28310965"
+        }
+        displayName = "BeigePlasticMat_28310965"
+    )
+    {
+        token outputs:surface.connect = </Materials/BeigePlasticMat_28310965/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "BeigePlasticMat_28310965"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.47843137, 0.4627451, 0.4)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.344
+            normal3f inputs:normal.connect = </Materials/BeigePlasticMat_28310965/Normal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/BeigePlasticMat_28310965/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.7653
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "PlasticEasy_28310991"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/PlasticEasy_28310991.jpg@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/BeigePlasticMat_28310965/NormalUV.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "NormalUV"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/BeigePlasticMat_28310965/UV0.outputs:result>
+            float2 inputs:scale = (5, 5)
+            float2 outputs:result
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "AO_28311012"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/AO_28311012.png@
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/BeigePlasticMat_28310965/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

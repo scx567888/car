@@ -1,0 +1,147 @@
+#usda 1.0
+(
+    defaultPrim = "BodyShell"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "BodyShell"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "BodySkin" (
+        prepend references = @./BodySkin.usda@
+    )
+    {
+    }
+
+    over "FixedGlass" (
+        prepend references = @./FixedGlass.usda@
+    )
+    {
+    }
+
+    over "Exhaust" (
+        prepend references = @./Exhaust.usda@
+    )
+    {
+    }
+
+    over "BodyChrome" (
+        prepend references = @./BodyChrome.usda@
+    )
+    {
+    }
+
+    over "SunroofFrame" (
+        prepend references = @./SunroofFrame.usda@
+    )
+    {
+    }
+
+    over "CabinFrameTrim" (
+        prepend references = @./CabinFrameTrim.usda@
+    )
+    {
+    }
+
+    over "BodyPlasticTrim" (
+        prepend references = @./BodyPlasticTrim.usda@
+    )
+    {
+    }
+
+    over "ExteriorChromeStrip" (
+        prepend references = @./ExteriorChromeStrip.usda@
+    )
+    {
+    }
+
+    over "FrontWipers" (
+        prepend references = @./FrontWipers.usda@
+    )
+    {
+    }
+
+    over "Radiator" (
+        prepend references = @./Radiator.usda@
+    )
+    {
+    }
+
+    over "LicensePlateMount" (
+        prepend references = @./LicensePlateMount.usda@
+    )
+    {
+    }
+
+    over "BumperTrim" (
+        prepend references = @./BumperTrim.usda@
+    )
+    {
+    }
+
+    over "Grille" (
+        prepend references = @./Grille.usda@
+    )
+    {
+    }
+
+    over "FrontBadgePanel" (
+        prepend references = @./FrontBadgePanel.usda@
+    )
+    {
+    }
+
+    over "RearReflectorTrim" (
+        prepend references = @./RearReflectorTrim.usda@
+    )
+    {
+    }
+
+    over "GrilleChrome" (
+        prepend references = @./GrilleChrome.usda@
+    )
+    {
+    }
+
+    over "FrontBadge" (
+        prepend references = @./FrontBadge.usda@
+    )
+    {
+    }
+
+    over "BodyButtons" (
+        prepend references = @./BodyButtons.usda@
+    )
+    {
+    }
+
+    over "AccordPlateGraphic" (
+        prepend references = @./AccordPlateGraphic.usda@
+    )
+    {
+    }
+
+    over "FrontBumperTrim" (
+        prepend references = @./FrontBumperTrim.usda@
+    )
+    {
+    }
+
+    over "FrontLowerLamps" (
+        prepend references = @./FrontLowerLamps.usda@
+    )
+    {
+    }
+
+    over "ExteriorLamps" (
+        prepend references = @./ExteriorLamps.usda@
+    )
+    {
+    }
+}
+

@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "ChromeLightMat_28310825" (
+        customData = {
+            string gltfMaterialName = "ChromeLightMat_28310825"
+        }
+        displayName = "ChromeLightMat_28310825"
+    )
+    {
+        token outputs:surface.connect = </Materials/ChromeLightMat_28310825/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "ChromeLightMat_28310825"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.76
+            float inputs:opacity = 1
+            float inputs:roughness = 0.2915
+            token outputs:surface
+        }
+    }
+}
+

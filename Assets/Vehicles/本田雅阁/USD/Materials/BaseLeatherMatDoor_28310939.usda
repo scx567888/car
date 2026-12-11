@@ -1,0 +1,105 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "BaseLeatherMatDoor_28310939" (
+        customData = {
+            string gltfMaterialName = "BaseLeatherMatDoor_28310939"
+        }
+        displayName = "BaseLeatherMatDoor_28310939"
+    )
+    {
+        token outputs:surface.connect = </Materials/BaseLeatherMatDoor_28310939/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "BaseLeatherMatDoor_28310939"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.09411765, 0.09411765, 0.09803922)
+            color3f inputs:diffuseColor.connect = </Materials/BaseLeatherMatDoor_28310939/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.329
+            normal3f inputs:normal.connect = </Materials/BaseLeatherMatDoor_28310939/Normal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/BaseLeatherMatDoor_28310939/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.379
+            token outputs:surface
+        }
+
+        def Shader "UV1"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st1"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "AO_28311012"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/AO_28311012.png@
+            float4 inputs:scale = (0.09411765, 0.09411765, 0.09803922, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/BaseLeatherMatDoor_28310939/UV1.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "Leather_28311031"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/Leather_28311031.png@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/BaseLeatherMatDoor_28310939/NormalUV.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "NormalUV"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/BaseLeatherMatDoor_28310939/UV0.outputs:result>
+            float2 inputs:scale = (25, 25)
+            float2 outputs:result
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "AO_28311012"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/AO_28311012.png@
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/BaseLeatherMatDoor_28310939/UV1.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

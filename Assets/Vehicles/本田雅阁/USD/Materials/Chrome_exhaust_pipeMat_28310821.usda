@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Chrome_exhaust_pipeMat_28310821" (
+        customData = {
+            string gltfMaterialName = "Chrome_exhaust_pipeMat_28310821"
+        }
+        displayName = "Chrome_exhaust_pipeMat_28310821"
+    )
+    {
+        token outputs:surface.connect = </Materials/Chrome_exhaust_pipeMat_28310821/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Chrome_exhaust_pipeMat_28310821"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.9019608, 0.9019608, 0.9019608)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.76
+            float inputs:opacity = 1
+            float inputs:roughness = 0.2622
+            token outputs:surface
+        }
+    }
+}
+

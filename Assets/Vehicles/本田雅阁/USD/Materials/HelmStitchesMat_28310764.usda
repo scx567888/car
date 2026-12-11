@@ -1,0 +1,58 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "HelmStitchesMat_28310764" (
+        customData = {
+            string gltfMaterialName = "HelmStitchesMat_28310764"
+        }
+        displayName = "HelmStitchesMat_28310764"
+    )
+    {
+        token outputs:surface.connect = </Materials/HelmStitchesMat_28310764/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "HelmStitchesMat_28310764"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.58431375, 0.58431375, 0.58431375)
+            color3f inputs:diffuseColor.connect = </Materials/HelmStitchesMat_28310764/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 0.628
+            float inputs:opacity.connect = </Materials/HelmStitchesMat_28310764/BaseColor.outputs:a>
+            float inputs:roughness = 0.607097
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "Opacity_28311015_21"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/Opacity_28311015_21.png@
+            float4 inputs:scale = (0.58431375, 0.58431375, 0.58431375, 0.628)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/HelmStitchesMat_28310764/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:a
+            float3 outputs:rgb
+        }
+    }
+}
+

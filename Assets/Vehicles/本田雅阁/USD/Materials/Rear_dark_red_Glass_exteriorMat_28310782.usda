@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "Rear_dark_red_Glass_exteriorMat_28310782" (
+        customData = {
+            string gltfMaterialName = "Rear_dark_red_Glass_exteriorMat_28310782"
+        }
+        displayName = "Rear_dark_red_Glass_exteriorMat_28310782"
+    )
+    {
+        token outputs:surface.connect = </Materials/Rear_dark_red_Glass_exteriorMat_28310782/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "Rear_dark_red_Glass_exteriorMat_28310782"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.27058825, 0.05882353, 0.05882353)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            float inputs:opacity = 0.934
+            float inputs:roughness = 0.721443
+            token outputs:surface
+        }
+    }
+}
+

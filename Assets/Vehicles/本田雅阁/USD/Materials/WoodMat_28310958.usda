@@ -1,0 +1,90 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "WoodMat_28310958" (
+        customData = {
+            string gltfMaterialName = "WoodMat_28310958"
+        }
+        displayName = "WoodMat_28310958"
+    )
+    {
+        token outputs:surface.connect = </Materials/WoodMat_28310958/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "WoodMat_28310958"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 0.7647059, 0.6392157)
+            color3f inputs:diffuseColor.connect = </Materials/WoodMat_28310958/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            normal3f inputs:normal.connect = </Materials/WoodMat_28310958/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.16
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "Eiche_Dunkel_Wood_28311014"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/Eiche_Dunkel_Wood_28311014.png@
+            float4 inputs:scale = (1, 0.7647059, 0.6392157, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/WoodMat_28310958/BaseColorUV.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "BaseColorUV"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/WoodMat_28310958/UV0.outputs:result>
+            float2 inputs:scale = (5, 5)
+            float2 outputs:result
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "Eiche_Dunkel_Wood_Normal_28311020"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/Eiche_Dunkel_Wood_Normal_28311020.png@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/WoodMat_28310958/NormalUV.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "NormalUV"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/WoodMat_28310958/UV0.outputs:result>
+            float2 inputs:scale = (5, 5)
+            float2 outputs:result
+        }
+    }
+}
+

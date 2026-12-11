@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    defaultPrim = "Cabin_WhitePlastic"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Mesh "Cabin_WhitePlastic" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        string gltfMeshName = "Cabin_WhitePlastic"
+    }
+)
+{
+    uniform bool doubleSided = 0
+    float3[] extent = [(-0.44275674, 0.87830025, 0.7026998), (-0.41324875, 0.90729725, 0.7106068)]
+    int[] faceVertexCounts = [3, 3, 3, 3, 3, 3]
+    int[] faceVertexIndices = [0, 1, 2, 1, 0, 3, 4, 5, 6, 6, 5, 7, 2, 4, 0, 4, 2, 5]
+    custom rel material:binding = </Cabin_WhitePlastic/Materials/WhiteInteriorMat_28310911>
+    normal3f[] normals = [(2.8827608e-7, 0.26309007, -0.9647713), (6.1068675e-7, 0.26308888, -0.96477157), (2.880251e-7, 0.26309007, -0.9647713), (6.1068675e-7, 0.26308888, -0.96477157), (1.7145005e-7, 0.26309007, -0.9647713), (1.7151805e-7, 0.26309007, -0.9647713), (2.9321788e-7, 0.26308888, -0.96477157), (2.9321788e-7, 0.26308888, -0.96477157)] (
+        interpolation = "vertex"
+    )
+    point3f[] points = [(-0.41330075, 0.8791412, 0.7029288), (-0.41378275, 0.87830025, 0.7026998), (-0.41413075, 0.87835824, 0.7027148), (-0.41324875, 0.8788052, 0.7028368), (-0.44129476, 0.90721226, 0.7105838), (-0.44267774, 0.90590525, 0.71022683), (-0.44172475, 0.90729725, 0.7106068), (-0.44275674, 0.9063212, 0.7103408)]
+    texCoord2f[] primvars:st = [(0.00972402, 0.016622007), (0.0325454, 0.009812772), (0.0374813, 0.016649783), (0.0146593, 0.009803891), (0.000462774, 0.981476), (0.04674, 0.981501), (0.00633734, 0.990178), (0.0408669, 0.990196)] (
+        interpolation = "vertex"
+    )
+    texCoord2f[] primvars:st1 = [(0.984891, 0.49235803), (0.985427, 0.492198), (0.985542, 0.49235803), (0.985007, 0.492198), (0.984692, 0.514989), (0.985777, 0.514988), (0.98483, 0.515193), (0.985639, 0.515193)] (
+        interpolation = "vertex"
+    )
+    uniform token subdivisionScheme = "none"
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Scope "Materials"
+    {
+        over "WhiteInteriorMat_28310911" (
+            prepend references = @../Materials/WhiteInteriorMat_28310911.usda@</Materials/WhiteInteriorMat_28310911>
+        )
+        {
+        }
+    }
+}
+

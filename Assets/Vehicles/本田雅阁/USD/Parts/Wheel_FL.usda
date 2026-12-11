@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Wheel_FL"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Wheel_FL"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.79322076, 0.33010665, 1.4092035)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Wheel_FL_Tire" (
+        prepend references = @./Wheel_FL_Tire.usda@
+    )
+    {
+    }
+
+    over "Wheel_FL_Wheel" (
+        prepend references = @./Wheel_FL_Wheel.usda@
+    )
+    {
+    }
+}
+

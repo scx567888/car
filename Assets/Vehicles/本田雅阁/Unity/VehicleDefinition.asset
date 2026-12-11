@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b6324a153d1b2d4b97c0afb441596f2, type: 3}
+  m_Name: VehicleDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::SprintCarDefinition
+  displayName: "\u672C\u7530\u96C5\u9601"
+  character: "\u5341\u4EE3 / \u65B0\u52A0\u5761\u5C55\u5385\u5916\u89C2"
+  model: {fileID: 6997742968305328486, guid: 50288e631e046e04a9a5b282b6bffeee, type: 3}
+  mass: 1550
+  topSpeedKph: 300
+  aerodynamicDrag: 0.47
+  centerOfMassHeight: 0.41
+  suspensionDampingRatio: 0.8
+  frontDownforceBalance: 0.44
+  electricDrive: 0
+  peakTorqueNm: 450
+  ratedPowerKw: 250
+  ratedPowerRpm: 5900
+  torqueStartRpm: 1500
+  torqueEndRpm: 4500
+  redlineRpm: 7000
+  finalDrive: 3.154
+  reverseRatio: 3.727
+  gearRatios:
+  - 4.11
+  - 2.315
+  - 1.542
+  - 1.179
+  - 1
+  - 0.846
+  transmissionEfficiency: 0.9
+  frontDrive: 1
+  grip: 1
+  steeringResponse: 1
+  downforce: 2.5
+  brakeStrength: 1
+  frontBrakeTorqueNm: 2530
+  rearBrakeTorqueNm: 1860
+  suspensionFrequency: 1
+  frontSpringHz: 1.48
+  rearSpringHz: 1.61
+  frontSuspensionTravel: 0.32
+  rearSuspensionTravel: 0.34
+  frontMassBalance: 0.48
+  frontWheelRadius: 0.330106
+  rearWheelRadius: 0.330106
+  collisionLength: 4.33
+  collisionWidth: 1.74
