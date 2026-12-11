@@ -1,0 +1,165 @@
+#usda 1.0
+(
+    defaultPrim = "Interior"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Interior"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "CabinBadges" (
+        prepend references = @./CabinBadges.usda@
+    )
+    {
+    }
+
+    over "CabinStructure" (
+        prepend references = @./CabinStructure.usda@
+    )
+    {
+    }
+
+    over "CabinTrim" (
+        prepend references = @./CabinTrim.usda@
+    )
+    {
+    }
+
+    over "CabinControls" (
+        prepend references = @./CabinControls.usda@
+    )
+    {
+    }
+
+    over "Headliner" (
+        prepend references = @./Headliner.usda@
+    )
+    {
+    }
+
+    over "CabinLeatherTrim" (
+        prepend references = @./CabinLeatherTrim.usda@
+    )
+    {
+    }
+
+    over "CabinAccent" (
+        prepend references = @./CabinAccent.usda@
+    )
+    {
+    }
+
+    over "SteeringColumnBadge" (
+        prepend references = @./SteeringColumnBadge.usda@
+    )
+    {
+    }
+
+    over "SteeringColumnTrim" (
+        prepend references = @./SteeringColumnTrim.usda@
+    )
+    {
+    }
+
+    over "InteriorMirror" (
+        prepend references = @./InteriorMirror.usda@
+    )
+    {
+    }
+
+    over "SeatLeatherTrim" (
+        prepend references = @./SeatLeatherTrim.usda@
+    )
+    {
+    }
+
+    over "DashboardTrim" (
+        prepend references = @./DashboardTrim.usda@
+    )
+    {
+    }
+
+    over "MirrorMountTrim" (
+        prepend references = @./MirrorMountTrim.usda@
+    )
+    {
+    }
+
+    over "DriverMonitor" (
+        prepend references = @./DriverMonitor.usda@
+    )
+    {
+    }
+
+    over "PassengerSeatHardware" (
+        prepend references = @./PassengerSeatHardware.usda@
+    )
+    {
+    }
+
+    over "PassengerSeatTrim" (
+        prepend references = @./PassengerSeatTrim.usda@
+    )
+    {
+    }
+
+    over "CabinTrim_L" (
+        prepend references = @./CabinTrim_L.usda@
+    )
+    {
+    }
+
+    over "CabinTrimDetail_L" (
+        prepend references = @./CabinTrimDetail_L.usda@
+    )
+    {
+    }
+
+    over "CabinTrimSupport_L" (
+        prepend references = @./CabinTrimSupport_L.usda@
+    )
+    {
+    }
+
+    over "CabinStitching_L" (
+        prepend references = @./CabinStitching_L.usda@
+    )
+    {
+    }
+
+    over "CabinTrim_R" (
+        prepend references = @./CabinTrim_R.usda@
+    )
+    {
+    }
+
+    over "CabinTrimDetail_R" (
+        prepend references = @./CabinTrimDetail_R.usda@
+    )
+    {
+    }
+
+    over "CabinTrimSupport_R" (
+        prepend references = @./CabinTrimSupport_R.usda@
+    )
+    {
+    }
+
+    over "CabinStitching_R" (
+        prepend references = @./CabinStitching_R.usda@
+    )
+    {
+    }
+
+    over "CabinStitching" (
+        prepend references = @./CabinStitching.usda@
+    )
+    {
+    }
+}
+

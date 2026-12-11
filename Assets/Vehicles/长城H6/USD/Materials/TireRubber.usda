@@ -1,0 +1,92 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "TireRubber" (
+        customData = {
+            string gltfMaterialName = "TireRubber"
+        }
+        displayName = "TireRubber"
+    )
+    {
+        token outputs:surface.connect = </Materials/TireRubber/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "TireRubber"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.01850022, 0.01850022, 0.01850022)
+            color3f inputs:diffuseColor.connect = </Materials/TireRubber/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0
+            normal3f inputs:normal.connect = </Materials/TireRubber/Normal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/TireRubber/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.8
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "tire_w"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/tire_w.jpg@
+            float4 inputs:scale = (0.01850022, 0.01850022, 0.01850022, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/TireRubber/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "tire_N"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-0.856, -0.856, -1, 0)
+            asset inputs:file = @../Textures/tire_N.jpg@
+            float4 inputs:scale = (1.712, 1.712, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/TireRubber/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "tire_w"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (0.25, 0, 0, 0)
+            asset inputs:file = @../Textures/tire_w.jpg@
+            float4 inputs:scale = (0.75, 1, 1, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/TireRubber/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

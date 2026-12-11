@@ -1,0 +1,56 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "ShowroomMaterial_185054398" (
+        customData = {
+            string gltfMaterialName = "ShowroomMaterial_185054398"
+        }
+        displayName = "ShowroomMaterial_185054398"
+    )
+    {
+        token outputs:surface.connect = </Materials/ShowroomMaterial_185054398/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "ShowroomMaterial_185054398"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.40197778, 0.40197778, 0.40197778)
+            color3f inputs:diffuseColor.connect = </Materials/ShowroomMaterial_185054398/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.898
+            float inputs:opacity = 1
+            float inputs:roughness = 0.12
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "houshijing"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/houshijing.jpg@
+            float4 inputs:scale = (0.40197778, 0.40197778, 0.40197778, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/ShowroomMaterial_185054398/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

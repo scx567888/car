@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    defaultPrim = "SteeringColumnTrim"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Mesh "SteeringColumnTrim" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        string gltfMeshName = "SteeringColumnTrim"
+    }
+)
+{
+    uniform bool doubleSided = 0
+    float3[] extent = [(0.3326265, 1.0465419, 0.6600158), (0.4279477, 1.056066, 0.6617273)]
+    int[] faceVertexCounts = [3, 3, 3, 3]
+    int[] faceVertexIndices = [0, 1, 2, 0, 3, 1, 4, 5, 6, 4, 7, 5]
+    custom rel material:binding = </SteeringColumnTrim/Materials/ShowroomMaterial_185865855>
+    normal3f[] normals = [(0, 0.1768695, -0.98423433), (0, 0.1768695, -0.98423433), (0, 0.1768695, -0.98423433), (0, 0.1768695, -0.98423433), (0, 0.17686951, -0.98423433), (0, 0.17686951, -0.98423433), (0, 0.17686951, -0.98423433), (0, 0.17686951, -0.98423433)] (
+        interpolation = "vertex"
+    )
+    point3f[] points = [(0.34221184, 1.056066, 0.6617273), (0.3326265, 1.0465419, 0.6600158), (0.3326265, 1.056066, 0.6617273), (0.34221184, 1.0465419, 0.6600158), (0.4174382, 1.056066, 0.6617273), (0.4279477, 1.0465419, 0.6600158), (0.4174382, 1.0465419, 0.6600158), (0.4279477, 1.056066, 0.6617273)]
+    texCoord2f[] primvars:st = [(0.5469469, 0.13743854), (0.5455307, 0.13886815), (0.5455307, 0.13743854), (0.5469469, 0.13886815), (0.73403865, 0.12070185), (0.7355915, 0.12213141), (0.73403865, 0.12213141), (0.7355915, 0.12070185)] (
+        interpolation = "vertex"
+    )
+    texCoord2f[] primvars:st1 = [(0.96125156, 0.7625332), (0.9937232, 0.73026884), (0.9937232, 0.7625332), (0.96125156, 0.73026884), (0.99633294, 0.7113363), (0.96073025, 0.67907196), (0.99633294, 0.67907196), (0.96073025, 0.7113363)] (
+        interpolation = "vertex"
+    )
+    uniform token subdivisionScheme = "none"
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Scope "Materials"
+    {
+        over "ShowroomMaterial_185865855" (
+            prepend references = @../Materials/ShowroomMaterial_185865855.usda@</Materials/ShowroomMaterial_185865855>
+        )
+        {
+        }
+    }
+}
+

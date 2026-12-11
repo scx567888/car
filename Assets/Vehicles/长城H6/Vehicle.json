@@ -1,0 +1,882 @@
+{
+  "schemaVersion": 1.0,
+  "id": "HavalH6",
+  "identity": {
+    "nameZh": "长城H6",
+    "brandZh": "哈弗",
+    "manufacturerZh": "长城汽车",
+    "modelName": "Haval H6",
+    "modelYear": 2024,
+    "market": "中国大陆",
+    "trim": "1.5T 两驱 Max",
+    "aliases": [
+      "哈弗H6",
+      "Haval H6"
+    ]
+  },
+  "roadSpec": {
+    "body": {
+      "class": "紧凑型 SUV",
+      "doorCount": 5,
+      "seatCount": 5,
+      "lengthMm": 4703,
+      "widthMm": 1886,
+      "heightMm": 1730,
+      "wheelbaseMm": 2738,
+      "frontTrackMm": null,
+      "rearTrackMm": null,
+      "groundClearanceMm": null,
+      "turningRadiusM": null,
+      "curbWeightKg": 1560,
+      "grossWeightKg": null,
+      "fuelTankLitres": 61,
+      "trunkLitres": null,
+      "trunkFoldedLitres": null,
+      "frunkLitres": null
+    },
+    "powertrain": {
+      "energyType": "汽油",
+      "drive": "FWD",
+      "transmission": "7挡湿式双离合",
+      "fixedGearCount": 7,
+      "engineCode": "GW4B15L",
+      "displacementCc": 1499,
+      "cylinders": 4,
+      "aspiration": "涡轮增压",
+      "layout": "前置横置",
+      "engineMaxPowerKw": 135,
+      "engineMaxPowerRpmMin": 5500,
+      "engineMaxPowerRpmMax": 6000,
+      "engineMaxTorqueNm": 275,
+      "engineMaxTorqueRpmMin": 1500,
+      "engineMaxTorqueRpmMax": 4000,
+      "motorCount": null,
+      "motorType": null,
+      "motorMaxPowerKw": null,
+      "motorMaxTorqueNm": null,
+      "systemMaxPowerKw": null,
+      "systemMaxTorqueNm": null,
+      "forwardGearRatios": null,
+      "finalDriveRatio": null,
+      "reverseRatio": null,
+      "engineTorqueCurve": null,
+      "motorTorqueCurve": null
+    },
+    "chassis": {
+      "bodyConstruction": "承载式",
+      "steering": "电动助力",
+      "frontSuspension": "麦弗逊式独立",
+      "rearSuspension": "多连杆式独立",
+      "frontBrake": "通风盘",
+      "rearBrake": "盘式",
+      "adaptiveSuspension": null,
+      "frontTire": {
+        "code": "225/55 R19",
+        "widthMm": 225,
+        "aspectRatioPct": 55,
+        "rimDiameterIn": 19,
+        "nominalUnloadedRadiusMm": 365.05
+      },
+      "rearTire": {
+        "code": "225/55 R19",
+        "widthMm": 225,
+        "aspectRatioPct": 55,
+        "rimDiameterIn": 19,
+        "nominalUnloadedRadiusMm": 365.05
+      },
+      "optionalTireSizes": []
+    },
+    "performance": {
+      "topSpeedKmh": 190,
+      "zeroTo100KmhSeconds": null,
+      "fuelConsumption": {
+        "litresPer100Km": 7.13,
+        "cycle": "WLTC"
+      },
+      "energyConsumption": null,
+      "electricRanges": []
+    },
+    "battery": {
+      "capacityKwh": null,
+      "chemistry": null,
+      "dcMaxPowerKw": null,
+      "dcChargeFromPercent": null,
+      "dcChargeToPercent": null,
+      "dcChargeMinutes": null
+    },
+    "lighting": {},
+    "closures": {},
+    "massDistribution": {
+      "frontAxleLoadRatio": null,
+      "rearAxleLoadRatio": null,
+      "condition": null
+    }
+  },
+  "model": {
+    "file": "USD/Vehicle.usda",
+    "root": "Vehicle",
+    "coordinateSpace": "unityMeters",
+    "profile": "visual",
+    "dimensions": {
+      "lengthM": 4.718828439712524,
+      "heightFromGroundM": 1.6971386671066284,
+      "widthIncludingMirrorsM": 2.149541139602661,
+      "wheelbaseM": 2.745190000000002,
+      "frontTrackM": 1.640000380951441,
+      "rearTrackM": 1.640000380951441,
+      "paintedShellWidthM": 1.883583602905233,
+      "sourceWheelbaseM": 2.745190000000002,
+      "lengthDifferenceFromRoadMm": 15.828439712524414,
+      "heightDifferenceFromRoadMm": -32.86133289337158
+    },
+    "parts": {
+      "Vehicle": {
+        "state": "separate",
+        "path": "Vehicle"
+      },
+      "Bodywork": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork"
+      },
+      "BodyShell": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell"
+      },
+      "FrontPlate": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/FrontPlate"
+      },
+      "Glass_Windshield": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/Glass_Windshield"
+      },
+      "Glass_SunroofFixed": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/Glass_SunroofFixed"
+      },
+      "QuarterGlass_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/QuarterGlass_L"
+      },
+      "HeadLamp_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L"
+      },
+      "HeadLamp_L.LampLens": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_Lens"
+      },
+      "HeadLamp_L.LampHousing": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_L/HeadLamp_L_Housing"
+      },
+      "TailOuter_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L"
+      },
+      "TailOuter_L.LampLens": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_Lens"
+      },
+      "TailOuter_L.LampHousing": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_L/TailOuter_L_Housing"
+      },
+      "QuarterGlass_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/QuarterGlass_R"
+      },
+      "HeadLamp_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R"
+      },
+      "HeadLamp_R.LampLens": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_Lens"
+      },
+      "HeadLamp_R.LampHousing": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/HeadLamp_R/HeadLamp_R_Housing"
+      },
+      "TailOuter_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R"
+      },
+      "TailOuter_R.LampLens": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_Lens"
+      },
+      "TailOuter_R.LampHousing": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/TailOuter_R/TailOuter_R_Housing"
+      },
+      "Grille": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/Grille"
+      },
+      "X_RoofAntenna": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/RoofAntenna"
+      },
+      "X_ExteriorShell": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/BodyShell/ExteriorShell"
+      },
+      "Hatch": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch"
+      },
+      "Glass_Rear": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch/Glass_Rear"
+      },
+      "RearPlate": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch/RearPlate"
+      },
+      "HighStopLamp": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch/HighStopLamp"
+      },
+      "HighStopLamp.LampEmitter": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch/HighStopLamp/HighStopLamp_Emitter"
+      },
+      "TailBar": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch/TailBar"
+      },
+      "TailBar.LampLens": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch/TailBar/TailBar_Lens"
+      },
+      "TailBar.LampHousing": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch/TailBar/TailBar_Housing"
+      },
+      "RearWiper": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch/RearWiper"
+      },
+      "X_HatchBadge": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch/HatchBadge"
+      },
+      "HatchSkin": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Hatch/Hatch_Skin"
+      },
+      "Underbody": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody"
+      },
+      "X_HatchHingeCrossbar": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/HatchHingeCrossbar"
+      },
+      "X_HatchStrutCrossbar": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/HatchStrutCrossbar"
+      },
+      "X_HatchStrutRod_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/HatchStrutRod_L"
+      },
+      "X_HatchStrutRod_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/HatchStrutRod_R"
+      },
+      "HatchStrut_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/HatchStrut_R"
+      },
+      "HatchStrut_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/HatchStrut_L"
+      },
+      "HatchHinge_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/HatchHinge_L"
+      },
+      "HatchHinge_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Underbody/HatchHinge_R"
+      },
+      "Door_FL": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL"
+      },
+      "Mirror_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/Mirror_L"
+      },
+      "Door_FL_ExteriorHandle": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_ExteriorHandle"
+      },
+      "Door_FL_ExteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_ExteriorTrim_001"
+      },
+      "Door_FL_Shell": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_Shell"
+      },
+      "Door_FL_Glass_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_Glass_001"
+      },
+      "Door_FL_Weatherstrip": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_Weatherstrip"
+      },
+      "Door_FL_InteriorHandle": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_InteriorHandle"
+      },
+      "Door_FL_InteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FL/Door_FL_InteriorTrim_001"
+      },
+      "Door_FR": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR"
+      },
+      "Mirror_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/Mirror_R"
+      },
+      "Door_FR_ExteriorHandle": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_ExteriorHandle"
+      },
+      "Door_FR_ExteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_ExteriorTrim_001"
+      },
+      "Door_FR_Shell": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_Shell"
+      },
+      "Door_FR_Glass_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_Glass_001"
+      },
+      "Door_FR_Weatherstrip": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_Weatherstrip"
+      },
+      "Door_FR_InteriorHandle": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_InteriorHandle"
+      },
+      "Door_FR_InteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_FR/Door_FR_InteriorTrim_001"
+      },
+      "Door_RL": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL"
+      },
+      "Door_RL_ExteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_ExteriorTrim_001"
+      },
+      "Door_RL_ExteriorHandle": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_ExteriorHandle"
+      },
+      "Door_RL_Shell": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_Shell"
+      },
+      "Door_RL_Glass_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_Glass_001"
+      },
+      "Door_RL_Weatherstrip": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_Weatherstrip"
+      },
+      "Door_RL_InteriorHandle": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_InteriorHandle"
+      },
+      "Door_RL_InteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RL/Door_RL_InteriorTrim_001"
+      },
+      "Door_RR": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR"
+      },
+      "Door_RR_ExteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_ExteriorTrim_001"
+      },
+      "Door_RR_ExteriorHandle": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_ExteriorHandle"
+      },
+      "Door_RR_Shell": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_Shell"
+      },
+      "Door_RR_Glass_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_Glass_001"
+      },
+      "Door_RR_Weatherstrip": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_Weatherstrip"
+      },
+      "Door_RR_InteriorHandle": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_InteriorHandle"
+      },
+      "Door_RR_InteriorTrim_001": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Door_RR/Door_RR_InteriorTrim_001"
+      },
+      "Interior": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior"
+      },
+      "X_CabinBadges": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinBadges"
+      },
+      "X_CabinStructure": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinStructure"
+      },
+      "X_CabinTrim": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinTrim"
+      },
+      "X_CabinControls": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinControls"
+      },
+      "Headliner": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/Headliner"
+      },
+      "X_CabinLeatherTrim": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinLeatherTrim"
+      },
+      "X_CabinAccent": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinAccent"
+      },
+      "X_SteeringColumnBadge": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/SteeringColumnBadge"
+      },
+      "X_SteeringColumnTrim": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/SteeringColumnTrim"
+      },
+      "InteriorMirror": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/InteriorMirror"
+      },
+      "X_SeatLeatherTrim": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/SeatLeatherTrim"
+      },
+      "X_DashboardTrim": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/DashboardTrim"
+      },
+      "X_MirrorMountTrim": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/MirrorMountTrim"
+      },
+      "X_DriverMonitor": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/DriverMonitor"
+      },
+      "X_PassengerSeatHardware": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/PassengerSeatHardware"
+      },
+      "X_PassengerSeatTrim": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/PassengerSeatTrim"
+      },
+      "X_CabinTrim_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinTrim_L"
+      },
+      "X_CabinTrimDetail_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinTrimDetail_L"
+      },
+      "X_CabinTrimSupport_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinTrimSupport_L"
+      },
+      "X_CabinStitching_L": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinStitching_L"
+      },
+      "X_CabinTrim_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinTrim_R"
+      },
+      "X_CabinTrimDetail_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinTrimDetail_R"
+      },
+      "X_CabinTrimSupport_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinTrimSupport_R"
+      },
+      "X_CabinStitching_R": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinStitching_R"
+      },
+      "X_CabinStitching": {
+        "state": "separate",
+        "path": "Vehicle/Bodywork/Interior/CabinStitching"
+      },
+      "WheelVisuals": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals"
+      },
+      "Wheel_FL": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_FL"
+      },
+      "Wheel_FL_Tire": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_FL/Wheel_FL_Tire"
+      },
+      "Wheel_FL_Wheel": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_FL/Wheel_FL_Wheel"
+      },
+      "Wheel_FR": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_FR"
+      },
+      "Wheel_FR_Tire": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_FR/Wheel_FR_Tire"
+      },
+      "Wheel_FR_Wheel": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_FR/Wheel_FR_Wheel"
+      },
+      "Wheel_RL": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_RL"
+      },
+      "Wheel_RL_Tire": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_RL/Wheel_RL_Tire"
+      },
+      "Wheel_RL_Wheel": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_RL/Wheel_RL_Wheel"
+      },
+      "Wheel_RR": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_RR"
+      },
+      "Wheel_RR_Tire": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_RR/Wheel_RR_Tire"
+      },
+      "Wheel_RR_Wheel": {
+        "state": "separate",
+        "path": "Vehicle/WheelVisuals/Wheel_RR/Wheel_RR_Wheel"
+      },
+      "BrakeVisuals": {
+        "state": "separate",
+        "path": "Vehicle/BrakeVisuals"
+      },
+      "Brake_FL": {
+        "state": "separate",
+        "path": "Vehicle/BrakeVisuals/Brake_FL"
+      },
+      "X_BrakeAtlas_FL": {
+        "state": "separate",
+        "path": "Vehicle/BrakeVisuals/Brake_FL/BrakeAtlas_FL"
+      },
+      "Brake_FR": {
+        "state": "separate",
+        "path": "Vehicle/BrakeVisuals/Brake_FR"
+      },
+      "X_BrakeAtlas_FR": {
+        "state": "separate",
+        "path": "Vehicle/BrakeVisuals/Brake_FR/BrakeAtlas_FR"
+      },
+      "Brake_RL": {
+        "state": "separate",
+        "path": "Vehicle/BrakeVisuals/Brake_RL"
+      },
+      "X_BrakeAtlas_RL": {
+        "state": "separate",
+        "path": "Vehicle/BrakeVisuals/Brake_RL/BrakeAtlas_RL"
+      },
+      "Brake_RR": {
+        "state": "separate",
+        "path": "Vehicle/BrakeVisuals/Brake_RR"
+      },
+      "X_BrakeAtlas_RR": {
+        "state": "separate",
+        "path": "Vehicle/BrakeVisuals/Brake_RR/BrakeAtlas_RR"
+      }
+    },
+    "wheels": {
+      "FL": {
+        "centerM": [
+          -0.8200001904757205,
+          0.3652267313876154,
+          1.3727387230422423
+        ],
+        "axleAxis": [
+          1,
+          0,
+          0
+        ],
+        "radiusM": 0.36476705114416763,
+        "widthM": 0.23834150314330738,
+        "tireGroundYM": 0.0
+      },
+      "FR": {
+        "centerM": [
+          0.8200001904757205,
+          0.3652267360774772,
+          1.3724512486351403
+        ],
+        "axleAxis": [
+          1,
+          0,
+          0
+        ],
+        "radiusM": 0.36476705467089243,
+        "widthM": 0.23834150314330893,
+        "tireGroundYM": 4.3298697960381105e-15
+      },
+      "RL": {
+        "centerM": [
+          -0.8200001904757205,
+          0.3652267313876199,
+          -1.3724512769577593
+        ],
+        "axleAxis": [
+          1,
+          0,
+          0
+        ],
+        "radiusM": 0.36476705114416763,
+        "widthM": 0.23834150314330738,
+        "tireGroundYM": 0.0
+      },
+      "RR": {
+        "centerM": [
+          0.8200001904757205,
+          0.36522673138762257,
+          -1.3727386947196232
+        ],
+        "axleAxis": [
+          1,
+          0,
+          0
+        ],
+        "radiusM": 0.36476705114416763,
+        "widthM": 0.23834150314330893,
+        "tireGroundYM": 4.3298697960381105e-15
+      }
+    },
+    "joints": {
+      "Door_FL.Open": {
+        "kind": "revolute",
+        "target": "Door_FL",
+        "frame": {
+          "space": "partClosedLocal",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "pivotM": [
+            0,
+            0,
+            0
+          ]
+        },
+        "minDeg": 0,
+        "maxDeg": 60
+      },
+      "Door_FR.Open": {
+        "kind": "revolute",
+        "target": "Door_FR",
+        "frame": {
+          "space": "partClosedLocal",
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "pivotM": [
+            0,
+            0,
+            0
+          ]
+        },
+        "minDeg": 0,
+        "maxDeg": 60
+      },
+      "Door_RL.Open": {
+        "kind": "revolute",
+        "target": "Door_RL",
+        "frame": {
+          "space": "partClosedLocal",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "pivotM": [
+            0,
+            0,
+            0
+          ]
+        },
+        "minDeg": 0,
+        "maxDeg": 60
+      },
+      "Door_RR.Open": {
+        "kind": "revolute",
+        "target": "Door_RR",
+        "frame": {
+          "space": "partClosedLocal",
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "pivotM": [
+            0,
+            0,
+            0
+          ]
+        },
+        "minDeg": 0,
+        "maxDeg": 60
+      },
+      "Hatch.Open": {
+        "kind": "clip",
+        "target": "Hatch",
+        "openClip": "HatchOpen",
+        "closeClip": "HatchClose",
+        "durationS": 1.0
+      }
+    },
+    "lighting": {
+      "HighMountStop": {
+        "fixtures": [
+          "HighStopLamp"
+        ],
+        "targets": [
+          {
+            "kind": "emissive",
+            "path": "Vehicle/Bodywork/Hatch/HighStopLamp/HighStopLamp_Emitter",
+            "primitiveIndices": [
+              0
+            ],
+            "colorLinear": [
+              1,
+              0.012,
+              0.007
+            ],
+            "strength": 3.0
+          }
+        ]
+      }
+    },
+    "inventory": {
+      "triangleCount": 528663,
+      "embeddedImageCount": 0,
+      "skinCount": 0,
+      "morphMeshCount": 0,
+      "animationNames": [
+        "HatchOpen",
+        "HatchClose"
+      ]
+    }
+  },
+  "gamePhysics": {
+    "status": "visualPrefab",
+    "prefab": "Assets/Vehicles/长城H6/Unity/Vehicle.prefab",
+    "massKg": null,
+    "centerOfMassM": null,
+    "inertiaTensorKgM2": null,
+    "frontBrakeBias": null,
+    "wheelFriction": null,
+    "suspension": null,
+    "breakaway": null
+  },
+  "provenance": {
+    "verifiedOn": "2026-12-11",
+    "sourceDocuments": {
+      "showroom": {
+        "title": "长城汽车新一代哈弗 H6 数字展厅",
+        "url": "https://havalvr.gwm.com.cn/newh6/index.html",
+        "archive": "Raw/长城H6.zip"
+      },
+      "hatchTrack": {
+        "title": "展厅尾门原始动作",
+        "url": "https://havalvr.gwm.com.cn/newh6/20240819/webgl/files/assets/185955660/1/Take%20001.glb",
+        "archive": "Raw/HatchSource.zip"
+      },
+      "road1": {
+        "title": "汽车之家 · 2024 款两驱 Max",
+        "url": "https://www.autohome.com.cn/spec/68192/"
+      },
+      "road2": {
+        "title": "懂车帝 · 2024 款两驱 Max 详细规格",
+        "url": "https://www.dongchedi.com/auto/params-carIds-100997"
+      },
+      "road3": {
+        "title": "汽车之家 · 2024 款配置对照",
+        "url": "https://car.autohome.com.cn/config/spec/69807.html"
+      }
+    },
+    "fields": {
+      "/roadSpec": {
+        "status": "inferred",
+        "sources": [
+          "road1",
+          "road2",
+          "road3"
+        ],
+        "method": "沿用实车参数底稿的 2024 款两驱 Max 参考值。展厅模型的销售配置待核实。"
+      },
+      "/model/dimensions": {
+        "status": "measured",
+        "sources": [
+          "showroom"
+        ],
+        "method": "沿用展厅比例，以四轮拟合轴心中点对中，以最低胎面为地面。"
+      },
+      "/model/joints": {
+        "status": "inferred",
+        "sources": [
+          "showroom",
+          "hatchTrack"
+        ],
+        "method": "四门沿用展厅铰轴及 60 度开角，尾门及撑杆使用原展厅采样轨迹。"
+      }
+    },
+    "notes": [
+      "各轮端的制动盘、卡钳共用贴图，使用展厅的平面几何与透明裁切。",
+      "仅绑定位置可明确识别的高位制动灯。"
+    ]
+  }
+}

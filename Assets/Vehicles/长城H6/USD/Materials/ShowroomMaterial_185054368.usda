@@ -1,0 +1,66 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "ShowroomMaterial_185054368" (
+        customData = {
+            string gltfMaterialName = "ShowroomMaterial_185054368"
+        }
+        displayName = "ShowroomMaterial_185054368"
+    )
+    {
+        token outputs:surface.connect = </Materials/ShowroomMaterial_185054368/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "ShowroomMaterial_185054368"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.23455058, 0.23455058, 0.23455058)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 1
+            normal3f inputs:normal.connect = </Materials/ShowroomMaterial_185054368/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.12
+            token outputs:surface
+        }
+
+        def Shader "UV1"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st1"
+            float2 outputs:result
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "_2_normal"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-0.763, -0.763, -1, 0)
+            asset inputs:file = @../Textures/_2_normal.jpg@
+            float4 inputs:scale = (1.526, 1.526, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/ShowroomMaterial_185054368/NormalUV.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "NormalUV"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/ShowroomMaterial_185054368/UV1.outputs:result>
+            float2 inputs:scale = (100, 100)
+            float2 inputs:translation = (0, -99)
+            float2 outputs:result
+        }
+    }
+}
+

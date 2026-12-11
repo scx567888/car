@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "HeadLampLens" (
+        customData = {
+            string gltfMaterialName = "HeadLampLens"
+        }
+        displayName = "HeadLampLens"
+    )
+    {
+        token outputs:surface.connect = </Materials/HeadLampLens/PreviewSurface.outputs:surface>
+        custom bool vehicle:doubleSided = 1
+        custom string vehicle:materialId = "HeadLampLens"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.06847817, 0.06847817, 0.06847817)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.15
+            float inputs:opacity = 0.3
+            float inputs:roughness = 0.12
+            token outputs:surface
+        }
+    }
+}
+

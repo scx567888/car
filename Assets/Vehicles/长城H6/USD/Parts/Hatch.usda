@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    defaultPrim = "Hatch"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Hatch"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (-5.870081e-9, 1.6026336, -1.7494051)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "Glass_Rear" (
+        prepend references = @./Glass_Rear.usda@
+    )
+    {
+    }
+
+    over "RearPlate" (
+        prepend references = @./RearPlate.usda@
+    )
+    {
+    }
+
+    over "HighStopLamp" (
+        prepend references = @./HighStopLamp.usda@
+    )
+    {
+    }
+
+    over "TailBar" (
+        prepend references = @./TailBar.usda@
+    )
+    {
+    }
+
+    over "RearWiper" (
+        prepend references = @./RearWiper.usda@
+    )
+    {
+    }
+
+    over "HatchBadge" (
+        prepend references = @./HatchBadge.usda@
+    )
+    {
+    }
+
+    over "Hatch_Skin" (
+        prepend references = @./Hatch_Skin.usda@
+    )
+    {
+    }
+}
+

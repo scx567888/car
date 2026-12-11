@@ -1,0 +1,84 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "ShowroomMaterial_185054448" (
+        customData = {
+            string gltfMaterialName = "ShowroomMaterial_185054448"
+        }
+        displayName = "ShowroomMaterial_185054448"
+    )
+    {
+        token outputs:surface.connect = </Materials/ShowroomMaterial_185054448/PreviewSurface.outputs:surface>
+        custom string vehicle:materialId = "ShowroomMaterial_185054448"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.011612245, 0.011612245, 0.011612245)
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.419
+            normal3f inputs:normal.connect = </Materials/ShowroomMaterial_185054448/Normal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/ShowroomMaterial_185054448/Occlusion.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.518
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Normal" (
+            customData = {
+                string gltfImageName = "pige"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, 0)
+            asset inputs:file = @../Textures/pige.jpg@
+            float4 inputs:scale = (2, 2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/ShowroomMaterial_185054448/NormalUV.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "NormalUV"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/ShowroomMaterial_185054448/UV0.outputs:result>
+            float2 inputs:scale = (80, 80)
+            float2 inputs:translation = (0, -79)
+            float2 outputs:result
+        }
+
+        def Shader "Occlusion" (
+            customData = {
+                string gltfImageName = "ao"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (0.25, 0, 0, 0)
+            asset inputs:file = @../Textures/ao.png@
+            float4 inputs:scale = (0.75, 1, 1, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/ShowroomMaterial_185054448/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+    }
+}
+

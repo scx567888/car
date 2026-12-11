@@ -1,0 +1,42 @@
+#usda 1.0
+(
+    defaultPrim = "FrontPlate"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Mesh "FrontPlate" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        string gltfMeshName = "FrontPlate"
+    }
+)
+{
+    uniform bool doubleSided = 0
+    float3[] extent = [(-0.22267, 0.5369258, 2.3618906), (0.22267091, 0.6542415, 2.361891)]
+    int[] faceVertexCounts = [3, 3, 3, 3]
+    int[] faceVertexIndices = [0, 1, 2, 0, 3, 1, 0, 4, 3, 0, 5, 4]
+    custom rel material:binding = </FrontPlate/Materials/ShowroomMaterial_185054363>
+    normal3f[] normals = [(7.709238e-7, 1.6258788e-7, 1), (1.7131619e-7, 3.2517784e-7, 1), (1.7131617e-7, 3.2517784e-7, 1), (7.709201e-7, 1.6258886e-7, 1), (0.0000013705238, -1.6337918e-13, 1), (0.0000013705238, -1.6337918e-13, 1)] (
+        interpolation = "vertex"
+    )
+    point3f[] points = [(1.2713524e-8, 0.53693026, 2.361891), (-0.22267, 0.6542413, 2.361891), (-0.22267, 0.5369302, 2.361891), (2.620622e-8, 0.6542413, 2.361891), (0.2226709, 0.6542415, 2.3618908), (0.22267091, 0.5369258, 2.3618906)]
+    texCoord2f[] primvars:st = [(0.5192484, 0.010035992), (0.09339136, 0.27998084), (0.09339136, 0.010036051), (0.5192484, 0.27998078), (0.94510627, 0.27998114), (0.94510627, 0.01002574)] (
+        interpolation = "vertex"
+    )
+    uniform token subdivisionScheme = "none"
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Scope "Materials"
+    {
+        over "ShowroomMaterial_185054363" (
+            prepend references = @../Materials/ShowroomMaterial_185054363.usda@</Materials/ShowroomMaterial_185054363>
+        )
+        {
+        }
+    }
+}
+

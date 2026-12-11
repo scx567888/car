@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "Brake_FL"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Brake_FL"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0.8200002, 0.36522675, 1.3727387)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "BrakeAtlas_FL" (
+        prepend references = @./BrakeAtlas_FL.usda@
+    )
+    {
+    }
+}
+

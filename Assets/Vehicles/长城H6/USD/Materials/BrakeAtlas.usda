@@ -1,0 +1,59 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "BrakeAtlas" (
+        customData = {
+            string gltfMaterialName = "BrakeAtlas"
+        }
+        displayName = "BrakeAtlas"
+    )
+    {
+        token outputs:surface.connect = </Materials/BrakeAtlas/PreviewSurface.outputs:surface>
+        custom bool vehicle:doubleSided = 1
+        custom string vehicle:materialId = "BrakeAtlas"
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            color3f inputs:diffuseColor.connect = </Materials/BrakeAtlas/BaseColor.outputs:rgb>
+            color3f inputs:emissiveColor = (0, 0, 0)
+            float inputs:metallic = 0.752
+            float inputs:opacity = 1
+            float inputs:opacity.connect = </Materials/BrakeAtlas/BaseColor.outputs:a>
+            float inputs:opacityThreshold = 0.063
+            float inputs:roughness = 0.3998
+            token outputs:surface
+        }
+
+        def Shader "UV0"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "BaseColor" (
+            customData = {
+                string gltfImageName = "shache_Cutout"
+            }
+        )
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/shache_Cutout.png@
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/BrakeAtlas/UV0.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:a
+            float3 outputs:rgb
+        }
+    }
+}
+
